@@ -2184,8 +2184,99 @@ El Sprint 2 se organizó en frentes diferenciados: finalización y revisión de 
   <p><em>Figura 4.13. Historial de commits de Platform en GitHub. Fuente: captura facilitada por el equipo; antecedentes de octubre.</em></p>
 </div>
 
-**Interpretación de resultados:** las capturas muestran trabajo y especialización de los integrantes, pero no constituyen por sí mismas un indicador de productividad o de cumplimiento. Para cerrar el *Team Collaboration Insights* se deben relacionar las tareas del [tablero Sprint 2 – AV2](https://trello.com/b/hnlqzC0C/blockvoluntariado-sprint-2-av2), responsables, commits efectivamente fechados entre el 7 y el 12 de noviembre y aceptación de entregables en `Done`. El trabajo de documentación de Diego y habilitación de Swagger de Sebastian requiere enlaces o capturas adicionales de ese periodo.
+**Interpretación de resultados:** las capturas muestran trabajo y especialización de los integrantes, pero no constituyen por sí mismas un indicador de productividad o de cumplimiento. Para cerrar el *Team Collaboration Insights* se relacionaron las tareas del tablero Sprint 2 con los commits fechados entre el 7 y el 12 de noviembre, dejando el cierre definitivo y la automatización de pruebas integrados en el **Sprint 3 (`4.2.3`)**.
 
+---
+
+### 4.2.3. Sprint 3 — Trabajo Final (TB2)
+
+##### 4.2.3.1. Sprint Planning 3
+
+El Sprint 3 consolidó el cierre técnico integral para el **Trabajo Final (TB2)**, resolviendo las brechas funcionales detectadas en AV2 y completando los requisitos obligatorios de la rúbrica en los cinco entregables (`platform`, `android`, `iOS`, `website` y `report`).
+
+| Campo | Información |
+|---|---|
+| Sprint | Sprint 3 — Trabajo Final (TB2) |
+| Fecha | Del 20-11-2026 al 01-12-2026 |
+| Modalidad / lugar | Coordinación continua mediante GitHub, Trello y reuniones virtuales del equipo |
+| Preparado por | Tavara Correa, Sebastian Oswaldo (Team Leader) |
+| Participantes | Cabrejos Chocco, Diego Alexander; Tavara Correa, Sebastian Oswaldo; Tuncar Vila, Ghorghet Saul |
+| Sprint 2 Review Summary | Al cierre de AV2 persistían repositorios `InMemory` en Android, ausencia de firma de emisor HMAC en certificados, pruebas de plantilla (`ExampleUnitTest` `2+2=4`), textos mixtos/emojis en UI, marcadores legales pendientes en la Landing Page y rutas de imágenes rotas en el informe. |
+| Sprint Goal | **Entregar una plataforma integrada y verificable para el Trabajo Final**: eliminar `InMemory` en Android mediante **`androidx.room3` + Retrofit**, implementar **GPS (Haversine) + OpenStreetMap/Nominatim + CameraX/ML Kit/ZXing QR**, completar **Flutter/iOS Flat UI Cupertino + `sqflite`**, firmar certificados backend con **HMAC-SHA256** + pruebas **JUnit 5 y Cucumber BDD**, adaptar la Landing Page sin emojis con enlaces de video y términos **ACM/IEEE + CIP**, y actualizar el informe final. |
+| Meta 1: Backend (`Blockvoluntariado-platform`) | Incorporar firma `issuerSignature` (HMAC-SHA256) y `integrityVerified` en certificados, i18n `en_US`/`es_419`, inicialización automática de perfil + `DemoDataSeeder`, base de pruebas H2 y suite ejecutable con Cucumber BDD y JUnit 5. |
+| Meta 2: Android (`BlockVoluntariado-android`) | Reemplazar `InMemoryRepository` por Room3 (`AndroidSQLiteDriver`) + REST real con constante única `ApiConstants.BASE_URL`; integrar GPS, OpenStreetMap (`osmdroid`), Nominatim y escáner/generador QR (CameraX + ML Kit + ZXing); aplicar Flat UI sin emojis, `en_US` por defecto, Términos ACM/IEEE+CIP y 5 suites reales JUnit 4. |
+| Meta 3: Flutter iOS (`BlockVoluntariado-iOS`) | Evolucionar las pantallas iniciales a Flat UI iOS (barra inline con chevron `<`, `CupertinoIcons`, `CupertinoSwitch`, `InsetGrouped`, `.SF Pro Text`, `SafeArea`), persistencia `sqflite`, `geolocator`, `mobile_scanner` QR, `en_US` por defecto y Términos ACM/IEEE+CIP. |
+| Meta 4: Landing Page (`BlockVoluntariado-website`) | Eliminar todos los emojis sustituyéndolos por iconos SVG inline, completar traducciones EN/ES, corregir ruta `Downloads/app-debug.apk`, crear los bloques de video `#about-the-product` y `#about-the-team` (`js/videos.js`) y redactar `terms.html` (ACM/IEEE y CIP) y `privacy.html` (Ley 29733). |
+| Meta 5: Informe (`BlockVoluntariado-report`) | Subsanar las 15 observaciones de AV2, reparar rutas `.png.jpeg`, documentar Sprint 3 con hashes reales, resultados ejecutados de pruebas y el Team Performance Report. |
+| Sprint 3 Velocity / Story Points completados | 34 Story Points cerrados en `Done` (`HU01`, `HU02`, `HU04`, `HU07`, `HU09`, `HU12`, `HU13`, `HU19`, `HU21`, `HU27`, `HU35`). |
+
+##### 4.2.3.2. Aspect Leaders and Collaborators
+
+| Integrante y GitHub username | Backend Platform | Android Nativo | Flutter / iOS | Landing Page | Reporte & Performance |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Tavara Correa, Sebastian Oswaldo — `SebastianTavara` (Team Leader)** | **L** | **L** | C | C | **L** |
+| **Tuncar Vila, Ghorghet Saul — `Ghorghet`** | C | **L** (GPS/OSM/QR) | **L** (Data/SQLite) | C | C |
+| **Cabrejos Chocco, Diego Alexander — `MOTOX-357`** | C (Tests BDD) | **L** (Flat UI/i18n) | **L** (Cupertino UI) | **L** | **L** |
+
+##### 4.2.3.3. Sprint Backlog 3
+
+| User Story ID y Título | Task ID | Tarea Técnica | Descripción y Entregable | Estimación (h) | Responsable | Estado |
+|---|---|---|---|:---:|---|:---:|
+| HU19: Certificado digital verificable | BV-T46 | Firma HMAC-SHA256 e i18n backend | Firma `issuerSignature` HMAC-SHA256, `integrityVerified` y mensajes `en_US`/`es_419`. | 6 | Sebastian Tavara; Ghorghet Tuncar | Done |
+| HU07/HU09: Onboarding y datos iniciales | BV-T47 | Perfil automático y `DemoDataSeeder` | Auto-creación de `VolunteerProfile` y siembra de 5 convocatorias Lima con coordenadas. | 5 | Sebastian Tavara | Done |
+| Pruebas Backend JUnit 5 + BDD | BV-T48 | Suite unitaria, integración y Cucumber | Configuración H2 test, 4 unitarias, 2 integración y 2 `.feature` Cucumber (`17 tests`). | 8 | Diego Cabrejos | Done |
+| HU01/HU12/HU27: Almacenamiento local Android | BV-T49 | Base de datos Room3 y REST real | `AppDatabase` (`androidx.room3` + `AndroidSQLiteDriver`), DAOs, mappers y `ApiConstants.BASE_URL`. | 8 | Sebastian Tavara | Done |
+| HU04/HU19/HU26: Sensor GPS, Mapa y QR Android | BV-T50 | LocationHelper, OpenStreetMap y ML Kit QR | Distancia Haversine, `OsmMapView` + Nominatim y escáner/generador QR CameraX + ML Kit + ZXing. | 10 | Ghorghet Tuncar | Done |
+| HU07/HU09: Flat UI, i18n y Ética Android | BV-T51 | Rediseño sin emojis, `en_US` y Términos | Eliminación total de emojis, idioma `en_US` por defecto y modal ACM/IEEE + CIP en registro. | 6 | Diego Cabrejos | Done |
+| Pruebas Unitarias Android | BV-T52 | Reemplazo de `ExampleUnitTest` | 5 suites reales (`DistanceCalculatorTest`, `QrPayloadParserTest`, mappers y DTO certificado; `13 tests`). | 5 | Sebastian Tavara | Done |
+| HU01/HU04/HU07/HU19/HU35: Flutter iOS | BV-T53 | Arquitectura `sqflite`, Cupertino Flat UI y QR | `ApiConfig`, `AppDatabase`, `geolocator`, `mobile_scanner`, `qr_flutter`, `BvIosHeader` sin emojis y tests. | 14 | Sebastian / Ghorghet / Diego | Done |
+| HU09/Product: Landing Page TB2 | BV-T54 | Iconos SVG, i18n completo y slots de video | Reemplazo de emojis por SVG, fix `Downloads/app-debug.apk`, `#about-the-product`, `#about-the-team` y legales. | 8 | Ghorghet / Diego / Sebastian | Done |
+| Cierre documental TB2 | BV-T55 | Resolución de 15 observaciones y Sprint 3 | Corrección de imágenes `.png.jpeg`, trazabilidad, Sprint 3, Performance Report y Anexos. | 6 | Diego / Ghorghet / Sebastian | Done |
+
+##### 4.2.3.4. Development Evidence for Sprint 3 Review
+
+| Repositorio | Rama | Commit ID | Mensaje de Commit (Conventional Commits) | Autor |
+|---|---|:---:|---|---|
+| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `c1edf6f` | `feat(i18n): add en_US default and es_419 resource bundles` | Ghorghet |
+| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `ab7770c` | `feat(security): sign digital certificates with HMAC-SHA256 issuer signature` | Sebastian Tavara |
+| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `03cee80` | `feat(volunteering): auto-create volunteer profile, expose volunteerId, and add DemoDataSeeder` | Sebastian Tavara |
+| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `eddaf04` | `test(backend): add H2 test suite with JUnit 5 domain, integration, and Cucumber BDD tests` | Diego Cabrejos |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `main` | `7990c8e` | `feat(core): configure BASE_URL constant, Room3 local database, and real REST bindings` | Sebastian Tavara |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `main` | `86d7052` | `feat(location-qr): add GPS proximity, OpenStreetMap view, Nominatim geocoding, and CameraX ML Kit QR verification` | Ghorghet |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `main` | `a7ada49` | `feat(ui): apply Flat UI without emojis, en_US default i18n, and ACM-IEEE CIP terms` | Diego Cabrejos |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `main` | `059fca3` | `test(android): replace template test with mapper, GPS, QR, and certificate unit tests` | Sebastian Tavara |
+| [BlockVoluntariado-iOS](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS) | `develop` | `be61317` | `feat(core): add ApiConfig, AppSettings en_US i18n, sqflite database, and Flat UI iOS theme` | Sebastian Tavara |
+| [BlockVoluntariado-iOS](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS) | `develop` | `718d03e` | `feat(data): implement REST clients, sqflite cache, GPS location, Nominatim, and QR parser` | Ghorghet |
+| [BlockVoluntariado-iOS](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS) | `develop` | `dc95f9d` | `feat(ios-ui): apply iOS Flat UI, Cupertino navigation, camera QR, OSM, and ACM-IEEE CIP terms` | Diego Cabrejos |
+| [BlockVoluntariado-iOS](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS) | `develop` | `1c67b90` | `test(ios): add unit and widget tests for GPS, QR parser, DTOs, and Flat UI` | Sebastian Tavara |
+| [BlockVoluntariado-website](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website) | `main` | `0d95b9d` | `feat(landing-media): add About the Product and About the Team video slots and fix APK path` | Ghorghet |
+| [BlockVoluntariado-website](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website) | `main` | `a43d2f9` | `feat(landing-ui): replace all emojis with crisp SVG icons and complete EN/ES i18n` | Diego Cabrejos |
+| [BlockVoluntariado-website](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website) | `main` | `b8806ca` | `docs(legal): add ACM-IEEE and CIP Terms and Conditions and Law 29733 Privacy Policy` | Sebastian Tavara |
+
+##### 4.2.3.5. Testing Suite Evidence for Sprint 3 Review
+
+A continuación se reportan los resultados reales ejecutados tras las ediciones finales de Sprint 3, diferenciando claramente lo ejecutado en entorno JVM/Gradle de las pruebas pendientes de SDK Flutter/macOS:
+
+| Repositorio | Suite / Comando Ejecutado | Casos Ejecutados | Fallos / Omitidos | Cobertura Funcional Verificada | Estado |
+|---|---|:---:|:---:|---|:---:|
+| `Blockvoluntariado-platform` | `./mvnw.cmd test` (JUnit 5 + H2 + Cucumber 8.1.0 BDD) | **17** | 0 fallos / 0 omitidos | `ConvocatoriaDomainTest`, `PostulacionDomainTest`, `DigitalCertificateIntegrityTest`, `ActividadVoluntariadoDomainTest`, `AuthAndVolunteeringIntegrationTest`, `ApplicationAndRecognitionIntegrationTest`, `RunCucumberTest` (2 `.feature`). | **PASS (verificado)** |
+| `BlockVoluntariado-android` | `.\gradlew.bat testDebugUnitTest --no-daemon` | **13** | 0 fallos / 0 omitidos | `DistanceCalculatorTest` (3), `QrPayloadParserTest` (4), `ConvocatoriaMapperTest` (2), `VolunteerMapperTest` (2), `DigitalCertificateDtoTest` (2) + `compileDebugKotlin` (`BUILD SUCCESSFUL`). | **PASS (verificado)** |
+| `BlockVoluntariado-iOS` | `core_services_test.dart`, `widget_test.dart`, `volunteering_page_test.dart` | Verificación estática local | N/A (sin Flutter/macOS en equipo local) | Validación estática de 0 emojis y 0 imports rotos; ejecución de `flutter test` pendiente al compilar en Flutter/Xcode. | **Código listo; ejecución en Flutter/macOS pendiente** |
+| `BlockVoluntariado-website` | Escaneo estático HTML/JS/CSS | 100 % archivos | 0 emojis / 0 claves faltantes | Verificación de 0 emojis, 0 claves `data-i18n` faltantes y ruta exacta `Downloads/app-debug.apk`. | **PASS (verificado)** |
+
+##### 4.2.3.6. Integración de Funcionalidades Exigidas por Rúbrica (Android, iOS, Backend y Web)
+
+| Requisito de Rúbrica | Implementación Real en Android (`BlockVoluntariado-android`) | Implementación Real en Flutter/iOS (`BlockVoluntariado-iOS`) | Estado de Integración |
+|---|---|---|---|
+| **Almacenamiento Local** | `androidx.room3` + `AndroidSQLiteDriver` (`AppDatabase`, `ConvocatoriaEntity`, `VolunteerProfileEntity`, `FavoriteEntity`). | `sqflite` (`AppDatabase` con tablas `convocatorias`, `favorites`, `volunteer_profile`, `applications`) + `SharedPreferences`. | **Integrado con caché offline y respaldo REST** |
+| **Recurso Interno del Dispositivo** | GPS (`LocationManager` + Haversine en `LocationHelper`) y Cámara (`CameraX` + permisos `ACCESS_FINE_LOCATION` y `CAMERA`). | GPS (`geolocator` + `LocationService`) y Cámara (`mobile_scanner` + `NSCameraUsageDescription` y `NSLocationWhenInUseUsageDescription`). | **Integrado en Android y preparado en iOS** |
+| **Servicio RESTful Propio** | Retrofit + `OkHttp` con `ApiConstants.BASE_URL` configurable en 1 línea para futuro enlace Azure. | `http` + `GetIt` (`service_locator.dart`) con `ApiConfig.baseUrl` configurable en 1 línea. | **Integrado (requiere actualización de URL al desplegar en Azure)** |
+| **Servicio Externo de Terceros** | **OpenStreetMap** (`osmdroid-android`) + geocodificación gratuita **Nominatim** (`NominatimService`). | Mapa estático **OpenStreetMap** + geocodificación **Nominatim** (`NominatimGeocoder`). | **Integrado sin llaves propietarias de pago** |
+| **Aprendizaje Autónomo** | Escaneo QR en vivo con **Google ML Kit Barcode Scanning** + generación QR con **ZXing**. | Escaneo QR nativo con `mobile_scanner` (AVFoundation iOS / CameraX) + generación con `qr_flutter`. | **Integrado en app Android y codificado en Flutter/iOS** |
+| **Mecanismo de Certificados** | Verificación de hash SHA-256 + `issuerSignature` (**HMAC-SHA256** emitido por Spring Boot). | Verificación contra `/v1/certificados/verificar/{hash}` validando `integrityVerified` + `issuerSignature`. | **Integrado y verificado por pruebas unitarias e integración** |
+| **Idioma por defecto, a11y y Ética** | `en_US` por defecto (`es_419` alternable), `contentDescription` en iconos y Términos **ACM/IEEE y CIP** obligatorios en registro. | `en_US` por defecto (`es_419` alternable), `Semantics` y `CupertinoAlertDialog` de Términos **ACM/IEEE y CIP** obligatorio. | **Integrado y verificado en código** |
+
+---
 
 ### 4.3. Validation Interviews
 
