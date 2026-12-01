@@ -133,10 +133,13 @@ A lo largo de todo el ciclo hasta el Trabajo Final (TB2), el equipo consolidó c
     - [4.2. Landing Page & Mobile Application Implementation](#42-landing-page--mobile-application-implementation)
       - [4.2.1. Sprint 1](#421-sprint-1)
       - [4.2.2. Sprint 2](#422-sprint-2)
+      - [4.2.3. Sprint 3 — Trabajo Final (TB2)](#423-sprint-3--trabajo-final-tb2)
     - [4.3. Validation Interviews](#43-validation-interviews)
+    - [4.4. Technical Architecture & Codebase Assessment](#44-technical-architecture--codebase-assessment)
+    - [4.5. Team Performance Report](#45-team-performance-report)
 - [Conclusiones](#conclusiones)
   - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
-- [Video de Exposición del Trabajo Parcial](#video-de-exposición-del-trabajo-parcial)
+- [Video de Exposición del Trabajo Final (TB2)](#video-de-exposición-del-trabajo-final-tb2)
 - [Glosario](#glosario)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
@@ -162,7 +165,7 @@ En el siguiente cuadro se describen las acciones realizadas y enunciados de conc
 ## Objetivos SMART
 ### 1. Cabrejos Chocco, Diego Alexander
 * **Objetivo SMART 1 (Especialización en Desarrollo Android con Kotlin y Compose):**
-  * **Declaración:** Completar la especialización oficial **Meta / Google Android Developer Professional Certificate y dominio avanzado de Jetpack Compose** en un plazo de **6 meses** posteriores a la graduación universitaria, dedicando 10 horas semanales a proyectos prácticos en Kotlin, Jetpack Compose, Room, Coroutines y arquitectura modular (reemplazando el examen Google Associate Android Developer por su retiro oficial).
+  * **Declaración:** Completar la especialización oficial **Meta / Google Android Developer Professional Certificate y dominio avanzado de Jetpack Compose** en un plazo de **6 meses** posteriores a la graduación universitaria, dedicando 10 horas semanales a proyectos prácticos en Kotlin, Jetpack Compose, Room, Coroutines y arquitectura modular (sustituyendo la antigua certificación Android retirada por la ruta vigente).
   * **S (Específico):** Completar la ruta certificada de desarrollo Android moderno con Kotlin y arquitectura limpia.
   * **M (Medible):** Aprobar el 100 % de los módulos y el proyecto capstone evaluado con calificación mínima del 85 %.
   * **A (Alcanzable):** Apoyado en la experiencia de codificación nativa en Kotlin del proyecto de curso.
@@ -2280,11 +2283,11 @@ A continuación se reportan los resultados reales ejecutados tras las ediciones 
 
 ### 4.3. Validation Interviews
 
-La validación con usuarios en esta etapa se orienta a evaluar la usabilidad y adecuación funcional del incremento del Sprint 1 (Landing Page pública y prototipo interactivo móvil) con representantes de ambos segmentos objetivos: estudiantes universitarios y coordinadores de organizaciones sociales.
+La validación del producto abarca la evolución desde el incremento del Sprint 1 (Landing Page y prototipo interactivo) hasta el incremento funcional del **Trabajo Final (TB2)** (aplicación Android con Room3, GPS, OpenStreetMap y escáner QR, backend Spring Boot con HMAC-SHA256, versión Flutter iOS y Landing Page actualizada), con representantes de ambos segmentos objetivos: estudiantes universitarios y coordinadores de organizaciones sociales.
 
 #### 4.3.1. Diseño de Entrevistas de Validación
 
-El protocolo de prueba se estructura en torno a tareas de usuario guiadas, evaluadas bajo el marco de las diez heurísticas de usabilidad de Jakob Nielsen y los principios de accesibilidad WCAG 2.1:
+El protocolo de prueba se estructura en torno a tareas guiadas de usuario, evaluadas bajo las diez heurísticas de usabilidad de Jakob Nielsen y los principios de accesibilidad WCAG 2.1 (`en_US` por defecto, etiquetas descriptivas y contraste alto):
 
 ### Landing Page
   Pregunta 1. ¿Qué impresión te produjo el diseño visual de la Landing Page al ingresar por primera vez?
@@ -2312,44 +2315,61 @@ El protocolo de prueba se estructura en torno a tareas de usuario guiadas, evalu
 
 #### 4.3.2. Registro y Planificación de Pruebas con Usuarios
 
-Las sesiones de validación se programan en modalidad remota y presencial, registrando audio y video para posterior análisis de patrones de interacción y dificultades de navegación:
+Se define la matriz de sesiones de validación para el cierre del proyecto, manteniendo un registro estructurado de participantes, tareas evaluadas, canal y métricas clave. El registro definitivo de fechas ejecutadas, grabaciones y transcripciones se consolida junto con el video final de validación:
 
-| Identificador | Participante | Segmento Objetivo | Tarea Evaluada | Canal / Modalidad | Métrica Clave |
-|---|---|---|---|---|---|
-| ENT-VAL-01 | Estudiante Universitario (Ingeniería) | Segmento 1: Voluntarios | Búsqueda y postulación a convocatoria | Remoto (Google Meet) | Tiempo en tarea y tasa de éxito |
-| ENT-VAL-02 | Estudiante Universitaria (Comunicaciones) | Segmento 1: Voluntarios | Revisión de certificados y logros | Remoto (Google Meet) | Facilidad percibida y satisfacción |
-| ENT-VAL-03 | Coordinador de Voluntariado (ONG TECHO) | Segmento 2: Organizaciones | Publicación y gestión de postulantes | Presencial / Remoto | Comprensión de flujo y completitud |
-| ENT-VAL-04 | Coordinadora Social (Kallpa) | Segmento 2: Organizaciones | Registro de asistencia y emisión | Remoto (Teams) | Claridad de controles e iconografía |
+| Identificador | Participante | Segmento Objetivo | Tarea Evaluada | Canal / Modalidad | Métrica Clave | Estado de Registro |
+|---|---|---|---|---|---|---|
+| ENT-VAL-01 | Estudiante Universitario (Ingeniería) | Segmento 1: Voluntarios | Búsqueda con GPS, filtro y postulación | Remoto / Dispositivo físico | Tiempo en tarea y tasa de éxito | Planificada para grabación TB2 |
+| ENT-VAL-02 | Estudiante Universitaria (Comunicaciones) | Segmento 1: Voluntarios | Escaneo QR y verificación de certificado HMAC-SHA256 | Remoto / Dispositivo físico | Facilidad percibida y satisfacción | Planificada para grabación TB2 |
+| ENT-VAL-03 | Coordinador de Voluntariado (ONG) | Segmento 2: Organizaciones | Publicación con geocodificación Nominatim y postulantes | Presencial / Remoto | Comprensión de flujo y completitud | Planificada para grabación TB2 |
+| ENT-VAL-04 | Coordinadora Social | Segmento 2: Organizaciones | Registro de asistencia e idioma `en_US` / `es_419` | Remoto (Teams) | Claridad de controles e iconografía | Planificada para grabación TB2 |
 
 #### 4.3.3. Evaluaciones Heurísticas
 
-Las observaciones recolectadas se categorizan según la escala de severidad de problemas de usabilidad (0 = Sin problema, 1 = Problema superficial, 2 = Problema menor, 3 = Problema mayor, 4 = Catástrofe de usabilidad):
+Las observaciones recolectadas por el equipo durante las revisiones de Sprint 1, Sprint 2 y Sprint 3 se categorizan según la escala de severidad de usabilidad (0 = Sin problema, 1 = Superficial, 2 = Menor, 3 = Mayor, 4 = Catástrofe):
 
-| Código | Heurística Involucrada | Severidad (1-4) | Descripción del Hallazgo | Acción de Mejora Implementada |
-|---|---|:---:|---|---|
-| HEU-01 | Visibilidad del estado del sistema | 2 | El usuario requiere confirmación visual más evidente al enviar la postulación. | Se añadió un diálogo modal y Snackbar de confirmación inmediata con ID de solicitud. |
-| HEU-02 | Correspondencia entre el sistema y el mundo real | 1 | La terminología en filtros de búsqueda debe usar categorías estándar de causas sociales. | Se estandarizaron categorías acordes a los ODS de Naciones Unidas (Educación, Salud, Ambiente). |
-| HEU-03 | Reconocimiento antes que recuerdo | 2 | En formularios secuenciales de creación de convocatoria, el paso 2 no resumía los datos del paso 1. | Se integró una tarjeta de resumen previo al envío final de la convocatoria. |
+| Código | Heurística Involucrada | Severidad (1-4) | Versión Evaluada / Evaluadores | Descripción del Hallazgo | Acción de Mejora Implementada |
+|---|---|:---:|---|---|---|
+| HEU-01 | Visibilidad del estado del sistema | 2 | Sprint 1–3 (Diego Cabrejos, Sebastian Tavara) | El usuario requería confirmación visual más evidente al enviar la postulación y verificar certificados. | Se añadió diálogo modal/Snackbar inmediata y verificador QR + HMAC-SHA256. |
+| HEU-02 | Correspondencia entre el sistema y el mundo real | 1 | Sprint 1–3 (Ghorghet Tuncar) | La terminología en filtros debía reflejar categorías estándar, cercanía GPS y mapa abierto. | Se estandarizaron categorías, filtro por distancia Haversine (*Near me*) y mapa OpenStreetMap. |
+| HEU-03 | Consistencia y estándares (Flat UI y Accesibilidad) | 2 | Sprint 3 / TB2 (Diego Cabrejos, Ghorghet Tuncar) | Existencia de emojis informales, textos mixtos en español/inglés y falta de consentimiento ético explícito. | Se eliminaron todos los emojis en Android, iOS y Web, se fijó `en_US` por defecto y se integró aceptación obligatoria de Términos ACM/IEEE y CIP. |
 
 ---
 
-
-
 ### 4.4. Technical Architecture & Codebase Assessment
 
-BlockVoluntariado implementa una arquitectura desacoplada y orientada al dominio en sus tres pilares tecnológicos:
+BlockVoluntariado implementa una arquitectura desacoplada y orientada al dominio en sus cuatro pilares tecnológicos:
 
 1. **Backend REST API (`Blockvoluntariado-platform`):**
-   - **Arquitectura DDD por Capas:** El backend se estructura en paquetes delimitados por Bounded Context (`iam`, `volunteering`, `applications`, `participation`, `recognition`, `volunteers`, `notifications`), divididos internamente en `domain`, `application`, `infrastructure` e `interfaces.rest`.
-   - **Seguridad e Integridad:** Filtros JWT de Spring Security para autorización basada en roles (`ROLE_STUDENT`, `ROLE_ONG`), validación declarativa con Bean Validation (`@NotNull`, `@Size`, `@Email`), y persistencia relacional mediante Spring Data JPA sobre MySQL 8.
-   - **Documentación Viva de APIs:** Integración con Springdoc OpenAPI 3.0 que genera de forma interactiva y tipada las definiciones de Swagger UI en `/swagger-ui.html`.
+   - **Arquitectura DDD por Capas:** Paquetes delimitados por Bounded Context (`iam`, `volunteering`, `applications`, `participation`, `recognition`, `volunteers`, `notifications`) divididos en `domain`, `application`, `infrastructure` e `interfaces.rest`.
+   - **Seguridad e Integridad:** Filtros JWT de Spring Security, auto-creación de perfil + `DemoDataSeeder`, firma de certificados mediante hash **SHA-256 + `issuerSignature` HMAC-SHA256** (`integrityVerified`), i18n `en_US`/`es_419` y suite automatizada con **H2, JUnit 5 y Cucumber BDD**.
+   - **Documentación Viva de APIs:** Integración con Springdoc OpenAPI 3.0 en `/swagger-ui.html`.
 
-2. **Aplicación Móvil Android (`BlockVoluntariado-android`):**
-   - **Clean Architecture & MVVM:** Separación en capa de datos (Data Sources locales con DataStore y remotos vía Retrofit/OkHttp), capa de dominio (casos de uso) y capa de presentación (ViewModels con `StateFlow` y vistas reactivas en Jetpack Compose).
-   - **Diseño Declarativo con Material Design 3:** Empleo exclusivo de Jetpack Compose, garantizando fluidez, modo oscuro/claro y consistencia con los lineamientos visuales de Figma.
+2. **Aplicación Móvil Nativa Android (`BlockVoluntariado-android`):**
+   - **Clean Architecture & MVVM:** Conectividad REST con Retrofit/OkHttp mediante la constante única `ApiConstants.BASE_URL` y persistencia local oficial mediante **`androidx.room3` + `AndroidSQLiteDriver`**.
+   - **Sensores y Aprendizaje Autónomo:** GPS (`LocationHelper` + Haversine), mapa **OpenStreetMap** (`osmdroid`) + **Nominatim** y escáner/generador QR con **CameraX + Google ML Kit + ZXing**.
+   - **Diseño Flat UI & Ética:** Jetpack Compose Material Design 3 con la paleta del informe, cero emojis, `en_US` por defecto y Términos ACM/IEEE + CIP obligatorios.
 
-3. **Landing Page Web (`BlockVoluntariado-website`):**
-   - **Arquitectura Web Moderna:** Sitio estático de alto rendimiento construido con HTML5 semántico, CSS3 modular (Flexbox y CSS Grid) y JavaScript ES6+, optimizado para tiempos de carga inmediatos y publicado en GitHub Pages con soporte de CDN global.
+3. **Aplicación Móvil Flutter / iOS (`BlockVoluntariado-iOS`):**
+   - **Arquitectura Modular (`get_it` + `sqflite` + `http`):** Desacoplamiento en capas de dominio, aplicación, infraestructura y presentación, con caché local SQLite, `ApiConfig.baseUrl` centralizado, `geolocator`, `NominatimGeocoder` y `mobile_scanner` / `qr_flutter`.
+   - **Diseño iOS Nativo:** Navegación inline con chevron `<` (`BvIosHeader`), SF Symbols (`CupertinoIcons`), listas `InsetGrouped` con divisores de `0.5px`, `CupertinoSwitch`, `SafeArea` y tipografía `.SF Pro Text` sin emojis.
+
+4. **Landing Page Web (`BlockVoluntariado-website`):**
+   - **Arquitectura Web Moderna:** Sitio estático HTML5/CSS3/ES6 con modo claro/oscuro, iconos vectoriales SVG inline (0 emojis), internacionalización EN/ES completa, enlace `Downloads/app-debug.apk`, bloques de video `#about-the-product` y `#about-the-team` (`js/videos.js`) y documentos legales `terms.html` (ACM/IEEE y CIP) y `privacy.html` (Ley 29733).
+
+---
+
+### 4.5. Team Performance Report
+
+En cumplimiento del cierre de gestión del Trabajo Final (TB2), se documenta el reporte de desempeño bajo la coordinación de **Sebastian Tavara Correa** en el rol de **Team Leader**:
+
+| Integrante | Rol Asignado (TB2) | Responsabilidades y Entregables Acreditados | Participación GitFlow / Conventional Commits | Valoración |
+|---|---|---|---|---|
+| **Tavara Correa, Sebastian Oswaldo** | **Team Leader** · Backend Core, Room3 y Pruebas | Coordinación técnica de los 5 repositorios; firma HMAC-SHA256 e inicialización de perfil/`DemoDataSeeder` en Platform; migración `Room3` + REST y 5 suites JUnit 4 en Android; `ApiConfig`/`AppSettings`/`AppDatabase` y tests en Flutter/iOS; documentos legales ACM/IEEE+CIP en Website y Performance Report. | Commits firmados en `platform`, `android`, `iOS`, `website` y `report` cumpliendo revisiones y pruebas automatizadas. | Alto desempeño y liderazgo técnico efectivo |
+| **Tuncar Vila, Ghorghet Saul** | Integración GPS, Mapas, QR y Persistencia Flutter/iOS | Locales i18n en Backend; GPS Haversine, OpenStreetMap `osmdroid`, Nominatim y CameraX + ML Kit QR en Android; clientes REST, DAOs `sqflite`, geolocalización y parser QR en Flutter/iOS; slots de video y fix APK en Website; resolución de observaciones AV2 en el informe. | Commits constantes `feat(...)` y `docs(...)` en los 5 repositorios. | Alto desempeño en sensores, mapas y capa de datos |
+| **Cabrejos Chocco, Diego Alexander** | Diseño Flat UI, i18n, Pruebas BDD y Documentación | Suite de 17 pruebas JUnit 5 + Cucumber BDD en Platform; Flat UI sin emojis, `en_US` y Términos ACM/IEEE+CIP en Android; Cupertino iOS Flat UI en Flutter; reemplazo total de emojis por SVG y traducciones EN/ES en Website; consolidación Sprint 3 en el informe. | Commits equilibrados en los 5 repositorios garantizando consistencia visual, ética y documental. | Alto desempeño en UX/UI, calidad y documentación |
+
+**Conclusión de Liderazgo (Team Leader):** La distribución equitativa mediante Conventional Commits permitió completar el alcance técnico de los 5 repositorios, dejando trazados con transparencia los artefactos verificados localmente (`platform` y `android`) y las validaciones pendientes en entorno macOS/Azure (`iOS` y redespliegue cloud).
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
@@ -2357,31 +2377,24 @@ BlockVoluntariado implementa una arquitectura desacoplada y orientada al dominio
 
 ## Conclusiones y recomendaciones
 
-El análisis y desarrollo de BlockVoluntariado durante el ciclo TB1 permite extraer las siguientes conclusiones y recomendaciones clave:
+El desarrollo iterativo de **BlockVoluntariado** hasta el cierre del **Trabajo Final (TB2)** permite establecer las siguientes conclusiones respaldadas por la evidencia técnica obtenida:
 
-1. **Centralización y compatibilidad del voluntariado:** La investigación con estudiantes universitarios y coordinadores de ONG evidenció que el principal obstáculo para el compromiso social no es la falta de interés, sino la dispersión de oportunidades y la incompatibilidad con los horarios académicos. BlockVoluntariado resuelve este problema mediante un modelo de datos estructurado que filtra convocatorias por proximidad, disponibilidad horaria y competencias.
-2. **Robustez mediante Domain-Driven Design:** La adopción de patrones estratégicos de DDD (Bounded Contexts, Context Mapping, Domain Message Flows) permitió delimitar responsabilidades claras entre el ciclo de vida de convocatorias, postulaciones, acreditación de asistencia y emisión de constancias, evitando el crecimiento desordenado y garantizando la modularidad del backend.
-3. **Inmutabilidad y valor del reconocimiento:** La incorporación de hashes criptográficos SHA-256 en la emisión y validación de certificados digitales aporta un valor diferencial al estudiante para su currículum vitae y a la universidad para la convalidación de horas de servicio comunitario, eliminando el riesgo de constancias apócrifas.
-4. **Recomendaciones para el siguiente ciclo (TP/TF):** Para las siguientes iteraciones se recomienda profundizar en la suite de pruebas automatizadas con Cucumber/BDD para aceptación de usuarios, completar las entrevistas de validación con usuarios en campo y expandir la analítica de impacto social en el panel de control de las ONG.
+1. **Integración real entre clientes móviles, almacenamiento local y sensores:** Frente al corte inicial que empleaba repositorios en memoria, la entrega final incorpora persistencia SQLite en **`androidx.room3` (`AndroidSQLiteDriver`)** para Android y **`sqflite`** para Flutter/iOS, junto con geolocalización GPS (Haversine), mapas OpenStreetMap + Nominatim y lectura/generación QR con ML Kit, ZXing y `mobile_scanner`.
+2. **Modularidad DDD y pruebas automatizadas reproducibles:** La separación por Bounded Contexts en `Blockvoluntariado-platform` facilitó implementar una suite ejecutable con H2 y **Cucumber BDD** (**17 pruebas superadas, 0 fallos**), mientras que Android reemplazó las pruebas de plantilla por **5 suites reales con 13 pruebas unitarias superadas (0 fallos)**. El uso de una constante única (`ApiConstants.BASE_URL` y `ApiConfig.baseUrl`) permite apuntar al redespliegue en Azure sin alterar los repositorios ni casos de uso.
+3. **Autenticidad criptográfica y cumplimiento ético:** La verificación de certificados combina el resumen **SHA-256** con **firma HMAC-SHA256 del emisor (`issuerSignature`)** y comprobación `integrityVerified` en servidor, evitando depender de hashes simples recalculables. Todas las interfaces incorporan aceptación explícita de Términos basados en los códigos éticos **ACM/IEEE y CIP**, idioma `en_US` por defecto y cero emojis.
+4. **Limitaciones reconocidas y trabajo futuro:** Al no disponerse de hardware macOS ni SDK Flutter en el entorno local actual, la ejecución de `flutter test` y la generación del binario IPA en Xcode quedan pendientes de corrida en entorno Apple/CI; asimismo, tras redesplegar el backend en la nueva cuenta de Azure se deberá actualizar la URL base y recompilar el APK distribuido desde `Downloads/app-debug.apk`.
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
-# Video de Exposición del Trabajo Parcial (TB1)
+# Video de Exposición del Trabajo Final (TB2)
 
-A continuación se presentan los enlaces a las grabaciones oficiales de sustentación del Trabajo Parcial, preparadas por el equipo de desarrollo de acuerdo con los lineamientos de la rúbrica de evaluación:
+A continuación se organizan los espacios de las grabaciones oficiales del **Trabajo Final (TB2)**, vinculados con las secciones públicas configuradas en la Landing Page (`BlockVoluntariado-website`, archivo `js/videos.js`):
 
-## Video About the Team
-- **Descripción:** Presentación formal de los integrantes del equipo, roles según la matriz LACX, metodología de trabajo y dinámica colaborativa.
-- **Enlace de visualización:** [URL de video en OneDrive / Stream / YouTube]
-- **Participantes:** Cabrejos Chocco, Diego Alexander; Tavara Correa, Sebastian Oswaldo; Tuncar Vila, Ghorghet Saul.
-
-## Video About the Product
-- **Descripción:** Explicación detallada de la propuesta de valor de BlockVoluntariado, los segmentos objetivo abordados, el modelo de negocio social y la arquitectura técnica de la plataforma.
-- **Enlace de visualización:** [URL de video en OneDrive / Stream / YouTube]
-
-## Video App Validation
-- **Descripción:** Demostración en vivo de los productos desarrollados durante el Sprint 1: navegación en la Landing Page web, exploración de endpoints interactivos en Swagger UI y ejecución de los flujos core en la aplicación Android.
-- **Enlace de visualización:** [URL de video en OneDrive / Stream / YouTube]
+| Video Requerido | Descripción del Contenido | Enlace en Web / Estado |
+|---|---|---|
+| **About the Team** | Presentación de los integrantes (`AlmasEnAccion`), liderazgo de Sebastian Tavara, roles de Diego Cabrejos y Ghorghet Tuncar y flujo colaborativo GitFlow. | Espacio listo en Landing (`#about-the-team` / `js/videos.js` -> `VIDEO_LINKS.aboutTeam`) · *Enlace definitivo por insertar tras grabación final* |
+| **About the Product** | Propuesta de valor, arquitectura DDD + C4, demostración de mapa OpenStreetMap, GPS, QR ML Kit/ZXing y certificados HMAC-SHA256. | Espacio listo en Landing (`#about-the-product` / `js/videos.js` -> `VIDEO_LINKS.aboutProduct`) · *Enlace definitivo por insertar tras grabación final* |
+| **App Validation** | Demostración en vivo de las interacciones con usuarios objetivo (estudiantes y ONG), flujos en Android/Web y análisis de resultados y heurísticas. | *Enlace de grabación de validación por insertar tras sesiones finales en campo* |
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
@@ -2389,11 +2402,13 @@ A continuación se presentan los enlaces a las grabaciones oficiales de sustenta
 
 - **Bounded Context:** Límite explícito dentro del cual un modelo de dominio particular es aplicable y mantiene una consistencia terminológica estricta.
 - **Comando (Command):** Mensaje que expresa una intención directa de modificar el estado del sistema en un agregado de dominio.
+- **Cucumber BDD:** Marco de pruebas orientado al comportamiento que vincula especificaciones Gherkin (`Given-When-Then`) con pasos automatizados ejecutables en Java/JUnit.
 - **Evento de Dominio (Domain Event):** Hecho relevante ocurrido en el pasado dentro del dominio del negocio que no puede modificarse.
-- **Context Map:** Artefacto que describe las relaciones estructurales, dependencias y contratos de integración entre diferentes Bounded Contexts.
-- **Modelo C4:** Marco formal de documentación arquitectónica compuesto por cuatro niveles jerárquicos de abstracción: Contexto, Contenedores, Componentes y Código.
-- **SHA-256 (Secure Hash Algorithm):** Función criptográfica unidireccional empleada para garantizar la integridad e inmutabilidad de los certificados emitidos.
-- **Sprint Backlog:** Subconjunto priorizado de elementos del Product Backlog seleccionados para su implementación durante un Sprint específico.
+- **HMAC-SHA256:** Código de autenticación de mensajes basado en clave secreta del servidor y función SHA-256 para acreditar integridad y autoría del emisor en certificados digitales.
+- **Google ML Kit / ZXing:** Bibliotecas utilizadas en Android para reconocimiento en tiempo real de códigos QR con CameraX y generación de matrices QR verificables.
+- **Nominatim / OpenStreetMap:** Servicio abierto de cartografía y geocodificación utilizado para convertir direcciones en coordenadas geográficas sin costos propietarios.
+- **Room3 (`androidx.room3`):** Biblioteca oficial de persistencia SQLite en Android con soporte Kotlin/KSP y `AndroidSQLiteDriver`.
+- **SHA-256 (Secure Hash Algorithm):** Función criptográfica de resumen utilizada como huella digital de los datos del certificado antes de la firma HMAC.
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
@@ -2404,17 +2419,37 @@ A continuación se presentan los enlaces a las grabaciones oficiales de sustenta
 - DDD Crew. (2021). *Context Mapping*. GitHub. https://github.com/ddd-crew/context-mapping
 - Evans, E. (2003). *Domain-Driven Design: Tackling Complexity in the Heart of Software*. Addison-Wesley Professional.
 - Brown, S. (2018). *The C4 model for visualising software architecture*. https://c4model.com/
+- ACM / IEEE-CS Joint Task Force. (2018). *Software Engineering Code of Ethics and Professional Practice*. https://www.acm.org/code-of-ethics
+- Colegio de Ingenieros del Perú (CIP). *Código de Ética Profesional*.
 - Comisión Económica para América Latina y el Caribe (CEPAL). (2021). *El rol del voluntariado y la participación juvenil en la recuperación y el desarrollo en América Latina*. Naciones Unidas.
 - Programa de los Voluntarios de las Naciones Unidas (VNU). (2022). *Informe sobre el estado del voluntariado en el mundo 2022: Crear sociedades igualitarias e inclusivas*. Naciones Unidas.
-- Idealist. (2024). *Conectando personas que quieren hacer el bien*. https://www.idealist.org
-- Hacesfalta. (2024). *Voluntariado y proyectos de impacto social*. https://www.hacesfalta.org
-- Catchafire. (2024). *Skills-based volunteer matching platform*. https://www.catchafire.org
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
 # Anexos
 
-En esta sección se compilan las hojas de estilo aplicadas para la renderización e impresión del informe en formato PDF, garantizando paginación consistente conforme a las normas de presentación institucional de la UPC.
+## Anexo A: Hojas de Estilo y Sistema Visual (Flat UI Multiplataforma)
+
+La especificación unificada aplicada en Landing Page (`css/styles.css`, `css/theme.css`), Android (`Color.kt`, `Theme.kt`) y Flutter iOS (`lib/core/theme.dart`) utiliza los siguientes tokens cromáticos y reglas de estilo:
+
+| Token | Valor HEX | Uso en Landing Page / Android / iOS |
+|---|:---:|---|
+| `BVBlue` (Primary) | `#014F92` | Barra institucional, títulos destacados, acciones principales secundarias y navegación activa |
+| `BVOrange` (Secondary / CTA) | `#FE6802` | Botones de llamada a la acción (*Get started*, *Apply*, *Publish*) y etiquetas destacadas |
+| `BVElectricBlue` (Accent) | `#0866C6` | Enlaces interactivos y estados enfocados |
+| `BVCanvas` (Background Light) | `#F5F7FA` | Fondo neutro limpio de pantallas y secciones |
+| `BVInk` (Text Light) | `#17202A` | Tipografía principal de alto contraste (`w400` / `w500` / `w600`) |
+| `BVDark` / `BVDarkCard` | `#0B1220` / `#141F33` | Fondo y tarjetas planas en modo oscuro con bordes de `1px` y divisores de `0.5px` |
+
+## Anexo B: Términos y Condiciones del Servicio (Marco Ético ACM/IEEE y CIP + Ley 29733)
+
+Los flujos de registro móvil (Android e iOS) y la Landing Page (`html/terms.html` y `html/privacy.html`) implementan de manera obligatoria los siguientes principios:
+
+1. **Veracidad e Integridad Académica y Social:** Todo registro de asistencia, horas acreditadas y postulación debe reflejar participación real; queda prohibida la alteración de hashes o constancias.
+2. **Privacidad y Protección de Datos (Ley N.º 29733):** El acceso a GPS y Cámara ocurre exclusivamente bajo permiso explícito durante la sesión activa, sin rastreo en segundo plano ni almacenamiento de video.
+3. **Equidad y Transparencia:** Las organizaciones aliadas publican condiciones veraces de convocatoria y evalúan postulaciones sin discriminación.
+
+## Anexo C: Hoja de Estilo de Impresión del Informe PDF
 
 <style>
 @media print {
