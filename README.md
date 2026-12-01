@@ -1992,8 +1992,8 @@ El Sprint Backlog descompone el objetivo de AV2 en tareas técnicas, entregables
 
 Las evidencias de desarrollo vinculan las ramas, commits y entregables de código fuente de BlockVoluntariado con el periodo correspondiente al Sprint 2. Se consignan mensajes visibles en las capturas aportadas por el equipo y se distinguen los commits **dentro del Sprint** de los antecedentes anteriores.
 
-| Repositorio | Rama  | Mensaje de Commit (Conventional Commits) | Fecha | Autor |
-|---|---|:---:|---|:---:|---|
+| Repositorio | Rama | Mensaje de Commit (Conventional Commits) | Fecha | Autor |
+|---|---|---|:---:|---|
 | [BlockVoluntariado-iOS](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS) | `develop` | `feat(volunteering): add volunteering creation form page in presentation layer` | 2026-11-11 | Ghorghet Tuncar |
 | [BlockVoluntariado-iOS](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS) | `develop` | Merge PR #11 de `feature/volunteering` | 2026-11-11 | Ghorghet Tuncar |
 | [BlockVoluntariado-iOS](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS) | `develop` | `feat(navigation): add main_page with bottom navigation and link to auth page and discovery_page` | 2026-11-10 | Ghorghet Tuncar |
@@ -2003,6 +2003,7 @@ Las evidencias de desarrollo vinculan las ramas, commits y entregables de códig
 | [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `devDiego` | `feat(audio): add background music toggle` **(antecedente)** | 2026-11-05 | Diego Cabrejos |
 | [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `feat(web): add root redirect controller to swagger and permit public root path` **(antecedente)** | 2026-10-09 | Ghorghet Tuncar |
 | [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `fix(compatibility): target Java 21 LTS for Azure App Service runtime compatibility` **(antecedente)** | 2026-10-08 | Ghorghet Tuncar |
+
 **Evidencia de desarrollo Android:** rama `devDiego`. Los commits del 5 y 6 de noviembre se presentan como antecedentes del incremento Android mostrado en AV2; no se atribuyen a tareas ejecutadas durante el 7–12 de noviembre.
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
@@ -2064,35 +2065,35 @@ Las imágenes muestran la aplicación en **modo DEBUG**. **No acreditan por sí 
 **Evidencia visual de Flutter/iOS — pantalla de bienvenida:**
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
-  <img src="assets/md-images-chapter3/sprint2-ios-01-pantalla-bienvenida.png" alt="Pantalla de bienvenida de BlockVoluntariado en la primera versión Flutter" width="270" style="max-width: 100%; height: auto;" />
+  <img src="assets/md-images-chapter3/sprint2-ios-01-pantalla-bienvenida.png.jpeg" alt="Pantalla de bienvenida de BlockVoluntariado en la primera versión Flutter" width="270" style="max-width: 100%; height: auto;" />
   <p><em>Figura 4.6. Pantalla de bienvenida de BlockVoluntariado en Flutter. Presenta la identidad visual, una ilustración de colaboración y la acción «Empezar». Fuente: captura de ejecución en modo DEBUG compartida por el equipo.</em></p>
 </div>
 
 **Evidencia visual de Flutter/iOS — selección del tipo de acceso:**
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
-  <img src="assets/md-images-chapter3/sprint2-ios-02-seleccion-acceso.png" alt="Pantalla con opciones de acceso de voluntarios y organizaciones" width="270" style="max-width: 100%; height: auto;" />
+  <img src="assets/md-images-chapter3/sprint2-ios-02-seleccion-acceso.png.jpeg" alt="Pantalla con opciones de acceso de voluntarios y organizaciones" width="270" style="max-width: 100%; height: auto;" />
   <p><em>Figura 4.7. Selección de acceso con opciones para registrarse como voluntario u ONG e iniciar sesión. Relacionada con los flujos de HU07 y HU09. Fuente: captura de ejecución en modo DEBUG compartida por el equipo.</em></p>
 </div>
 
 **Evidencia visual de Flutter/iOS — formulario de registro de ONG:**
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
-  <img src="assets/md-images-chapter3/sprint2-ios-03-registro-ong.png" alt="Formulario de registro de una organización en Flutter" width="270" style="max-width: 100%; height: auto;" />
+  <img src="assets/md-images-chapter3/sprint2-ios-03-registro-ong.png.jpeg" alt="Formulario de registro de una organización en Flutter" width="270" style="max-width: 100%; height: auto;" />
   <p><em>Figura 4.8. Interfaz inicial del registro para organizaciones sociales, con campos de nombre corporativo, correo electrónico y contraseña. No constituye evidencia de un registro exitoso. Fuente: captura de ejecución en modo DEBUG compartida por el equipo.</em></p>
 </div>
 
 **Evidencia visual de Flutter/iOS — exploración de oportunidades:**
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
-  <img src="assets/md-images-chapter3/sprint2-ios-04-explorar-oportunidades.png" alt="Pantalla de búsqueda y exploración de oportunidades" width="270" style="max-width: 100%; height: auto;" />
+  <img src="assets/md-images-chapter3/sprint2-ios-04-explorar-oportunidades.png.jpeg" alt="Pantalla de búsqueda y exploración de oportunidades" width="270" style="max-width: 100%; height: auto;" />
   <p><em>Figura 4.9. Vista de descubrimiento de voluntariados con búsqueda, categorías, tarjetas de oportunidades y navegación inferior. Relacionada con HU01 y HU02; la captura no demuestra una consulta REST real. Fuente: captura de ejecución en modo DEBUG compartida por el equipo.</em></p>
 </div>
 
 **Evidencia visual de Flutter/iOS — creación de voluntariado:**
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
-  <img src="assets/md-images-chapter3/sprint2-ios-05-crear-voluntariado.png" alt="Formulario de creación de nueva convocatoria de voluntariado" width="270" style="max-width: 100%; height: auto;" />
+  <img src="assets/md-images-chapter3/sprint2-ios-05-crear-voluntariado.png.jpeg" alt="Formulario de creación de nueva convocatoria de voluntariado" width="270" style="max-width: 100%; height: auto;" />
   <p><em>Figura 4.10. Formulario inicial para crear una convocatoria, con selección de imagen de portada, título y descripción. Relacionado con HU35; su publicación y persistencia deben comprobarse por separado. Fuente: captura de ejecución en modo DEBUG compartida por el equipo.</em></p>
 </div>
 
@@ -2153,21 +2154,21 @@ El Sprint 2 se organizó en frentes diferenciados: finalización y revisión de 
 **Evidencia de colaboración Android:** historial de la rama `devDiego` con los ajustes del 5–6/11, incluidos únicamente como antecedentes. La incorporación de Android al 100 % fue declarada por el equipo; se requiere evidencia del cierre y la aceptación durante el Sprint.
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
-  <img src="assets/md-images-chapter3/EvidenciaAndroid.png" alt="Historial GitHub Android rama devDiego" width="750" style="max-width:100%; height:auto;" />
+  <img src="assets/md-images-chapter3/evidenciaAndroid.png" alt="Historial GitHub Android rama devDiego" width="750" style="max-width:100%; height:auto;" />
   <p><em>Figura 4.11. Contribuciones Android en GitHub, rama devDiego. Fuente: captura facilitada por el equipo.</em></p>
 </div>
 
 **Evidencia de colaboración Flutter/iOS:** historial en `develop` con commits y Pull Requests del 10–11/11 que sí se encuentran dentro del periodo del Sprint 2.
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
-  <img src="assets/md-images-chapter3/EvidenciaIOS.png" alt="Historial GitHub Flutter iOS rama develop" width="750" style="max-width:100%; height:auto;" />
+  <img src="assets/md-images-chapter3/evidenciaIOS.png" alt="Historial GitHub Flutter iOS rama develop" width="750" style="max-width:100%; height:auto;" />
   <p><em>Figura 4.12. Contribuciones Flutter/iOS en GitHub, rama develop. Fuente: captura facilitada por el equipo.</em></p>
 </div>
 
 **Evidencia técnica de Platform:** historial de cambios en Swagger, Azure e integración. Los commits visibles en la captura son del **7–9/10** y sirven para contextualizar la configuración, pero **no prueban actividad durante Sprint 2**.
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
-  <img src="assets/md-images-chapter3/EvidenciaPlatform.png" alt="Historial de GitHub Platform rama develop" width="750" style="max-width:100%; height:auto;" />
+  <img src="assets/md-images-chapter3/evidenciaPlatform.png" alt="Historial de GitHub Platform rama develop" width="750" style="max-width:100%; height:auto;" />
   <p><em>Figura 4.13. Historial de commits de Platform en GitHub. Fuente: captura facilitada por el equipo; antecedentes de octubre.</em></p>
 </div>
 
