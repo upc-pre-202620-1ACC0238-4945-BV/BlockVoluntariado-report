@@ -1,0 +1,51 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Deployment.puml
+
+LAYOUT_TOP_DOWN()
+title Diagrama de Despliegue (C4 Nivel 4) - Plataforma BlockVoluntariado (Producción Real)
+
+Deployment_Node(mobile_android, "Dispositivo Móvil Android", "Android OS 7.0+ (minSdk 24 / targetSdk 37)") {
+    Container(apk, "BlockVoluntariado Android App", "APK / Jetpack Compose + Room3", "Apunta por defecto a https://blockvoluntariado-api.onrender.com/api/ con caché Room3 local.")
+}
+
+Deployment_Node(mobile_ios, "Dispositivo Móvil iOS / Multiplataforma", "iOS / Flutter 3.50 (Dart 3.13)") {
+    Container(flutter_app, "BlockVoluntariado Flutter/iOS App", "Cupertino Flat UI + sqflite", "Apunta por defecto a https://blockvoluntariado-api.onrender.com/api con caché sqflite.")
+}
+
+Deployment_Node(github_infra, "GitHub Infrastructure", "CDN Global + CI/CD") {
+    Deployment_Node(gh_pages, "GitHub Pages", "Static Web Hosting (HTTPS)") {
+        Container(web_site, "Landing Page & Downloads", "HTML5, CSS3, ES6", "Publicada en upc-pre-202620-1acc0238-4945-bv.github.io/BlockVoluntariado-website/ con app-debug.apk.")
+    }
+    Deployment_Node(gh_actions, "GitHub Actions Runners", "ubuntu-latest") {
+        Container(ci_cd, "Firebase Distribution Workflows", "firebase-distribution.yml", "Ejecuta pruebas, compila APK release con Render URL y distribuye a testers.")
+    }
+}
+
+Deployment_Node(firebase_cloud, "Google Firebase Cloud", "SaaS App Distribution") {
+    Container(fad, "Firebase App Distribution", "Tester Groups: testers", "Distribuye versiones de prueba para Android y Flutter.")
+}
+
+Deployment_Node(render_cloud, "Render Cloud Platform", "Web Service Docker (Free Tier, HTTPS)") {
+    Deployment_Node(docker_node, "Docker Container", "eclipse-temurin:21-jre-alpine / SPRING_PROFILES_ACTIVE=prod") {
+        Container(api_jar, "BlockVoluntariado Platform API", "Spring Boot 4.0.6 (Puerto 8080)", "Expone API REST + Swagger UI (/swagger-ui.html) y healthCheckPath /v3/api-docs en blockvoluntariado-api.onrender.com.")
+    }
+}
+
+Deployment_Node(aiven_cloud, "Aiven Cloud", "Managed MySQL Service") {
+    ContainerDb(aiven_mysql, "Aiven for MySQL 8.0", "defaultdb / HikariCP (pool max 5)", "Base de datos relacional administrada con conexión cifrada obligatoria (useSSL=true&requireSSL=true).")
+}
+
+System_Ext(osm_ext, "OpenStreetMap & Nominatim", "Map tiles & Geocoding HTTPS")
+
+Rel(apk, api_jar, "Peticiones REST + JWT", "HTTPS (443)")
+Rel(flutter_app, api_jar, "Peticiones REST + JWT", "HTTPS (443)")
+Rel(apk, osm_ext, "Mapas OSM y búsqueda de direcciones", "HTTPS (443)")
+Rel(flutter_app, osm_ext, "Mapas estáticos OSM y geocodificación", "HTTPS (443)")
+Rel(apk, web_site, "Consulta landing / legales", "HTTPS (443)")
+Rel(api_jar, aiven_mysql, "Consultas JPA/JDBC cifradas", "MySQL Protocol / SSL")
+Rel(ci_cd, fad, "Publica artefactos release", "HTTPS / Firebase Token")
+Rel(fad, apk, "Notifica e instala versión de prueba", "HTTPS")
+Rel(fad, flutter_app, "Notifica e instala versión de prueba", "HTTPS")
+
+SHOW_LEGEND()
+@enduml

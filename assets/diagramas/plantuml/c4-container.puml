@@ -1,0 +1,40 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_TOP_DOWN()
+title Diagrama de Contenedores (C4 Nivel 2) - Plataforma BlockVoluntariado
+
+Person(student, "Estudiante Universitario", "Usuario móvil y visitante web")
+Person(ngo, "Coordinador de ONG", "Gestor de convocatorias y voluntarios")
+
+System_Boundary(bv, "Plataforma BlockVoluntariado") {
+    Container(landing, "Landing Page Web", "HTML5, CSS3, ES6, SVG, i18n (en/es)", "Presenta propuesta de valor, buscador interactivo, descarga de APK, videos y páginas legales ACM/IEEE + CIP (GitHub Pages).")
+
+    Container(android_app, "Aplicación Móvil Android", "Kotlin 2.4.20, Jetpack Compose, Material 3, Room3, Retrofit, osmdroid, ML Kit + ZXing", "Cliente nativo con caché local SQLite (Room3), GPS Haversine, mapas OSM, escaneo/emisión QR, polling de notificaciones (.ogg) y Flat UI sin emojis.")
+
+    Container(ios_app, "Aplicación Móvil Flutter / iOS", "Flutter 3.50, Dart 3.13, Cupertino Flat UI, sqflite, GetIt, geolocator, mobile_scanner", "Cliente multiplataforma con estética Cupertino Flat UI, caché local sqflite, GPS, QR nativo y notificaciones con sonido (.caf).")
+
+    Container(api, "Backend REST API", "Java 21, Spring Boot 4.0.6, Spring Security JWT, SpringDoc OpenAPI 3.1", "Implementa los 8 Bounded Contexts DDD (49 rutas OpenAPI), reserva/liberación de vacantes, firma HMAC-SHA256 de certificados e i18n (en_US/es_419).")
+
+    ContainerDb(db, "Base de Datos Relacional", "Aiven for MySQL 8.0 (SSL/TLS)", "Persiste usuarios, roles, perfiles de voluntario y ONG, convocatorias, postulaciones, actividades, asistencias, certificados, evaluaciones y notificaciones.")
+}
+
+System_Ext(osm, "OpenStreetMap & Nominatim", "Cartografía abierta y geocodificación HTTP REST")
+System_Ext(firebase, "Firebase App Distribution", "Distribución de binarios móviles de prueba a testers")
+
+Rel(student, landing, "Consulta información y descarga APK", "HTTPS")
+Rel(student, android_app, "Usa flujos de voluntario", "Táctil")
+Rel(student, ios_app, "Usa flujos de voluntario en iOS/Flutter", "Táctil")
+Rel(ngo, android_app, "Gestiona convocatorias, asistencia y evaluaciones", "Táctil")
+Rel(ngo, ios_app, "Gestiona convocatorias, asistencia y evaluaciones", "Táctil")
+
+Rel(android_app, api, "Consume API REST con Bearer JWT", "HTTPS / JSON")
+Rel(ios_app, api, "Consume API REST con Bearer JWT", "HTTPS / JSON")
+Rel(android_app, osm, "Carga mapa osmdroid y geocodifica", "HTTPS / REST")
+Rel(ios_app, osm, "Carga mapa estático OSM y geocodifica", "HTTPS / REST")
+Rel(api, db, "Lee y persiste datos con Spring Data JPA / Hibernate 7", "JDBC / MySQL SSL")
+Rel(firebase, android_app, "Entrega builds de prueba", "App Tester")
+Rel(firebase, ios_app, "Entrega builds de prueba", "App Tester")
+
+SHOW_LEGEND()
+@enduml
