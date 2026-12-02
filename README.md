@@ -2279,7 +2279,51 @@ A continuación se reportan los resultados reales ejecutados tras las ediciones 
 | **Mecanismo de Certificados** | Verificación de hash SHA-256 + `issuerSignature` (**HMAC-SHA256** emitido por Spring Boot). | Verificación contra `/v1/certificados/verificar/{hash}` validando `integrityVerified` + `issuerSignature`. | **Integrado y verificado por pruebas unitarias e integración** |
 | **Idioma por defecto, a11y y Ética** | `en_US` por defecto (`es_419` alternable), `contentDescription` en iconos y Términos **ACM/IEEE y CIP** obligatorios en registro. | `en_US` por defecto (`es_419` alternable), `Semantics` y `CupertinoAlertDialog` de Términos **ACM/IEEE y CIP** obligatorio. | **Integrado y verificado en código** |
 
----
+##### 4.2.3.7. Services Documentation Evidence for Sprint Review
+
+Los mensajes de commit indican trabajo de integración con recursos de red y almacenamiento. Android registra `BASE_URL`, servicios REST y Room; Flutter/iOS registra `ApiConfig`, clientes REST y cache sqflite. Se debe distinguir entre estos **cambios declarados en el historial** y un servicio efectivamente disponible en Internet.
+
+| Componente / recurso | Evidencia de modificación | Comprobación de servicio que falta registrar |
+|---|---|---|
+| Configuración de API Android | `7990c8e`: `BASE_URL` y REST bindings | URL pública y respuesta HTTP real |
+| REST Flutter/iOS | `718d03e`: REST clients | Endpoint consumido, solicitud/respuesta y manejo de errores |
+| Almacenamiento local Android | `7990c8e`: Room3 | Entidades, DAO, migraciones y prueba de lectura/escritura |
+| Persistencia Flutter/iOS | `be61317`, `718d03e`: sqflite | Estructura local, política de cache e invalidación |
+| Cartografía y geocodificación | `86d7052`, `718d03e`: OpenStreetMap y Nominatim | Demostración, permisos y tratamiento de desconexión |
+| Captura y verificación QR | `86d7052`, `dc95f9d` | Flujo completo, lector de cámara y comprobación de asistencia |
+| Swagger/OpenAPI del backend | No se entregó evidencia nueva en estas capturas | URL pública, documentación de métodos HTTP, ejemplos y códigos de respuesta |
+
+Para cada servicio REST efectivamente utilizado, registrar al menos: **método HTTP, ruta, parámetros, request/response de ejemplo, código de estado, seguridad y URL de Swagger/OpenAPI**. Las capturas de commits aportadas no contienen este detalle ni garantizan que el backend esté desplegado al 100 %.
+
+##### 4.2.3.8. Software Deployment Evidence for Sprint Review
+
+Para el Release Review el equipo debe demostrar que las aplicaciones fueron generadas, instaladas y distribuidas mediante **Firebase App Distribution u otro servicio similar**. Las capturas de GitHub acreditan cambios de código, pero no incluyen un paquete publicado, una invitación de tester ni un dispositivo mostrando la instalación.
+
+| Producto | Estado sustentado por la evidencia aportada | Evidencia pendiente para cierre TB2 |
+|---|---|---|
+| Android | Cinco commits de `main` fechados el 01/12/2026 | Compilación Gradle, APK/AAB de prueba, versión, instalación en Android físico, Firebase/servicio alternativo y aceptación |
+| Flutter/iOS | Cinco commits de `develop` fechados el 01/12/2026 | Compilación y firma, ejecución en iPhone, mecanismo de distribución elegido, invitaciones y captura del resultado |
+| Backend | Integración REST mencionada en ambos proyectos | Backend público funcionando y documentación Swagger accesible |
+| Landing Page | Documento y recursos web de entregas anteriores | URL pública verificada, captura vigente y fecha de prueba |
+
+**Checklist de despliegue a documentar:** identificador de versión, SHA del commit de release, entorno, dispositivo físico, comando de build, resultado, registro de distribución, evidencia de instalación, prueba posterior al despliegue y URL con permisos adecuados. No se inventan enlaces de Firebase ni registros de testers.
+
+##### 4.2.3.9. Team Collaboration Insights during Sprint
+
+El Sprint 3 fue informado para **27/11/2026–01/12/2026**, con coordinación por **Google Meet** y el **grupo de WhatsApp de BlockVoluntariado**, y con participación de **Cabrejos Chocco, Diego Alexander; Tavara Correa, Sebastian Oswaldo; y Tuncar Vila, Ghorghet Saul**. La colaboración técnica documentable procede, en esta actualización, de los historiales de ambos repositorios.
+
+| Miembro | Aportes que se pueden relacionar con el historial | Evidencia asociada |
+|---|---|---|
+| **Cabrejos Chocco, Diego Alexander** (`MOTOX-357`) | Mayor fidelidad de interfaz Android a los bocetos y preparación/consolidación documental del Sprint 3 | Android `27f56ca`; redacción y coordinación de la entrega TB2 |
+| **Tavara Correa, Sebastian Oswaldo** (`SebastianTavara`) | Configuración de persistencia y API, archivos de prueba para Android/iOS y confirmaciones de integración | Android `7990c8e`, `059fca3`; iOS `be61317`, `1c67b90`; además confirmaciones de otros commits |
+| **Tuncar Vila, Ghorghet Saul** (`Ghorghet`) | Discovery Flutter, integración de datos/ubicación/QR iOS y cambio Android de localización/QR como autor visible | Android `86d7052`; iOS `bc6c3f8`, `718d03e` |
+
+Dos commits de interfaz muestran al usuario **`MOTOX-bot` como autor** y a **`SebastianTavara` como cuenta que confirmó** (`a7ada49`, `dc95f9d`). Se incluyen como colaboración del equipo sin atribuir automáticamente ese trabajo a una persona distinta de la información visible.
+
+**Indicadores de la evidencia presentada:** cinco commits Android en `main` y cinco commits Flutter/iOS en `develop`, todos agrupados por GitHub bajo **01/12/2026**. Esta es una selección de diez commits visibles, **no** el total histórico del Sprint ni un análisis completo de líneas modificadas. Para cerrar el reporte de colaboración se deben agregar capturas de **Insights/Contributors**, Pull Requests de integración y, si están disponibles, registros de acuerdos en Meet/WhatsApp.
+
+El [tablero Trello del Sprint 3](https://trello.com/b/wFBzt7ph/blockvoluntariado-sprint-3-tb2-27-nov-01-dic-2026-reconstrucci%C3%B3n) constituye un **instrumento de reconstrucción documental posterior** preparado para facilitar la organización de los entregables finales. No se utiliza como evidencia de un historial de movimientos de tarjetas entre el 27 y el 30 de noviembre de 2026.
+
 
 ### 4.3. Validation Interviews
 
