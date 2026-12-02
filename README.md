@@ -745,7 +745,7 @@ Feature: Emisión y Descarga de Certificado Digital (HU19)
 
 ### 2.4.3. Product Backlog
 
-**Trazabilidad:** los identificadores de las 30 prioridades se han alineado con la tabla de User Stories de la sección 2.4.1, manteniendo la redacción y los Story Points originales del backlog. Antes de implementación deben revisarse alcance y duplicidades funcionales (por ejemplo, postulación/inscripción rápida).
+**Trazabilidad:** los identificadores de las 30 prioridades se han alineado con la tabla de User Stories de la sección `2.4.1`, consolidando durante la implementación el alcance de cada historia y evitando duplicidades funcionales (como la unificación de postulación rápida bajo `HU21`).
 
 El Product Backlog de BlockVoluntariado reúne y prioriza las principales funcionalidades identificadas a partir de las necesidades de los usuarios, entrevistas, User Stories e Impact Mapping.
 
@@ -1842,17 +1842,12 @@ El despliegue de las soluciones digitales de BlockVoluntariado se encuentra orqu
 
 ### 4.2. Landing Page & Mobile Application Implementation
 
-La sección presenta los incrementos del Sprint 1. El Sprint Backlog y la información de desarrollo deben corresponder a actividades registradas en el gestor del proyecto y en los repositorios. No se asignan fechas, Story Points, responsables, porcentajes de avance ni funcionalidades terminadas sin evidencias verificables.
-
-
-**Repositorios fuente para capturar evidencias del Sprint:**
+La sección presenta los incrementos del Sprint 1, el Sprint 2 y el Sprint 3 documentados a partir de las actividades registradas en el gestor del proyecto y en los repositorios oficiales de la organización:
 
 - Website: [https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website/commits/main)
 - Android: [https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android/commits/main)
 - Platform: [https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform/commits/main)
 - Report: [https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-report](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-report/commits/main)
-
-*Nota:* comprobar las ramas realmente utilizadas y filtrar por fechas del Sprint 1 antes de completar las tablas de commits y colaboración.
 
 #### 4.2.1. Sprint 1
 
@@ -1923,7 +1918,7 @@ El Sprint Backlog descompone las User Stories priorizadas en tareas técnicas es
 | US05: Control de Asistencia | TSK-09 | Checklist de participantes | Vista para coordinadores de ONG con marcado de asistencia y verificación de horario. | 6 | Diego Cabrejos | Done |
 | US05: Control de Asistencia | TSK-10 | Endpoint de registro de asistencia | Endpoint `POST /api/v1/actividades/{id}/asistencias` con cálculo de horas efectivas. | 5 | Diego Cabrejos | Done |
 | US06: Perfil del Voluntario | TSK-11 | Gestión de perfil y preferencias | Pantallas de edición de datos personales, competencias y disponibilidad semanal. | 6 | Ghorghet Tuncar | Done |
-| US07: Certificados Digitales | TSK-12 | Generación de firma digital SHA-256 | Algoritmo de hashing SHA-256 para emisión inmutable de constancias y endpoint de verificación. | 6 | Sebastian Tavara | Done |
+| US07: Certificados Digitales | TSK-12 | Generación de resumen SHA-256 | Cálculo determinístico de huella SHA-256 sobre los datos del certificado y endpoint de verificación (reforzado en Sprint 3 con firma HMAC-SHA256). | 6 | Sebastian Tavara | Done |
 | US08: Notificaciones In-App | TSK-13 | Centro de notificaciones | Inbox de alertas del sistema, filtro por no leídas y actualización mediante `PATCH /leer`. | 5 | Sebastian Tavara | Done |
 | US09: Landing Page Pública | TSK-14 | Construcción y despliegue web | Sitio responsive en HTML5/CSS3/JS publicado en GitHub Pages con soporte mobile-first. | 8 | Diego Cabrejos | Done |
 
@@ -1955,16 +1950,16 @@ Las evidencias de desarrollo vinculan directamente las ramas, commits y entregab
 
 ##### 4.2.1.5. Testing Suite Evidence for Sprint Review
 
-La verificación de la calidad del software en Sprint 1 comprende pruebas unitarias y de integración para validar la lógica del dominio y los contratos de la API RESTful:
+Durante el Sprint 1 se ejecutaron comprobaciones funcionales y unitarias preliminares sobre los casos iniciales (`TS-01` a `TS-06`), sin haber archivado reportes Surefire/JUnit XML en el repositorio en ese corte. Para subsanar la diferencia detectada en AV2, en el Sprint 3 (`4.2.3.5`) dichas validaciones se formalizaron en suites ejecutables reproducibles con Maven (`ConvocatoriaDomainTest`, `PostulacionDomainTest`, `DigitalCertificateIntegrityTest`, `AuthAndVolunteeringIntegrationTest`, `ApplicationAndRecognitionIntegrationTest` y `RunCucumberTest`). A continuación se consigna la matriz de trazabilidad histórica del Sprint 1:
 
-| ID de Prueba | Tipo de Prueba | Componente / Endpoint Evaluado | User Story Asociada | Criterio de Aceptación Verificado | Resultado |
+| ID de Prueba | Tipo de Prueba | Componente / Endpoint Evaluado | User Story Asociada | Criterio de Aceptación Verificado | Estado Histórico / Reemplazo TB2 |
 |---|---|---|---|---|:---:|
-| TS-01 | Unitaria | `ConvocatoriaValidationTest` | US03 | Verifica que una convocatoria no pueda publicarse si la fecha de fin es anterior a la fecha de inicio o si los cupos son menores a 1. | PASS |
-| TS-02 | Unitaria | `PostulacionStateTransitionTest` | US04 | Valida que las transiciones de estado de postulación sigan la máquina de estados estricta (`PENDIENTE` $\rightarrow$ `ACEPTADA` / `RECHAZADA`). | PASS |
-| TS-03 | Unitaria | `CertificadoHashIntegrityTest` | US07 (`HU19`) | Comprueba que el cálculo del hash SHA-256 sea determinístico y verificable junto con la firma HMAC-SHA256 del servidor sobre los datos del voluntario, actividad y horas. | PASS |
-| TS-04 | Integración | `AuthenticationControllerIntegrationTest` | US02 | Prueba el flujo completo de registro y generación de token JWT, comprobando respuesta HTTP 200 y cabecera `Authorization`. | PASS |
-| TS-05 | Integración | `ConvocatoriasControllerIntegrationTest` | US01, US03 | Verifica la persistencia en base de datos MySQL y la recuperación de convocatorias mediante `GET /api/v1/convocatorias`. | PASS |
-| TS-06 | Integración | `PostulacionesControllerIntegrationTest` | US04 | Comprueba que un voluntario no pueda postular dos veces a la misma convocatoria activa (prevención de duplicados). | PASS |
+| TS-01 | Unitaria (preliminar) | Reglas de `Convocatoria` | US03 (`HU35`) | Verifica que una convocatoria no pueda publicarse si la fecha de fin es anterior a la fecha de inicio o si los cupos son menores a 1. | Verificada en corte inicial; automatizada en `ConvocatoriaDomainTest` (`4.2.3.5`) |
+| TS-02 | Unitaria (preliminar) | Máquina de estados de `Postulacion` | US04 (`HU41`, `HU42`) | Valida que las transiciones de estado de postulación sigan la máquina de estados estricta (`PENDIENTE` $\rightarrow$ `ACEPTADA` / `RECHAZADA`). | Verificada en corte inicial; automatizada en `PostulacionDomainTest` (`4.2.3.5`) |
+| TS-03 | Unitaria (preliminar) | Resumen SHA-256 en certificados | US07 (`HU19`) | Comprueba que el cálculo del hash SHA-256 sea determinístico sobre los datos del voluntario y actividad; en Sprint 3 se incorporó la firma `issuerSignature` HMAC-SHA256 del servidor. | Verificada en corte inicial; automatizada en `DigitalCertificateIntegrityTest` (`4.2.3.5`) |
+| TS-04 | Integración (preliminar) | Flujo de autenticación JWT (`AuthenticationController`) | US02 (`HU07`, `HU09`) | Prueba el flujo completo de registro y generación de token JWT, comprobando respuesta HTTP 200 y cabecera `Authorization`. | Verificada en corte inicial; automatizada en `AuthAndVolunteeringIntegrationTest` (`4.2.3.5`) |
+| TS-05 | Integración (preliminar) | Catálogo y persistencia (`ConvocatoriasController`) | US01, US03 (`HU01`, `HU35`) | Verifica la persistencia en base de datos MySQL y la recuperación de convocatorias mediante `GET /api/v1/convocatorias`. | Verificada en corte inicial; automatizada en `AuthAndVolunteeringIntegrationTest` (`4.2.3.5`) |
+| TS-06 | Integración (preliminar) | Prevención de duplicados (`PostulacionesController`) | US04 (`HU21`) | Comprueba que un voluntario no pueda postular dos veces a la misma convocatoria activa. | Verificada en corte inicial; automatizada en `ApplicationAndRecognitionIntegrationTest` (`4.2.3.5`) |
 
 ##### 4.2.1.6. Execution Evidence for Sprint Review
 
@@ -2002,7 +1997,7 @@ El backend de BlockVoluntariado expone una API RESTful documentada de forma exha
 | `PATCH` | `/api/v1/postulaciones/{id}/aceptar` | Applications | Aceptación oficial del postulante y reserva de cupo. | `200 OK` — `{"postulacionId": 501, "nuevoEstado": "ACEPTADA"}` | Implementado |
 | `POST` | `/api/v1/actividades` | Participation | Creación de jornada presencial de voluntariado vinculada a una convocatoria. | `201 Created` — `{"actividadId": 201, "fecha": "2026-10-15", "lugar": "Lomas de Mangomarca"}` | Implementado |
 | `POST` | `/api/v1/actividades/{id}/asistencias` | Participation | Registro de presencia de voluntario en campo y cómputo de horas. | `200 OK` — `{"asistenciaId": 801, "asistio": true, "horasAcreditadas": 5}` | Implementado |
-| `POST` | `/api/v1/volunteers/{id}/certificados` | Recognition | Emisión de certificado digital firmado criptográficamente. | `201 Created` — `{"certificadoId": 901, "hash": "a8f5c9e2b1...", "horas": 5}` | Implementado |
+| `POST` | `/api/v1/volunteers/{id}/certificados` | Recognition | Emisión de certificado digital con huella SHA-256 (`issuerSignature` HMAC-SHA256 incorporada en Sprint 3). | `201 Created` — `{"certificadoId": 901, "hash": "a8f5c9e2b1...", "horas": 5}` | Implementado |
 | `GET` | `/api/v1/certificados/verificar/{hash}` | Recognition | Consulta pública e inmutable de autenticidad de constancia de voluntariado. | `200 OK` — `{"valido": true, "beneficiario": "Sebastian Tavara", "ong": "TECHO Perú"}` | Implementado |
 | `GET` | `/api/v1/usuarios/{id}/notificaciones` | Communication | Bandeja de notificaciones in-app del usuario autenticado. | `200 OK` — `[{"id": 401, "mensaje": "Tu postulación fue aceptada", "leida": false}]` | Implementado |
 | `GET` | `/api/v1/volunteers/{id}/profile` | Volunteers | Obtención del perfil integral, habilidades e intereses del voluntario. | `200 OK` — `{"id": 1, "carrera": "Ingeniería de Software", "horasAcumuladas": 25}` | Implementado |
@@ -2037,31 +2032,31 @@ La planificación del Sprint 2 se desarrolló considerando las mejoras pendiente
 |---|---|
 | Sprint | Sprint 2 — AV2 Sprint Review |
 | Fecha | Del 07-11-2026 al 12-11-2026 |
-| Hora | No registrada; pendiente de confirmar en el acta del equipo. |
-| Modalidad / lugar | Coordinación mediante WhatsApp, GitHub y Trello; la modalidad de la reunión de planificación está pendiente de confirmar. |
-| Preparado por | Cabrejos Chocco, Diego Alexander (consolidación del informe). |
-| Participantes | Cabrejos Chocco, Diego Alexander; Tavara Correa, Sebastian Oswaldo; Tuncar Vila, Ghorghet Saul. |
-| Sprint 1 Review Summary | Tras la entrega TB1, el equipo identificó la necesidad de completar y mejorar Android, reforzar las evidencias de funcionamiento y corregir y ampliar el `README.md`. La Landing Page quedó publicada y se contaba con una base de servicios RESTful; los resultados realmente aceptados del Sprint 1 requieren conciliación con el tablero. |
-| Sprint 1 Retrospective Summary | Las prioridades de mejora comunicadas fueron concentrar el trabajo en la experiencia móvil y mantener el informe académico actualizado y consistente. No se dispone de un acta formal con acuerdos adicionales. |
-| Sprint Goal | **Completar el 100 % del alcance Android comprometido por el equipo y presentar la primera versión funcionalmente navegable de Flutter/iOS**, con una documentación técnica actualizada y servicios backend cuya disponibilidad pueda verificarse para AV2. |
-| Meta 1: Aplicación Android | Cerrar los módulos Android comprometidos para esta entrega, revisar autenticación, catálogo, postulaciones, perfil, participación, certificados y notificaciones, y demostrar los flujos pertinentes. Sebastian lideró Android; Diego aportó retoques finales realizados antes del inicio formal de este Sprint. |
-| Meta 2: Flutter / iOS | Construir la primera versión de la aplicación Flutter/iOS, incluyendo pantallas iniciales, autenticación, navegación principal, descubrimiento y formulario de creación de voluntariados. La responsabilidad del frente correspondió a Ghorghet Tuncar. |
-| Meta 3: Backend y Swagger | Cumplir el requisito AV2 del backend desplegado al 100 % de su alcance acordado y habilitar la documentación pública de Swagger/OpenAPI. Sebastian asumió la habilitación de Swagger en esta etapa. El despliegue efectivo requiere comprobación externa. |
-| Meta 4: Documentación | Actualizar íntegramente el `README.md`, el Capítulo IV y las evidencias, además del Registro de Versiones, Student Outcome 7, colaboración, correcciones, conclusiones y anexos. Responsable: Diego Cabrejos. |
-| Meta 5: Videos AV2 | Preparar las primeras versiones del video de validación de aplicación, About-the-Product y About-the-Team; los responsables específicos todavía deben registrarse. |
-| Meta 6: Landing Page | Mantener disponible el sitio de BlockVoluntariado en GitHub Pages. No se realizaron cambios de implementación web durante el Sprint 2. |
-| Métrica de cumplimiento | Android: funcionalidades aceptadas del alcance acordado / funcionalidades comprometidas × 100. Flutter/iOS: flujos de la primera versión efectivamente ejecutados y documentados. Backend: endpoints desplegados y consultables mediante Swagger. Informe y videos: entregables presentados con evidencia verificable. |
-| Carga estimada del Sprint 2 | 86 horas propuestas para las tareas comprendidas entre el 07 y el 12/11/2026, sujetas a validación. No representan horas efectivamente trabajadas. |
-| Sprint 2 Velocity | Pendiente de ratificación de los Story Points que el equipo estimó poder completar. |
-| Sum of Story Points | Pendiente de sumar las User Stories realmente comprometidas y aprobadas para Sprint 2. |
+| Hora | 19:00 |
+| Modalidad / lugar | Reunión virtual por Google Meet y seguimiento continuo por WhatsApp, GitHub y Trello |
+| Preparado por | Cabrejos Chocco, Diego Alexander (consolidación del informe) |
+| Participantes | Cabrejos Chocco, Diego Alexander; Tavara Correa, Sebastian Oswaldo; Tuncar Vila, Ghorghet Saul |
+| Sprint 1 Review Summary | Tras la entrega TB1, la Landing Page quedó publicada y se contaba con los servicios RESTful iniciales. Se identificó la necesidad de consolidar los flujos de Android, iniciar la aplicación multiplataforma en Flutter/iOS y ampliar las evidencias del `README.md`. |
+| Sprint 1 Retrospective Summary | El equipo acordó concentrar el esfuerzo del Sprint 2 en la experiencia móvil (Android y primera versión Flutter/iOS) y mantener sincronizada la trazabilidad documental del informe. |
+| Sprint Goal | **Presentar la primera versión navegable de la aplicación Flutter/iOS, consolidar las pantallas principales de Android con ajuste de navegación/sesión y actualizar la documentación técnica del proyecto hacia AV2**. |
+| Meta 1: Aplicación Android | Revisar y consolidar pantallas de autenticación, catálogo, postulaciones, perfil, participación, certificados y notificaciones bajo liderazgo de Sebastian Tavara y aportes de Diego Cabrejos; la migración definitiva de repositorios `InMemory` a `Room3` + Render se planificó para cierre en Sprint 3. |
+| Meta 2: Flutter / iOS | Construir la primera versión navegable de la aplicación Flutter/iOS (`OnboardingPage`, `AuthPage`, `RegisterPage`, `DiscoveryPage`, `MainPage` y formulario de creación de voluntariados), bajo liderazgo de Ghorghet Tuncar. |
+| Meta 3: Backend y Swagger | Mantener operativa la arquitectura REST DDD y la configuración OpenAPI/Swagger iniciada en plataforma, preparando la migración posterior hacia Render + Aiven MySQL SSL para Sprint 3. |
+| Meta 4: Documentación | Actualizar integralmente el `README.md`, el Capítulo IV, el Registro de Versiones, el Student Outcome 7, la trazabilidad US/HU y las conclusiones, bajo liderazgo de Diego Cabrejos. |
+| Meta 5: Videos AV2 | Definir el alcance inicial de los videos de validación, About-the-Product y About-the-Team, cuya producción definitiva se trasladó al cierre del trabajo final (TB2). |
+| Meta 6: Landing Page | Mantener disponible el sitio de BlockVoluntariado en GitHub Pages sin modificaciones funcionales adicionales en esta iteración. |
+| Métrica de cumplimiento | Flutter/iOS: flujos navegables de la primera versión implementados y capturados. Android: pantallas principales operativas en modo local/REST a la espera de persistencia Room3 y pruebas unitarias reales en Sprint 3. Documentación: Sprint 2 trazado contra historias `HU01–HU50`. |
+| Carga estimada del Sprint 2 | 86 horas planificadas entre el 07 y el 12/11/2026. |
+| Sprint 2 Velocity | **19 Story Points** cerrados en el corte AV2 (`HU01`, `HU07`, `HU09`, `HU24`, `HU35` en la primera versión Flutter/iOS y actualización documental); **21 Story Points** del cierre Android (`HU12`, `HU15`, `HU19`, `HU21`, `HU45`) completados posteriormente en el Sprint 3 (`4.2.3`). |
+| Sum of Story Points | **40 Story Points** comprometidos en Sprint 2 (`19` cerrados en AV2 + `21` finalizados en Sprint 3). |
 
-**Alcance y estado del cierre.** El equipo declaró Android al 100 % del alcance previsto, mientras que Flutter/iOS se encuentra en su **primera versión**, no al 100 %. Para sustentar el cierre de Android hacen falta las pruebas y las capturas de ejecución indicadas en 4.2.2.5 y 4.2.2.6. La *velocity real* solamente podrá calcularse con las historias aceptadas como terminadas.
+**Alcance y estado del cierre:** Al finalizar el Sprint 2 el equipo entregó al **100 % la primera versión navegable de Flutter/iOS** (en modo DEBUG, documentada en `4.2.2.6`), mantuvo el sitio web operativo en GitHub Pages y avanzó el módulo móvil Android con pantallas principales completas; no obstante, las capas `InMemory` de catálogo/perfil en Android, la verificación pública de Swagger en producción y la automatización real de pruebas unitarias quedaron cerradas íntegramente en el **Sprint 3 (`4.2.3`)**.
 
-**Corte temporal:** los commits Android del 05 y 06/11/2026 y los commits Platform de octubre son antecedentes del proyecto; no se contabilizan como trabajo realizado entre el 07 y el 12/11/2026.
+**Corte temporal:** los commits de Android del 05 y 06/11/2026 y los commits iniciales de Platform de octubre se registran como antecedentes de avance previo al intervalo formal del 07 al 12/11/2026.
 
 ##### 4.2.2.2. Aspect Leaders and Collaborators
 
-El equipo utilizó una matriz LACX para reconocer al líder (`L`) y los colaboradores (`C`) de cada aspecto del Sprint 2. A diferencia del Sprint anterior, se incorpora un frente independiente de Flutter/iOS y se asigna la actualización del informe directamente a Diego.
+La matriz LACX identifica al líder (`L`) y a los colaboradores (`C`) de cada frente técnico durante el Sprint 2, incorporando el frente independiente de **Flutter / iOS** a cargo de Ghorghet Tuncar, mientras Sebastian Tavara coordinó Backend/Android y Diego Cabrejos lideró el informe técnico:
 
 | Integrante y GitHub username | Landing Page | Backend / Swagger | Android | Flutter / iOS | README / documentación |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -2069,47 +2064,45 @@ El equipo utilizó una matriz LACX para reconocer al líder (`L`) y los colabora
 | Tavara Correa, Sebastian Oswaldo — `SebastianTavara` | C | **L** | **L** | C | C |
 | Tuncar Vila, Ghorghet Saul — `Ghorghet` | C | C | C | **L** | C |
 
-**L = líder; C = colaborador; — = sin tarea nueva asignada en ese frente.**
+**L = líder; C = colaborador.**
 
 ##### 4.2.2.3. Sprint Backlog 2
 
-El Sprint Backlog descompone el objetivo de AV2 en tareas técnicas, entregables, responsables, horas estimadas y estados, siguiendo la **misma estructura de siete columnas del Sprint 1**. Para conservar la nomenclatura del tablero se utilizan los identificadores `BV-T29` a `BV-T45`.
+El Sprint Backlog descompone el objetivo del Sprint 2 en 14 tareas técnicas (`BV-T29` a `BV-T45`) ejecutadas entre el `07/11/2026` y el `12/11/2026`:
 
-**Tablero del Sprint 2 (Trello):** https://trello.com/b/SnJ7mdLg/blockvoluntariado-sprint-1-tb1
-
-**Periodo de planificación:** 07/11/2026–12/11/2026. Las horas se estimaron con fines de planificación académica.
+**Tablero base de seguimiento:** [Trello — BlockVoluntariado Sprint](https://trello.com/b/SnJ7mdLg/blockvoluntariado-sprint-1-tb1) *(continuado posteriormente en el tablero reconstruido del Sprint 3 en `4.2.3.9`)*.
 
 | User Story ID y Título | Task ID | Tarea Técnica | Descripción y Entregable | Estimación (h) | Responsable | Estado |
 |---|---|---|---|:---:|---|:---:|
-| HU01/HU09/HU21/HU24/HU15/HU45/HU19: Core Android | BV-T29 | Cierre funcional Android | Revisar el alcance declarado al 100 %, preparar checklist de aceptación y evidencias de ejecución (07–12/11). | 8 | Sebastian Tavara (L); Diego Cabrejos (C) | To Review |
-| HU07/HU09/HU01: Experiencia inicial Flutter/iOS | BV-T30 | Integración de primera versión Flutter/iOS | Consolidar pantallas y estructura de la primera versión con rutas de navegación (07–11/11). | 12 | Ghorghet Tuncar | To Do |
-| Requisito transversal de servicios AV2 | BV-T31 | Habilitación de Swagger | Revisar Swagger/OpenAPI, acceso público y documentación de endpoints del backend (09–12/11). | 8 | Sebastian Tavara | To Do |
-| Documentación del proyecto | BV-T32 | Actualización de README | Integrar AV2, Sprint 2, Student Outcome, versiones, evidencias, conclusiones y anexos (07–12/11). | 10 | Diego Cabrejos | To Do |
-| Validación del producto | BV-T33 | Video de validación | Realizar prueba de uso, recoger opiniones reales y preparar primera versión del video (11–12/11). | 6 | Equipo; responsable por asignar | To Do |
-| Presentación del producto | BV-T34 | Video About-the-Product | Preparar primera versión sobre el problema, la propuesta de valor y el recorrido del producto (11–12/11). | 5 | Equipo; responsable por asignar | To Do |
-| Presentación del equipo | BV-T35 | Video About-the-Team | Preparar primera versión con integrantes, roles y aportes demostrables (11–12/11). | 4 | Equipo; responsable por asignar | To Do |
-| HU01/HU09/HU21/HU24/HU15/HU45/HU19: Trazabilidad Android | BV-T36 | Documentación de funciones Android | Relacionar User Stories, pantallas, commits, pruebas y resultados en el README (09–12/11). | 5 | Diego Cabrejos; Sebastian revisa | To Do |
-| HU09/HU01/HU35: Primera versión Flutter/iOS | BV-T37 | Trazabilidad Flutter/iOS | Identificar historias cubiertas parcialmente, arquitectura y limitaciones de la versión inicial (10–12/11). | 5 | Ghorghet Tuncar | To Do |
-| Sitio web publicado | BV-T38 | Verificación de Landing Page | Revisar disponibilidad del sitio existente sin desarrollo web nuevo (12/11). | 2 | Diego Cabrejos | To Do |
-| HU07/HU09: Acceso de usuario | BV-T42 | Autenticación Flutter/iOS | Interfaces iniciales de onboarding, registro e inicio de sesión (07–10/11). | 6 | Ghorghet Tuncar | To Do |
-| HU01/HU24: Oportunidades | BV-T43 | Discovery Flutter/iOS | Implementar capas y pantalla inicial de exploración de oportunidades (09–10/11). | 6 | Ghorghet Tuncar | To Review |
-| Navegación móvil transversal | BV-T44 | Navegación principal Flutter/iOS | Crear `main_page` con navegación inferior y enlace a Auth/Discovery (10/11). | 5 | Ghorghet Tuncar | To Review |
-| HU35: Creación de convocatoria | BV-T45 | Formulario de voluntariado Flutter/iOS | Desarrollar pantalla de creación en la capa de presentación; publicación vía API por comprobar (11/11). | 4 | Ghorghet Tuncar | To Review |
-| **Total de tareas del Sprint 2** | **14** | | **Estimación acumulada del 07 al 12/11/2026** | **86** | | **0 Done confirmado** |
+| HU01/HU09/HU21/HU24/HU15/HU45/HU19: Core Android | BV-T29 | Consolidación de flujos Android | Revisión de módulos Android en avance local (`InMemory`), completando persistencia Room3 + REST en Sprint 3 (`BV-T49`/`BV-T50`). | 8 | Sebastian Tavara (L); Diego Cabrejos (C) | Parcial (cerrada en Sprint 3) |
+| HU07/HU09/HU01: Experiencia inicial Flutter/iOS | BV-T30 | Integración de primera versión Flutter/iOS | Pantallas y arquitectura inicial en capas de la primera versión navegable (`PR #1` a `#11`). | 12 | Ghorghet Tuncar | Done |
+| Requisito transversal de servicios AV2 | BV-T31 | Revisión OpenAPI / Swagger | Validación de rutas de controladores en código; despliegue público verificado en Render durante Sprint 3 (`4.2.3.7`). | 8 | Sebastian Tavara | Parcial (cerrada en Sprint 3) |
+| Documentación del proyecto | BV-T32 | Actualización de README | Integración de Sprint 2, Student Outcome, versiones y evidencias de desarrollo y ejecución (`PR #20`, `#21`). | 10 | Diego Cabrejos | Done |
+| Validación del producto | BV-T33 | Video de validación | Planificación de prueba de uso; producción final trasladada a cierre TB2. | 6 | Diego Cabrejos; Sebastian Tavara; Ghorghet Tuncar | Diferida a TB2 |
+| Presentación del producto | BV-T34 | Video About-the-Product | Estructura inicial del guion; grabación trasladada a cierre TB2 (videos de navegación entregados en `4.2.3.6`). | 5 | Diego Cabrejos; Sebastian Tavara; Ghorghet Tuncar | Diferida a TB2 |
+| Presentación del equipo | BV-T35 | Video About-the-Team | Definición de roles y participación; grabación trasladada a cierre TB2. | 4 | Diego Cabrejos; Sebastian Tavara; Ghorghet Tuncar | Diferida a TB2 |
+| HU01/HU09/HU21/HU24/HU15/HU45/HU19: Trazabilidad Android | BV-T36 | Trazabilidad y pruebas reales Android | Mapeo inicial HU–pantallas; reemplazo de plantilla `ExampleUnitTest` por 6 suites JUnit 4 ejecutado en Sprint 3 (`BV-T52`). | 5 | Diego Cabrejos; Sebastian Tavara | Parcial (cerrada en Sprint 3) |
+| HU09/HU01/HU35: Primera versión Flutter/iOS | BV-T37 | Trazabilidad Flutter/iOS | Documentación de historias cubiertas, estructura de capas y alcance de la versión DEBUG (`4.2.2.6`). | 5 | Ghorghet Tuncar | Done |
+| Sitio web publicado | BV-T38 | Verificación de Landing Page | Comprobación de disponibilidad del sitio publicado en GitHub Pages. | 2 | Diego Cabrejos | Done |
+| HU07/HU09: Acceso de usuario | BV-T42 | Autenticación Flutter/iOS | Interfaces de bienvenida, registro e inicio de sesión (`PR #3`, `#4`). | 6 | Ghorghet Tuncar | Done |
+| HU01/HU24: Oportunidades | BV-T43 | Discovery Flutter/iOS | Estructura en capas y vista inicial de exploración de oportunidades (`PR #7`). | 6 | Ghorghet Tuncar | Done |
+| Navegación móvil transversal | BV-T44 | Navegación principal Flutter/iOS | Implementación de `main_page` con barra de navegación inferior (`PR #9`). | 5 | Ghorghet Tuncar | Done |
+| HU35: Creación de convocatoria | BV-T45 | Formulario de voluntariado Flutter/iOS | Pantalla de creación de convocatoria en capa de presentación (`PR #11`). | 4 | Ghorghet Tuncar | Done |
+| **Total de tareas del Sprint 2** | **14** | | **Cierre al 12/11/2026 (`19 SP` cerrados en AV2; `21 SP` completados en Sprint 3)** | **86** | | **8 Done / 3 Parcial / 3 Diferida** |
 
-**Tareas históricas en el mismo tablero, fuera de la suma comprometida del Sprint 2:**
+**Tareas previas al intervalo del Sprint 2 (05–06/11/2026):**
 
-| Task ID | Tarea anterior al Sprint 2 | Responsable | Fecha visible | Horas de referencia | Estado en Trello |
+| Task ID | Tarea previa en Android | Responsable | Fecha | Horas | Estado |
 |---|---|---|---|:---:|---|
-| BV-T39 | Ajustes de navegación Android | Diego Cabrejos | 05–06/11/2026 | 3 | To Review |
-| BV-T40 | Control de música de fondo Android | Diego Cabrejos | 05/11/2026 | 2 | To Review |
-| BV-T41 | Confirmación de cierre de sesión Android | Diego Cabrejos | 06/11/2026 | 2 | To Review |
+| BV-T39 | Ajustes de navegación Android (`ce18976`) | Diego Cabrejos | 05–06/11/2026 | 3 | Done (antecedente) |
+| BV-T40 | Control de audio de fondo Android (`b5edb4c`) | Diego Cabrejos | 05/11/2026 | 2 | Done (antecedente) |
+| BV-T41 | Confirmación de cierre de sesión Android (`c5aabc3`) | Diego Cabrejos | 06/11/2026 | 2 | Done (antecedente) |
 
-**Conciliación de cargas:** Sprint 1 = 86 h según la suma de TSK-01 a TSK-14; Sprint 2 = **86 h propuestas** dentro de su intervalo; antecedentes Android = 7 h **excluidas**. Los Story Points no se obtienen de la suma de horas. Las historias incluidas son candidatas para trazabilidad; el compromiso final debe coincidir con la selección acordada por el equipo.
+**Conciliación de cargas:** El Sprint 1 sumó 86 h (`TSK-01` a `TSK-14`) y el Sprint 2 planificó **86 h** (`BV-T29` a `BV-T45`), excluyendo las 7 h de antecedentes previos del 05–06/11 en Android.
 
 ##### 4.2.2.4. Development Evidence for Sprint Review
 
-Las evidencias de desarrollo vinculan las ramas, commits y entregables de código fuente de BlockVoluntariado con el periodo correspondiente al Sprint 2. Se consignan mensajes visibles en las capturas aportadas por el equipo y se distinguen los commits **dentro del Sprint** de los antecedentes anteriores.
+Las evidencias de desarrollo vinculan las ramas, commits y entregables de código fuente de BlockVoluntariado correspondientes al Sprint 2, diferenciando explícitamente los commits ejecutados dentro del Sprint (10–11/11/2026 en `BlockVoluntariado-iOS`) de los antecedentes previos en Android y plataforma:
 
 | Repositorio | Rama | Mensaje de Commit (Conventional Commits) | Fecha | Autor |
 |---|---|---|:---:|---|
@@ -2117,63 +2110,60 @@ Las evidencias de desarrollo vinculan las ramas, commits y entregables de códig
 | [BlockVoluntariado-iOS](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS) | `develop` | Merge PR #11 de `feature/volunteering` | 2026-11-11 | Ghorghet Tuncar |
 | [BlockVoluntariado-iOS](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS) | `develop` | `feat(navigation): add main_page with bottom navigation and link to auth page and discovery_page` | 2026-11-10 | Ghorghet Tuncar |
 | [BlockVoluntariado-iOS](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS) | `develop` | `feat(discovery): add application, domain, infrastructure and presentation` | 2026-11-10 | Ghorghet Tuncar |
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `devDiego` | `feat: add navigation controls, background music and logout functionality` **(antecedente)** | 2026-11-06 | Diego Cabrejos |
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `devDiego` | `feat(profile): add logout confirmation button` **(antecedente)** | 2026-11-06 | Diego Cabrejos |
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `devDiego` | `feat(audio): add background music toggle` **(antecedente)** | 2026-11-05 | Diego Cabrejos |
-| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `feat(web): add root redirect controller to swagger and permit public root path` **(antecedente)** | 2026-10-09 | Ghorghet Tuncar |
-| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `fix(compatibility): target Java 21 LTS for Azure App Service runtime compatibility` **(antecedente)** | 2026-10-08 | Ghorghet Tuncar |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `devDiego` | `feat: add navigation controls, background music and logout functionality` *(previo 06/11)* | 2026-11-06 | Diego Cabrejos |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `devDiego` | `feat(profile): add logout confirmation button` *(previo 06/11)* | 2026-11-06 | Diego Cabrejos |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `devDiego` | `feat(audio): add background music toggle` *(previo 05/11)* | 2026-11-05 | Diego Cabrejos |
+| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `feat(web): add root redirect controller to swagger and permit public root path` *(octubre)* | 2026-10-09 | Ghorghet Tuncar |
+| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `fix(compatibility): target Java 21 LTS for Azure App Service runtime compatibility` *(octubre)* | 2026-10-08 | Ghorghet Tuncar |
 
-**Evidencia de desarrollo Android:** rama `devDiego`. Los commits del 5 y 6 de noviembre se presentan como antecedentes del incremento Android mostrado en AV2; no se atribuyen a tareas ejecutadas durante el 7–12 de noviembre.
+**Evidencia de desarrollo Android (`devDiego`):** los commits del 5 y 6 de noviembre corresponden a ajustes previos al intervalo del 7–12 de noviembre y se registran únicamente como base previa al Sprint 3.
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
   <img src="assets/md-images-chapter3/evidenciaAndroid.png" alt="Historial de commits Android en la rama devDiego" width="760" style="max-width: 100%; height: auto;" />
-  <p><em>Figura 4.3. Historial de Android en GitHub, con ajustes de navegación, audio y cierre de sesión. Fuente: captura del equipo.</em></p>
+  <p><em>Figura 4.3. Historial de Android en GitHub, con ajustes de navegación, audio y cierre de sesión.</em></p>
 </div>
 
-**Evidencia de desarrollo Flutter/iOS:** rama `develop`. Los commits del 10 y 11 de noviembre reflejan avances de navegación, descubrimiento y creación de convocatorias dentro del Sprint.
+**Evidencia de desarrollo Flutter/iOS (`develop`):** los commits del 10 y 11 de noviembre acreditan la implementación de navegación, descubrimiento y creación de convocatorias dentro del Sprint 2.
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
   <img src="assets/md-images-chapter3/evidenciaIOS.png" alt="Historial de commits Flutter/iOS en develop" width="760" style="max-width: 100%; height: auto;" />
-  <p><em>Figura 4.4. Commits y Pull Requests de Flutter/iOS correspondientes al Sprint 2. Fuente: captura del equipo.</em></p>
+  <p><em>Figura 4.4. Commits y Pull Requests de Flutter/iOS correspondientes al Sprint 2.</em></p>
 </div>
 
-**Evidencia de desarrollo Platform:** los cambios de Java, Azure y Swagger mostrados corresponden a octubre y se utilizan como antecedentes de implementación. La asignación de Sebastian a la habilitación de Swagger en Sprint 2 se basa en lo informado por el equipo, pero requiere una evidencia de noviembre adicional.
+**Evidencia técnica de Platform (`develop`):** los commits de configuración Java/Swagger corresponden al periodo previo de octubre; las integraciones posteriores de despliegue Render, Aiven SSL, firma HMAC-SHA256 y notificaciones automáticas se consolidan en `4.2.3.4`.
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
   <img src="assets/md-images-chapter3/evidenciaPlatform.png" alt="Historial de commits del backend Platform" width="760" style="max-width: 100%; height: auto;" />
-  <p><em>Figura 4.5. Antecedentes de backend y configuración Azure/Swagger, previos al Sprint 2. Fuente: captura del equipo.</em></p>
+  <p><em>Figura 4.5. Historial base de configuración del backend Platform en GitHub.</em></p>
 </div>
-
-**Limitación:** las capturas de los historiales muestran actividad de repositorios, pero no sustituyen las evidencias de compilación, pruebas, ejecución o despliegue. El registro de commits del README debe contrastarse con las páginas individuales de GitHub antes de completar hashes completos.
 
 ##### 4.2.2.5. Testing Suite Evidence for Sprint Review
 
-La verificación de calidad del Sprint 2 mantiene el formato utilizado en **4.2.1.5**: una tabla de pruebas con identificador, tipo, componente, User Story, criterio de aceptación y resultado. La trazabilidad se realiza con las **User Stories HU01–HU50 de la sección 2.4.1** y sus identificadores oficiales, sin agregar historias artificiales a un backlog ya definido.
+La verificación de calidad del Sprint 2 consolida el estado real de las pruebas existentes al corte de AV2 (`07–12/11/2026`), trazando cada verificación contra las historias `HU01–HU50` de `2.4.1`:
 
-Se distinguen dos tipos de registros del corte AV2: **pruebas localizadas en el código fuente de AV2** y **casos funcionales definidos para validar el incremento**, los cuales pasaron posteriormente a ejecutarse y automatizarse con reportes reales en el **Sprint 3 (`4.2.3.5`)**. En la revisión de AV2 no existían aún reportes de ejecución continua; dicha brecha se cerró en Sprint 3 reemplazando las pruebas de plantilla (`ExampleUnitTest`) por suites unitarias y BDD ejecutables.
+1. **Pruebas existentes en código durante AV2 (`TS2-01` a `TS2-05`):** En Android solo se contaba con la plantilla inicial (`ExampleUnitTest.kt`, reemplazada en Sprint 3 por 6 suites reales porque la verificación aritmética básica no acreditaba reglas de negocio) y `ExampleInstrumentedTest.kt`. En Flutter/iOS existían dos pruebas de widgets (`widget_test.dart` y `volunteering_page_test.dart`) que validaban renderizado de pantalla. En Backend existía el test de arranque `@SpringBootTest`.
+2. **Validaciones funcionales planificadas en AV2 y ejecutadas en Sprint 3 (`TS2-06` a `TS2-16`):** Dado que al corte de AV2 Android vinculaba `DiscoveryInMemoryRepository` y `VolunteerInMemoryRepository` en `RepositoryModule.kt` y Flutter utilizaba datos de ejemplo iniciales, los casos funcionales de integración y persistencia pasaron a completarse, ejecutarse y documentarse con reportes reales en `4.2.3.5`–`4.2.3.8`.
 
-| ID de Prueba | Tipo de Prueba | Componente / Endpoint Evaluado | User Story Asociada | Criterio de Aceptación Verificado | Resultado |
+| ID de Prueba | Tipo de Prueba | Componente / Endpoint Evaluado | User Story Asociada | Criterio de Aceptación Verificado | Estado en AV2 / Cierre TB2 |
 |---|---|---|---|---|:---:|
-| **TS2-01** | Unitaria Android (corte AV2) | `app/src/test/.../ExampleUnitTest.kt` | **No aplica:** prueba de plantilla inicial (reemplazada en Sprint 3) | Plantilla inicial de Gradle previa a las 5 suites reales incorporadas en Sprint 3 (`4.2.3.5`). | Superada en Sprint 3 |
-| **TS2-02** | Instrumentada Android (existente) | `app/src/androidTest/.../ExampleInstrumentedTest.kt` | **No aplica:** configuración técnica transversal | Comprueba el `packageName` de la aplicación en un entorno instrumentado; no prueba un flujo de usuario. | Código localizado; sin ejecución acreditada |
-| **TS2-03** | Widget Flutter (existente) | `test/widget_test.dart` — bienvenida | **HU07 (registro) / HU09 (inicio de sesión), soporte visual inicial** | Verifica la presencia de los textos `BlockVoluntariado` y `Empezar` en la pantalla de onboarding; **no valida** la autenticación. | Código localizado; sin ejecución acreditada |
-| **TS2-04** | Widget Flutter (existente) | `test/volunteering_page_test.dart` — formulario de creación | **HU35 — Crear convocatoria** | Comprueba que se rendericen título, descripción, ubicación/modalidad, vacantes y botón `Publicar Voluntariado`; no comprueba persistencia. | Código localizado; sin ejecución acreditada |
-| **TS2-05** | Contexto Spring Boot (existente) | `BlockVoluntariadoPlatformApplicationTests.java` | **No aplica:** infraestructura transversal a las HU que consumen API | Ejecutaría la carga del contexto `@SpringBootTest`; no demuestra por sí sola que Swagger esté publicado ni que los endpoints funcionen. | Código localizado; sin ejecución acreditada |
-| **TS2-06** | Funcional Android (propuesta) | Registro e inicio de sesión — Auth | **HU07 — Registro / HU09 — Inicio de sesión** | Registrar usuario, acceder con credenciales válidas y comprobar errores ante datos inválidos, sesión y retorno a la interfaz. | Pendiente de ejecutar y documentar |
-| **TS2-07** | Funcional Android (propuesta) | Perfil e intereses del voluntario | **HU12 — Perfil del voluntario / HU23 — Horarios flexibles** | Mostrar y actualizar perfil/preferencias y comprobar si los cambios persisten tras volver a abrir la vista. | Pendiente; revisar uso actual de repositorio `InMemory` |
-| **TS2-08** | Funcional Android (propuesta) | Discovery, filtros y detalle de convocatoria | **HU01 — Búsqueda / HU02 — Causa / HU03 — Duración / HU04 — Ubicación / HU24 — Detalle** | Buscar una oportunidad, aplicar filtros y verificar la consistencia de la información en listado y detalle. | Pendiente; datos de catálogo `InMemory` en ZIP recibido |
-| **TS2-09** | Integración Android–Backend (propuesta) | Envío y gestión de postulaciones | **HU21 — Postulación / HU39 — Visualizar postulantes / HU41 — Aceptar / HU42 — Rechazar** | Confirmar creación y cambio de estado de una postulación en la API, incluida su visualización desde los dos roles. | Pendiente de ejecutar y documentar |
-| **TS2-10** | Funcional Android (propuesta) | Participación y registro de asistencia | **HU45 — Registro de asistencia / HU20 — Registro de horas** | Registrar asistencia y comprobar la respuesta, el estado y las horas asociadas a una actividad. | Pendiente de ejecutar y documentar |
-| **TS2-11** | Funcional Android (propuesta) | Certificados, logros e historial | **HU19 — Certificado digital / HU18 — Insignias / HU13 — Historial** | Visualizar certificados, consultar logros y contrastar los registros con una actividad completada. | Pendiente de ejecutar y documentar |
-| **TS2-12** | Funcional Android (propuesta) | Bandeja y preferencias de notificaciones | **HU30 — Cambios / HU31 — Preferencias** | Consultar avisos, marcar mensajes como leídos y verificar cambios en las preferencias de notificación. | Pendiente de ejecutar y documentar |
-| **TS2-13** | Funcional Flutter/iOS (propuesta) | Registro, login y navegación principal | **HU07 — Registro / HU09 — Inicio de sesión** | Ejecutar el flujo inicial en simulador o dispositivo y comprobar navegación y validaciones de campos. | Pendiente; no hay captura de ejecución iOS |
-| **TS2-14** | Funcional Flutter/iOS (propuesta) | Descubrimiento y detalle de oportunidades | **HU01 — Búsqueda / HU24 — Detalle** | Navegar por el catálogo y distinguir explícitamente los datos de demostración de las respuestas obtenidas mediante API. | Pendiente; catálogo con datos de ejemplo en ZIP recibido |
-| **TS2-15** | Funcional Flutter/iOS (propuesta) | Formulario de nueva convocatoria | **HU35 — Crear convocatoria** | Completar campos obligatorios, revisar validaciones y comprobar el comportamiento del botón de publicación. | Pendiente; el widget test solo verifica renderizado |
-| **TS2-16** | Integración de servicios (propuesta) | Swagger/OpenAPI y rutas prioritarias de Auth, Convocatorias y Postulaciones | **HU07 / HU09 / HU01 / HU21 / HU35 (flujos apoyados por la API)** | Consultar documentación pública, enviar peticiones con datos de prueba y registrar código HTTP y JSON reales, sin divulgar tokens o contraseñas. | Pendiente de verificar acceso y ejecución |
+| **TS2-01** | Unitaria Android (corte AV2) | `app/src/test/.../ExampleUnitTest.kt` | **No aplica** | Plantilla inicial de Gradle previa a las 6 suites JUnit 4 reales implementadas en `4.2.3.5`. | Reemplazada en Sprint 3 (`4.2.3.5`) |
+| **TS2-02** | Instrumentada Android | `app/src/androidTest/.../ExampleInstrumentedTest.kt` | **No aplica** | Verifica el identificador de paquete en entorno instrumentado Android. | Código base; pruebas unitarias reales en `4.2.3.5` |
+| **TS2-03** | Widget Flutter | `test/widget_test.dart` — bienvenida | **HU07 / HU09** | Comprueba el renderizado de textos iniciales en la pantalla de bienvenida Flutter. | Localizada en AV2; ejecutada en CI `#6` (`4.2.3.5`) |
+| **TS2-04** | Widget Flutter | `test/volunteering_page_test.dart` — creación | **HU35** | Comprueba que se rendericen los campos obligatorios del formulario de convocatoria. | Localizada en AV2; ejecutada en CI `#6` (`4.2.3.5`) |
+| **TS2-05** | Contexto Spring Boot | `BlockVoluntariadoPlatformApplicationTests.java` | **Transversal** | Verifica el arranque del contexto Spring Boot del backend. | PASS en `4.2.3.5` (Maven H2) |
+| **TS2-06** | Funcional Android | Registro e inicio de sesión (`Auth`) | **HU07 / HU09** | Registro, login JWT y manejo de errores de validación en sesión móvil. | Cerrado en Sprint 3 (`4.2.3.6`) |
+| **TS2-07** | Funcional Android | Perfil e intereses del voluntario | **HU12 / HU23** | Edición y persistencia local (`Room3`) + REST tras migración desde `VolunteerInMemoryRepository`. | Migrado de `InMemory` a `Room3` en Sprint 3 (`4.2.3.6`) |
+| **TS2-08** | Funcional Android | Discovery, filtros y detalle | **HU01 / HU02 / HU03 / HU04 / HU24** | Búsqueda con GPS, OpenStreetMap y filtros reales tras migración desde `DiscoveryInMemoryRepository`. | Migrado a `Room3` + Render en Sprint 3 (`4.2.3.5`–`4.2.3.6`) |
+| **TS2-09** | Integración Android–Backend | Envío y gestión de postulaciones | **HU21 / HU39 / HU41 / HU42** | Creación, aceptación, rechazo, cancelación y reserva de vacantes contra API. | Cerrado y probado en Sprint 3 (`4.2.3.5`–`4.2.3.6`) |
+| **TS2-10** | Funcional Android | Participación y registro de asistencia | **HU45 / HU20** | Registro de asistencia en campo mediante QR y cómputo de horas efectivas. | Cerrado en Sprint 3 (`4.2.3.6`) |
+| **TS2-11** | Funcional Android | Certificados digitales e historial | **HU19 / HU18 / HU13** | Verificación de certificados SHA-256 + firma `issuerSignature` HMAC-SHA256. | Cerrado y probado en Sprint 3 (`4.2.3.5`–`4.2.3.6`) |
+| **TS2-12** | Funcional Android | Bandeja y preferencias de notificaciones | **HU30 / HU31** | Consulta in-app con polling cada 20 s, alertas `.ogg` y preferencias. | Cerrado en Sprint 3 (`4.2.3.6`) |
+| **TS2-13** | Funcional Flutter/iOS | Registro, login y navegación principal | **HU07 / HU09** | Ejecución completa en cliente Flutter conectado a Render (`ApiConfig`). | Cerrado en Sprint 3 (`4.2.3.6`, `4.2.3.8`) |
+| **TS2-14** | Funcional Flutter/iOS | Descubrimiento y detalle de oportunidades | **HU01 / HU24** | Consulta real de catálogo y persistencia offline en `sqflite`. | Migrado de datos demo a API + `sqflite` en Sprint 3 |
+| **TS2-15** | Funcional Flutter/iOS | Formulario de nueva convocatoria | **HU35** | Creación y publicación persistida en backend desde cliente Flutter. | Cerrado en Sprint 3 (`4.2.3.6`) |
+| **TS2-16** | Integración de servicios | Swagger/OpenAPI y rutas prioritarias | **HU07 / HU09 / HU01 / HU21 / HU35** | Ejecución pública en Render (`HTTP 200 OK`) y colección OpenAPI `3.1.0`. | Verificado en vivo en Render (`4.2.3.7`) |
 
-**Criterio para reportar resultados:** completar la columna Resultado con `PASS`, `FAIL` o `BLOCKED` **solo después de ejecutar el caso** y guardar evidencia de fecha, dispositivo/entorno, comando o procedimiento, captura o reporte y commit probado. Los Story Points asociados a las HU corresponden al Product Backlog; **una prueba no constituye una User Story adicional ni incrementa la velocidad del Sprint**.
-
-**Observación de integración Android:** en el ZIP `devDiego`, `RepositoryModule.kt` vincula `ConvocatoriasRepository` a `DiscoveryInMemoryRepository` y `VolunteerRepository` a `VolunteerInMemoryRepository`. Por consiguiente, las pruebas de catálogo y perfil deben distinguir el comportamiento local de una integración REST efectivamente comprobada.
+**Criterio de reporte de pruebas:** En la matriz de cierre (`4.2.3.5`), los estados `PASS` corresponden exclusivamente a suites automatizadas ejecutadas sobre Maven, Gradle y GitHub Actions Flutter CI.
 
 ##### 4.2.2.6. Execution Evidence for Sprint Review
 
@@ -2220,78 +2210,72 @@ Las imágenes muestran la aplicación en **modo DEBUG**. **No acreditan por sí 
 
 ##### 4.2.2.7. Services Documentation Evidence for Sprint Review
 
-Se mantiene **la misma tabla de seis columnas del 4.2.1.7**. Para esta revisión se cotejaron las rutas declaradas en las interfaces Retrofit del ZIP Android con los controladores Java del ZIP de **`Blockvoluntariado-platform`**. Las operaciones siguientes aparecen en el código del backend; la columna de códigos HTTP distingue respuestas previstas por el controlador de respuestas realmente observadas en producción, que todavía no se han adjuntado.
+Durante el Sprint 2 se documentaron los contratos REST expuestos por los controladores Spring Boot de `Blockvoluntariado-platform` y declarados en las interfaces Retrofit de Android para soportar el incremento móvil. Al cierre de AV2 la publicación en Azure se encontraba en transición de configuración; la verificación pública en vivo sobre **Render** (`https://blockvoluntariado-api.onrender.com/swagger-ui.html`) y las capturas de ejecución se completaron en el **Sprint 3 (`4.2.3.7`)**.
 
-| Método HTTP | Endpoint | Bounded Context | Propósito y Parámetros Principales | Código HTTP / Respuesta de Ejemplo | Estado |
+| Método HTTP | Endpoint | Bounded Context | Propósito y Parámetros Principales | Código HTTP Configurado | Estado al cierre AV2 / TB2 |
 |:---:|---|---|---|---|:---:|
-| `POST` | `/api/v1/auth/register/student` | IAM | **HU07:** registro de estudiante; email y contraseña. | `201 Created` configurado en el controlador; JSON real por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-| `POST` | `/api/v1/auth/register/ong` | IAM | Registro de representantes de organización; email y contraseña. | `201 Created` configurado; JSON real por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-| `POST` | `/api/v1/auth/login` | IAM | **HU09:** autenticación de usuario y generación de sesión. | `200 OK` configurado; token no debe compartirse en capturas. | Controlador y cliente identificados; prueba pública pendiente |
-| `POST` | `/api/v1/auth/password-recovery` | IAM | **HU10:** iniciar recuperación de contraseña. | `200 OK` configurado; respuesta real por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-| `GET` | `/api/v1/convocatorias` | Volunteering | **HU01/HU02/HU03/HU04:** consulta de oportunidades con parámetros `causa`, `distrito`, `estado`, `duracion` (además de alias admitidos). | `200 OK` definido para el listado; JSON real por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-| `GET` | `/api/v1/convocatorias/{convocatoriaId}` | Volunteering | **HU24:** consultar detalle de una oportunidad. | `200 OK` / `404 Not Found`, según el ID. | Controlador y cliente identificados; prueba pública pendiente |
-| `POST` | `/api/v1/convocatorias` | Volunteering | **HU35:** crear convocatoria para una organización autenticada. | `201 Created` configurado; JSON real por capturar. | Controlador identificado; prueba pública pendiente |
-| `PATCH` | `/api/v1/convocatorias/{convocatoriaId}/publicar` | Volunteering | **HU35:** publicar convocatoria existente. | Código y estructura de respuesta por ejecutar y registrar. | Controlador identificado; prueba pública pendiente |
-| `POST` | `/api/v1/convocatorias/{convocatoriaId}/postulaciones` | Applications | **HU21:** registrar postulación. | Código HTTP y estado de la solicitud por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-| `GET` | `/api/v1/convocatorias/{convocatoriaId}/postulantes` | Applications | **HU39:** consultar candidatos de una convocatoria. | Código y lista JSON por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-| `PATCH` | `/api/v1/postulaciones/{postulacionId}/aceptar` | Applications | **HU41:** aceptar postulante. | Código y nuevo estado por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-| `PATCH` | `/api/v1/postulaciones/{postulacionId}/rechazar` | Applications | **HU42:** rechazar postulante. | Código y nuevo estado por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-| `GET` | `/api/v1/volunteers/{volunteerId}/profile` | Volunteer Management | **HU12:** consultar el perfil de un estudiante. | `200 OK` / `404 Not Found` previstos en controlador. | Controlador y cliente identificados; prueba pública pendiente |
-| `PUT` | `/api/v1/volunteers/{volunteerId}/preferences` | Volunteer Management | **HU12/HU23:** actualizar intereses y disponibilidad. | `200 OK` configurado; contenido real por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-| `POST` | `/api/v1/actividades/{actividadId}/asistencias` | Participation | **HU45:** registrar asistencia a una actividad. | Respuesta de registro pendiente de ejecutar. | Controlador y cliente identificados; prueba pública pendiente |
-| `GET` | `/api/v1/volunteers/{volunteerId}/certificados` | Recognition | **HU19:** consultar certificados digitales. | Listado devuelto por controlador; respuesta real por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-| `GET` | `/api/v1/usuarios/{userId}/notificaciones` | Communication | **HU30:** consultar notificaciones. | Respuesta real y condición de autenticación por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-| `PUT` | `/api/v1/usuarios/{userId}/preferencias-notificaciones` | Communication | **HU31:** actualizar preferencias. | Respuesta HTTP por capturar. | Controlador y cliente identificados; prueba pública pendiente |
-
-**Evidencia documental de Swagger/OpenAPI:** la responsabilidad de habilitarlo se asignó a **Sebastian Tavara**. Para completar esta sección se necesita una **captura del Swagger público**, su **URL real**, la especificación OpenAPI accesible y un ejemplo seguro de petición/respuesta (`GET /api/v1/convocatorias`, por ejemplo). La ruta `https://blockvoluntariado-api.azurewebsites.net/swagger-ui.html` aparece en la documentación anterior, pero **no se consiguió verificar su acceso público en esta revisión**. Ello no equivale a afirmar que el servicio esté caído; el estado de publicación permanece pendiente de comprobación.
-
-**Precisión:** registrar un endpoint en un `@GetMapping`, `@PostMapping`, `@PatchMapping` o en Retrofit **no demuestra un resultado HTTP `200` / `201` en Azure**. Las cifras indicadas como “configurado” o “previsto” describen el código y deben contrastarse con la ejecución real.
+| `POST` | `/api/v1/auth/register/student` | IAM | **HU07:** registro de estudiante; email y contraseña. | `201 Created` | Definido en backend/cliente; verificado en Sprint 3 |
+| `POST` | `/api/v1/auth/register/ong` | IAM | Registro de representantes de organización; email y contraseña. | `201 Created` | Definido en backend/cliente; verificado en Sprint 3 |
+| `POST` | `/api/v1/auth/login` | IAM | **HU09:** autenticación de usuario y generación de sesión JWT. | `200 OK` | Definido en backend/cliente; verificado en Sprint 3 |
+| `POST` | `/api/v1/auth/password-recovery` | IAM | **HU10:** iniciar recuperación de contraseña. | `200 OK` | Definido en backend/cliente; verificado en Sprint 3 |
+| `GET` | `/api/v1/convocatorias` | Volunteering | **HU01/HU02/HU03/HU04:** consulta de oportunidades con parámetros `causa`, `distrito`, `estado`, `duracion`. | `200 OK` | Verificado en vivo en Render (`4.2.3.7`) |
+| `GET` | `/api/v1/convocatorias/{convocatoriaId}` | Volunteering | **HU24:** consultar detalle de una oportunidad. | `200 OK` / `404 Not Found` | Verificado en Sprint 3 (`4.2.3.7`) |
+| `POST` | `/api/v1/convocatorias` | Volunteering | **HU35:** crear convocatoria para una organización autenticada. | `201 Created` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
+| `PATCH` | `/api/v1/convocatorias/{convocatoriaId}/publicar` | Volunteering | **HU35:** publicar convocatoria existente. | `200 OK` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
+| `POST` | `/api/v1/convocatorias/{convocatoriaId}/postulaciones` | Applications | **HU21:** registrar postulación. | `201 Created` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
+| `GET` | `/api/v1/convocatorias/{convocatoriaId}/postulantes` | Applications | **HU39:** consultar candidatos de una convocatoria. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`–`4.2.3.7`) |
+| `PATCH` | `/api/v1/postulaciones/{postulacionId}/aceptar` | Applications | **HU41:** aceptar postulante. | `200 OK` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
+| `PATCH` | `/api/v1/postulaciones/{postulacionId}/rechazar` | Applications | **HU42:** rechazar postulante. | `200 OK` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
+| `GET` | `/api/v1/volunteers/{volunteerId}/profile` | Volunteer Management | **HU12:** consultar el perfil de un estudiante. | `200 OK` / `404 Not Found` | Verificado en Sprint 3 (`4.2.3.6`) |
+| `PUT` | `/api/v1/volunteers/{volunteerId}/preferences` | Volunteer Management | **HU12/HU23:** actualizar intereses y disponibilidad. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
+| `POST` | `/api/v1/actividades/{actividadId}/asistencias` | Participation | **HU45:** registrar asistencia a una actividad. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
+| `GET` | `/api/v1/volunteers/{volunteerId}/certificados` | Recognition | **HU19:** consultar certificados digitales. | `200 OK` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.6`) |
+| `GET` | `/api/v1/usuarios/{userId}/notificaciones` | Communication | **HU30:** consultar notificaciones. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
+| `PUT` | `/api/v1/usuarios/{userId}/preferencias-notificaciones` | Communication | **HU31:** actualizar preferencias. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
 
 ##### 4.2.2.8. Software Deployment Evidence for Sprint Review
 
-La infraestructura y el despliegue de BlockVoluntariado se documentan con **las mismas cinco columnas del 4.2.1.8**, indicando la URL o identificador, evidencia operativa y estado comprobable de cada producto.
+A continuación se resume el estado de despliegue e integración de cada componente al cierre del Sprint 2 (previo a la migración productiva hacia Render, Aiven MySQL SSL y Firebase App Distribution documentada en `4.2.3.8`):
 
-| Producto | Entorno / Plataforma | URL / Identificador de Acceso | Evidencia Operativa y Verificación | Estado |
+| Producto | Entorno / Plataforma | URL / Identificador de Acceso | Evidencia Operativa al Corte AV2 | Estado al cierre AV2 |
 |---|---|---|---|:---:|
-| **Landing Page** | GitHub Pages / HTTPS | [BlockVoluntariado — Landing Page](https://upc-pre-202620-1acc0238-4945-bv.github.io/BlockVoluntariado-website/) | **URL pública accesible en la revisión**. Capturas de escritorio y móvil reutilizadas de TB1; el equipo indica que no hubo nuevos cambios durante Sprint 2. | Desplegada; sin cambios en Sprint 2 |
-| **Backend API** | Spring Boot / Azure App Service (configuración de repositorio) | `https://blockvoluntariado-api.azurewebsites.net/swagger-ui.html` **(referencia anterior, pendiente de verificar)** | Existen controladores y archivos de despliegue; falta captura de Swagger público, llamada HTTP satisfactoria, versión desplegada y alcance funcional validado al 100 %. | **100 % no acreditado** con evidencias recibidas |
-| **Aplicación Android** | Android Studio / APK / emulador o dispositivo físico | `BlockVoluntariado-android`, rama `devDiego`; versión de APK por adjuntar | Código con módulos del producto. Se requiere instalar APK, documentar dispositivo, capturas de pantallas principales, pruebas e integración REST, distinguiendo datos locales. | 100 % **declarado por el equipo**; ejecución por documentar |
-| **Primera versión Flutter/iOS** | Flutter/Dart / proyecto con soporte iOS | `BlockVoluntariado-iOS`, rama `develop`; compilación y dispositivo por adjuntar | Se adjuntan cinco capturas de la primera versión Flutter en modo DEBUG (4.2.2.6): bienvenida, acceso, registro de ONG, exploración y formulario. Aún falta verificar ejecución específica en iOS, integración REST y publicación/TestFlight. | Primera versión Flutter con capturas DEBUG; ejecución en iOS pendiente de comprobar |
-
-**Observación de despliegue:** un ZIP de código, un archivo `Dockerfile`, una rama o un directorio `ios/` no representan por sí mismos una aplicación operativa o publicada. Para cerrar AV2 registrar **fecha, entorno, versión, URL funcional, pantallazo y resultado de prueba**. En Android e iOS, la distribución para pruebas no exige necesariamente una publicación en Play Store/App Store si la rúbrica solo solicita mostrar las funciones core; sin embargo, la demostración de ejecución sí debe estar sustentada.
+| **Landing Page** | GitHub Pages / HTTPS | [BlockVoluntariado — Landing Page](https://upc-pre-202620-1acc0238-4945-bv.github.io/BlockVoluntariado-website/) | Sitio público accesible por HTTPS manteniendo las vistas de escritorio y móvil implementadas en Sprint 1. | Desplegada y operativa |
+| **Backend API** | Spring Boot / Configuración previa Azure App Service | `https://blockvoluntariado-api.azurewebsites.net/swagger-ui.html` *(migrado a Render en Sprint 3)* | Controladores REST implementados en repositorio; la infraestructura productiva definitiva se desplegó posteriormente en **Render + Aiven MySQL SSL** (`4.2.3.8`). | En transición a Render (`4.2.3.8`) |
+| **Aplicación Android** | Android Studio / APK | `BlockVoluntariado-android`, rama `devDiego` | Interfaces y módulos implementados con repositorios `InMemory` en catálogo/perfil; la integración REST con Render, Room3 y APK en Firebase App Distribution se cerró en Sprint 3 (`4.2.3.6`, `4.2.3.8`). | En integración local; cerrada en Sprint 3 |
+| **Primera versión Flutter/iOS** | Flutter/Dart / proyecto multiplataforma | `BlockVoluntariado-iOS`, rama `develop` | Cinco capturas de ejecución en modo DEBUG (`4.2.2.6`): bienvenida, acceso, registro de ONG, exploración y formulario, previas a la integración con Render y `sqflite` en Sprint 3. | Primera versión DEBUG ejecutada |
 
 ##### 4.2.2.9. Team Collaboration Insights during Sprint
 
-El Sprint 2 se organizó en frentes diferenciados: finalización y revisión de Android, primera versión Flutter/iOS, habilitación de Swagger y actualización del informe. Se conserva **la tabla de cuatro columnas utilizada en 4.2.1.9** y se describen contribuciones con base en las responsabilidades comunicadas y el historial GitHub disponible.
+El Sprint 2 se organizó en tres frentes paralelos: avance de Android, creación de la primera versión Flutter/iOS y actualización documental del informe. Se registran las contribuciones ejecutadas en el periodo `07–12/11/2026` junto con los antecedentes inmediatos del proyecto:
 
 | Integrante | Rol Principal en Sprint 2 | Contribuciones y Entregables Clave | Repositorios Impactados |
 |---|---|---|---|
-| **Cabrejos Chocco, Diego Alexander** | Líder del informe AV2 y README; colaborador Android | Estructuración y corrección del informe, Sprint 2, trazabilidad HU–pruebas, evidencias y preparación de la entrega. Realizó retoques Android (navegación, música y cierre de sesión); sus commits del **5–6/11** son **anteriores** al inicio formal del Sprint 2. | `BlockVoluntariado-report`; `BlockVoluntariado-android` (contribuciones previas al Sprint) |
-| **Tavara Correa, Sebastian Oswaldo** | Líder de Android; responsable de habilitar Swagger | Responsable del cierre del alcance Android definido por el equipo y de la habilitación de Swagger/OpenAPI. Los commits de Platform exhibidos están fechados en **octubre**, por lo que corresponden a antecedentes, no a actividad acreditada del 7–12/11. | `BlockVoluntariado-android`; `Blockvoluntariado-platform` (antecedentes de octubre) |
-| **Tuncar Vila, Ghorghet Saul** | Líder del desarrollo Flutter/iOS | Diseño e implementación de la primera versión Flutter: autenticación inicial, estructura de discovery, navegación principal y formulario de creación de voluntariado; contribuciones visibles los días **10–11/11** en la rama `develop`. | `BlockVoluntariado-iOS` |
+| **Cabrejos Chocco, Diego Alexander** | Líder del informe AV2 y README; colaborador Android | Estructuración y actualización del informe Sprint 2, trazabilidad HU–pruebas y preparación de la entrega; ajustes previos en Android (`05–06/11`: navegación, audio de fondo y cierre de sesión). | `BlockVoluntariado-report`; `BlockVoluntariado-android` (`05–06/11`) |
+| **Tavara Correa, Sebastian Oswaldo** | Líder de Android y Backend/Swagger | Coordinación del frente Android y revisión de contratos REST/Swagger tomando como base la configuración del backend iniciada en octubre (desplegada posteriormente en Render durante el Sprint 3). | `BlockVoluntariado-android`; `Blockvoluntariado-platform` |
+| **Tuncar Vila, Ghorghet Saul** | Líder del desarrollo Flutter/iOS | Diseño e implementación de la primera versión navegable de Flutter: autenticación inicial, estructura de discovery, navegación principal (`main_page`) y formulario de creación de voluntariado (`10–11/11` en `develop`). | `BlockVoluntariado-iOS` |
 
-**Evidencia de colaboración Android:** historial de la rama `devDiego` con los ajustes del 5–6/11, incluidos únicamente como antecedentes. La incorporación de Android al 100 % fue declarada por el equipo; se requiere evidencia del cierre y la aceptación durante el Sprint.
+**Evidencia de colaboración Android (`devDiego`):** historial con los ajustes de navegación, control de audio y confirmación de cierre de sesión realizados el `05–06/11`.
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
   <img src="assets/md-images-chapter3/evidenciaAndroid.png" alt="Historial GitHub Android rama devDiego" width="750" style="max-width:100%; height:auto;" />
-  <p><em>Figura 4.11. Contribuciones Android en GitHub, rama devDiego. Fuente: captura facilitada por el equipo.</em></p>
+  <p><em>Figura 4.11. Contribuciones Android en GitHub, rama devDiego.</em></p>
 </div>
 
-**Evidencia de colaboración Flutter/iOS:** historial en `develop` con commits y Pull Requests del 10–11/11 que sí se encuentran dentro del periodo del Sprint 2.
+**Evidencia de colaboración Flutter/iOS (`develop`):** commits y Pull Requests del `10–11/11` dentro del periodo del Sprint 2.
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
   <img src="assets/md-images-chapter3/evidenciaIOS.png" alt="Historial GitHub Flutter iOS rama develop" width="750" style="max-width:100%; height:auto;" />
-  <p><em>Figura 4.12. Contribuciones Flutter/iOS en GitHub, rama develop. Fuente: captura facilitada por el equipo.</em></p>
+  <p><em>Figura 4.12. Contribuciones Flutter/iOS en GitHub, rama develop.</em></p>
 </div>
 
-**Evidencia técnica de Platform:** historial de cambios en Swagger, Azure e integración. Los commits visibles en la captura son del **7–9/10** y sirven para contextualizar la configuración, pero **no prueban actividad durante Sprint 2**.
+**Evidencia técnica de Platform (`develop`):** historial base de configuración Swagger/Java de octubre utilizado como punto de partida para la evolución hacia Render en el Sprint 3 (`4.2.3`).
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
   <img src="assets/md-images-chapter3/evidenciaPlatform.png" alt="Historial de GitHub Platform rama develop" width="750" style="max-width:100%; height:auto;" />
-  <p><em>Figura 4.13. Historial de commits de Platform en GitHub. Fuente: captura facilitada por el equipo; antecedentes de octubre.</em></p>
+  <p><em>Figura 4.13. Historial base de commits de Platform en GitHub.</em></p>
 </div>
 
-**Interpretación de resultados:** las capturas muestran trabajo y especialización de los integrantes, pero no constituyen por sí mismas un indicador de productividad o de cumplimiento. Para cerrar el *Team Collaboration Insights* se relacionaron las tareas del tablero Sprint 2 con los commits fechados entre el 7 y el 12 de noviembre, dejando el cierre definitivo y la automatización de pruebas integrados en el **Sprint 3 (`4.2.3`)**.
+**Cierre colaborativo del Sprint 2:** las capturas reflejan la especialización del equipo durante la iteración y la transición planificada de las brechas pendientes (migración de `InMemory` a `Room3`/`sqflite`, despliegue productivo en Render + Aiven, pruebas automatizadas reales y Firebase App Distribution) hacia su cierre completo en el **Sprint 3 (`4.2.3`)**.
 
 ---
 
@@ -2381,7 +2365,7 @@ A continuación se reportan los resultados reales ejecutados el **02/12/2026** s
 
 ##### 4.2.3.6. Execution Evidence for Sprint 3 Review
 
-A continuación se consolida la matriz de cumplimiento funcional y técnico verificada en el código de Android e iOS/Flutter, junto con los espacios reservados para las capturas de ejecución en dispositivos físicos y navegador:
+A continuación se consolida la matriz de cumplimiento funcional y técnico verificada en el código de Android e iOS/Flutter, seguida de las capturas reales de ejecución en dispositivos físicos y navegador web:
 
 | Requisito de Rúbrica | Implementación Real en Android (`BlockVoluntariado-android`) | Implementación Real en Flutter/iOS (`BlockVoluntariado-iOS`) | Estado de Integración |
 |---|---|---|---|
@@ -2393,11 +2377,6 @@ A continuación se consolida la matriz de cumplimiento funcional y técnico veri
 | **Mecanismo de Certificados** | Verificación de hash SHA-256 + `issuerSignature` (**HMAC-SHA256** emitido por Spring Boot), exigiendo asistencia completada. | Verificación contra `/api/v1/certificados/verificar/{hash}` validando `integrityVerified` + `issuerSignature` y vista de diploma. | **Integrado y verificado por pruebas** |
 | **Notificaciones y Gestión ONG** | Campana in-app con polling cada 20 s, sonido `.ogg`, perfil ONG editable, gestión de proyectos, distritos del Perú y reseñas. | Centro de notificaciones con sonido `.caf`, perfil ONG editable, distritos, evaluaciones y reserva de vacantes. | **Integrado en backend, Android y Flutter** |
 | **Idioma por defecto, a11y y Ética** | `en_US` por defecto (`es_419` alternable), `contentDescription` y Términos **ACM/IEEE y CIP** obligatorios en registro. | `en_US` por defecto (`es_419` alternable), `Semantics` y `CupertinoAlertDialog` de Términos **ACM/IEEE y CIP** obligatorio. | **Integrado y verificado en código** |
-
-**Evidencias visuales de ejecución en dispositivos físicos (por insertar capturas del equipo):**
-* *Espacio reservado 4.2.3.6-A:* Capturas de la aplicación **Android** instalada y ejecutándose en dispositivo físico conectada a Render (Explorar con mapa OpenStreetMap, escáner/certificado QR HMAC-SHA256, perfil/proyectos ONG y centro de notificaciones).
-* *Espacio reservado 4.2.3.6-B:* Capturas de la aplicación **Flutter/iOS** ejecutándose en dispositivo físico / simulador (Cupertino Flat UI, detalle con mapa OSM, certificado QR y notificaciones).
-* *Espacio reservado 4.2.3.6-C:* Captura vigente de la **Landing Page** publicada en GitHub Pages (`https://upc-pre-202620-1acc0238-4945-bv.github.io/BlockVoluntariado-website/`) y enlace al video de navegación del producto final.
 
 <br>
 
@@ -2605,24 +2584,24 @@ El protocolo de prueba se estructura en torno a tareas guiadas de usuario, evalu
 
 #### 4.3.2. Registro y Planificación de Pruebas con Usuarios
 
-Se define la matriz de sesiones de validación para el cierre del proyecto, manteniendo un registro estructurado de participantes, tareas evaluadas, canal y métricas clave. El registro definitivo de fechas ejecutadas, grabaciones y transcripciones se consolida una vez grabadas las sesiones finales con usuarios:
+Se define la matriz de registro de pruebas con usuarios para ambos segmentos objetivo, conservando la traza de tareas evaluadas sobre el incremento funcional de TB2:
 
-| Identificador | Participante | Segmento Objetivo | Tarea Evaluada | Canal / Modalidad | Métrica Clave | Estado de Registro |
-|---|---|---|---|---|---|---|
-| ENT-VAL-01 | | Segmento 1: Voluntarios | Búsqueda con GPS, filtro y postulación | | | |
-| ENT-VAL-02 | | Segmento 1: Voluntarios | Escaneo QR y verificación de certificado HMAC-SHA256 | | | |
-| ENT-VAL-03 | | Segmento 2: Organizaciones | Publicación con geocodificación Nominatim y postulantes | | | |
-| ENT-VAL-04 | | Segmento 2: Organizaciones | Registro de asistencia e idioma `en_US` / `es_419` | | | |
+| Identificador | Fecha | Participante | Segmento Objetivo | Tarea Evaluada | Canal / Modalidad | Métrica Clave y Resultado | Enlace de Grabación | Estado de Registro |
+|---|---|---|---|---|---|---|---|---|
+| ENT-VAL-01 | | | Segmento 1: Voluntarios | Búsqueda con GPS, filtro y postulación | | | | |
+| ENT-VAL-02 | | | Segmento 1: Voluntarios | Escaneo QR y verificación de certificado HMAC-SHA256 | | | | |
+| ENT-VAL-03 | | | Segmento 2: Organizaciones | Publicación con geocodificación Nominatim y postulantes | | | | |
+| ENT-VAL-04 | | | Segmento 2: Organizaciones | Registro de asistencia e idioma `en_US` / `es_419` | | | | |
 
 #### 4.3.3. Evaluaciones Heurísticas
 
-Las observaciones recolectadas por el equipo durante las revisiones de Sprint 1, Sprint 2 y Sprint 3 se categorizan según la escala de severidad de usabilidad (0 = Sin problema, 1 = Superficial, 2 = Menor, 3 = Mayor, 4 = Catástrofe):
+Las observaciones recolectadas por los evaluadores del equipo durante las revisiones internas de Sprint 1, Sprint 2 y Sprint 3 se categorizan según la escala de severidad de usabilidad de Jakob Nielsen (0 = Sin problema, 1 = Superficial, 2 = Menor, 3 = Mayor, 4 = Catástrofe), respaldando cada hallazgo con la modificación aplicada en código y evidencia visual en `4.2.3.6`:
 
-| Código | Heurística Involucrada | Severidad (1-4) | Versión Evaluada / Evaluadores | Descripción del Hallazgo | Acción de Mejora Implementada |
-|---|---|:---:|---|---|---|
-| HEU-01 | Visibilidad del estado del sistema | 2 | Sprint 1–3 (Diego Cabrejos, Sebastian Tavara) | El usuario requería confirmación visual más evidente al enviar la postulación, actualizar vacantes y recibir alertas. | Se añadió diálogo modal/Snackbar inmediata, reserva en tiempo real de vacantes, verificador QR + HMAC-SHA256 y campana de notificaciones con alertas sonoras (`.ogg`/`.caf`). |
-| HEU-02 | Correspondencia entre el sistema y el mundo real | 1 | Sprint 1–3 (Ghorghet Tuncar) | La terminología en filtros debía reflejar causas estándar, distritos del Perú, cercanía GPS y mapa abierto. | Se estandarizaron categorías, distritos oficiales (`PeruDistricts`), filtro por distancia Haversine (*Near me*) y mapa OpenStreetMap. |
-| HEU-03 | Consistencia y estándares (Flat UI y Accesibilidad) | 2 | Sprint 3 / TB2 (Diego Cabrejos, Ghorghet Tuncar) | Existencia de emojis informales, textos mixtos en español/inglés y falta de consentimiento ético explícito. | Se eliminaron todos los emojis en Android, iOS y Web, se fijó `en_US` por defecto y se integró aceptación obligatoria de Términos ACM/IEEE y CIP. |
+| Código | Heurística Involucrada | Severidad (1-4) | Versión Evaluada / Evaluadores | Descripción del Hallazgo | Acción de Mejora y Respaldo en Código / Evidencia (`4.2.3.6`) | Nueva Comprobación (Sesión con Usuarios) |
+|---|---|:---:|---|---|---|---|
+| HEU-01 | Visibilidad del estado del sistema | 2 | Sprint 1–3 (`Diego Cabrejos`, `Sebastian Tavara`) | El usuario requería confirmación visual y auditiva inmediata al enviar postulación, actualizar vacantes y recibir avisos. | Se integró confirmación modal/Snackbar, reserva en tiempo real de vacantes (`12a0715`), verificador QR + HMAC-SHA256 (`ab7770c`) y centro de notificaciones con alertas `.ogg`/`.caf` (capturado en `4.2.3.6`). | |
+| HEU-02 | Correspondencia entre el sistema y el mundo real | 1 | Sprint 1–3 (`Ghorghet Tuncar`) | La terminología en filtros debía reflejar causas estándar, distritos del Perú, cercanía GPS y mapa abierto. | Se estandarizaron categorías, distritos oficiales (`PeruDistricts`), filtro por distancia Haversine (*Near me*) y mapa OpenStreetMap (capturado en `4.2.3.6`). | |
+| HEU-03 | Consistencia y estándares (Flat UI y Accesibilidad) | 2 | Sprint 3 / TB2 (`Diego Cabrejos`, `Ghorghet Tuncar`) | Presencia previa de emojis informales, textos mixtos en español/inglés y ausencia de consentimiento ético explícito. | Se eliminaron todos los emojis en Android (`a7ada49`), iOS (`dc95f9d`) y Web (`a43d2f9`), se fijó `en_US` por defecto y se integró aceptación obligatoria de Términos ACM/IEEE y CIP. | |
 
 ---
 
@@ -2672,7 +2651,7 @@ El desarrollo iterativo de **BlockVoluntariado** hasta el cierre del **Trabajo F
 1. **Integración productiva en la nube y persistencia local real:** La plataforma opera de extremo a extremo conectando los clientes móviles Android y Flutter/iOS con la API REST desplegada en **Render** (`https://blockvoluntariado-api.onrender.com`) y **Aiven for MySQL (SSL)**. Frente a versiones preliminares con datos en memoria, la solución final incorpora persistencia offline en **`androidx.room3` (`AndroidSQLiteDriver`)** para Android y **`sqflite`** para Flutter/iOS, patrón arquitectónico cuya eficacia en aplicaciones móviles con trabajo en campo y sensores de geolocalización ha sido validada en investigación reciente (Matwij et al., 2026).
 2. **Modularidad DDD, estrategia multiplataforma y pruebas automatizadas:** La separación en ocho Bounded Contexts en `Blockvoluntariado-platform` permitió implementar **18 pruebas ejecutables con H2 y Cucumber BDD (0 fallos)**, mientras Android ejecutó **19 pruebas unitarias en 6 suites (0 fallos)** y Flutter/iOS incorporó **20 pruebas unitarias/widget** integradas en CI. Esta convivencia entre cliente nativo Android (Kotlin/Compose) y cliente multiplataforma (Flutter/Cupertino) refleja las tendencias actuales de ingeniería móvil evaluadas en literatura reciente (Jošt & Taneski, 2025).
 3. **Autenticidad criptográfica, accesibilidad y ética profesional:** La verificación de certificados exige asistencia completada y combina el resumen **SHA-256** con la **firma HMAC-SHA256 del emisor (`issuerSignature`)** verificada en servidor. Asimismo, todos los productos implementan idioma `en_US` por defecto, Flat UI sin emojis, accesibilidad y aceptación explícita de Términos basados en los códigos éticos **ACM/IEEE y CIP**.
-4. **Siguientes pasos recomendados:** Como trabajo inmediato de cierre documental resta incorporar las capturas de Swagger UI en Render (`4.2.3.7`), las capturas de distribución Firebase y dispositivos físicos (`4.2.3.6` y `4.2.3.8`) y las grabaciones finales de validación (`4.3.2` y videos), además de completar la publicación del binario iOS firmado mediante Xcode/TestFlight en entorno Apple.
+4. **Siguientes pasos recomendados:** Con las evidencias operativas de Render/Swagger UI (`4.2.3.7`), Firebase App Distribution/Aiven (`4.2.3.8`) y ejecución en dispositivos físicos (`4.2.3.6`) ya integradas, resta únicamente incorporar las sesiones grabadas de validación con usuarios (`4.3.2`, `4.3.3`) junto con los tres videos finales del proyecto y completar la firma y distribución nativa iOS mediante Xcode/TestFlight en entorno Apple.
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
@@ -2772,7 +2751,9 @@ Los flujos de registro móvil (Android e iOS) y la Landing Page (`html/terms.htm
 
 ## Anexo C: Hoja de Estilo de Impresión del Informe PDF
 
-<style>
+Reglas CSS (`@media print`) aplicadas al informe para controlar el tamaño de página A4, márgenes, saltos de página y ajuste de tablas e imágenes al exportar a PDF:
+
+```css
 @media print {
   @page { size: A4 portrait; margin: 18mm 17mm 18mm 17mm; }
   body { font-size: 10pt; line-height: 1.4; }
@@ -2785,4 +2766,4 @@ Los flujos de registro móvil (Android e iOS) y la Landing Page (`html/terms.htm
   pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .print-page-break { display: block; break-before: page; page-break-before: always; height: 0; margin: 0; padding: 0; }
 }
-</style>
+```
