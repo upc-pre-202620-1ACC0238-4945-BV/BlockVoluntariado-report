@@ -181,8 +181,8 @@ En el siguiente cuadro se describen las acciones realizadas y enunciados de conc
 
 | Criterio Específico | Acciones Realizadas (Por participante y por entrega) | Conclusiones (Grupales y acumulativas) |
 | :--- | :--- | :--- |
-| **Criterio 1:**<br>Actualiza conceptos y conocimientos necesarios para su desarrollo profesional y en especial para su proyecto en soluciones de software. | **Cabrejos Chocco, Diego Alexander**<br>• *AV1:* Desarrolló competencias en Needfinding y Lean UX aplicadas a soluciones móviles.<br>• *TB1:* Integró arquitectura declarativa con **Jetpack Compose y Material Design 3** con `StateFlow`.<br>• *AV2 y TB2:* Aplicó guías **Flat UI sin emojis**, accesibilidad (`a11y`), internacionalización bilingüe (`en_US` / `es_419`), iconografía SVG en la Landing Page, suites automatizadas con **Cucumber 8.1.0 + JUnit 5** en backend y principios éticos ACM/IEEE + CIP en los flujos de registro y términos de servicio.<br><br>**Tavara Correa, Sebastian Oswaldo**<br>• *AV1:* Investigó **Domain-Driven Design (DDD)** estratégico y el modelo C4.<br>• *TB1:* Implementó Web Services RESTful en Spring Boot con Java 21 y OpenAPI/Swagger.<br>• *AV2 y TB2:* Configuró el despliegue productivo en **Render (Docker) + Aiven for MySQL (SSL)** y workflows CI/CD de **Firebase App Distribution**; implementó firma criptográfica **HMAC-SHA256** del emisor para certificados, reserva/liberación de vacantes, notificaciones con polling y sonido nativo (`.ogg`/`.caf`), persistencia local en Android con **`androidx.room3`** (`AndroidSQLiteDriver`), suite de pruebas unitarias Android (**19 pruebas en 6 suites**) y asumió el liderazgo técnico del equipo (`Team Leader`).<br><br>**Tuncar Vila, Ghorghet Saul**<br>• *AV1:* Investigó normalización en **MySQL 8.0** (3FN) y modelado relacional.<br>• *TB1:* Profundizó en persistencia ORM con Spring Data JPA e Hibernate.<br>• *AV2 y TB2:* Implementó el cliente multiplataforma **Flutter/iOS** con diseño Cupertino Flat UI y caché SQLite (`sqflite` + `get_it`), integró geolocalización GPS (Haversine), mapas OpenStreetMap + Nominatim, lectura/generación de códigos QR mediante **CameraX + ML Kit + ZXing** y `mobile_scanner`, gestión persistida de perfiles de ONG (`OrganizationsController`), DNI de estudiante, distritos del Perú y evaluaciones recíprocas. | **Conclusiones Grupales sobre el Criterio 1:**<br>1. El equipo demostró solvencia para transformar documentación oficial (Android Room3, Google ML Kit, OpenStreetMap Nominatim, Flutter Cupertino, Spring Security, Cucumber BDD, Render y Aiven MySQL) en incrementos comprobables de software.<br>2. La evolución entre AV1, TB1, AV2 y TB2 permitió migrar de prototipos estáticos y repositorios en memoria a clientes conectados al backend productivo en Render con persistencia local real, notificaciones con audio nativo y verificación criptográfica. |
-| **Criterio 2:**<br>Reconoce la necesidad del aprendizaje permanente para el desempeño profesional y el desarrollo de proyectos en soluciones de software. | **Cabrejos Chocco, Diego Alexander**<br>• *AV1 a TB2:* Reconoce la rápida evolución de los sistemas de diseño móvil y web (Material 3, Flat UI iOS, i18n accesible) y las pruebas de aceptación automatizadas BDD, lo que exige actualización continua en estándares de usabilidad e ingeniería ética.<br><br>**Tavara Correa, Sebastian Oswaldo**<br>• *AV1 a TB2:* Reconoce que las prácticas de seguridad de APIs, verificación de integridad documental (SHA-256 + HMAC), infraestructura cloud administrada (Render, Aiven SSL, Firebase App Distribution) y arquitectura desacoplada requieren formación continua para liderar sistemas confiables.<br><br>**Tuncar Vila, Ghorghet Saul**<br>• *AV1 a TB2:* Reconoce que el desarrollo multiplataforma (Kotlin Compose y Flutter Cupertino), los sensores del dispositivo (GPS, cámara) y la persistencia offline (`Room3`, `sqflite`) evolucionan constantemente y exigen aprendizaje autónomo sostenido. | **Conclusiones Grupales sobre el Criterio 2:**<br>1. Los integrantes comprenden que la ingeniería de software exige aprendizaje permanente ante el retiro o evolución de herramientas y APIs.<br>2. El desarrollo completo de BlockVoluntariado demostró que investigar e integrar tecnologías nuevas (ML Kit QR, Nominatim, HMAC-SHA256, Cucumber, Render + Aiven, Firebase App Distribution) fortalece la autonomía técnica del equipo. |
+| **Criterio 1:**<br>Actualiza conceptos y conocimientos necesarios para su desarrollo profesional y en especial para su proyecto en soluciones de software. | **Cabrejos Chocco, Diego Alexander**<br>• *AV1:* Desarrolló competencias en Needfinding y Lean UX aplicadas a soluciones móviles.<br>• *TB1:* Integró arquitectura declarativa con **Jetpack Compose y Material Design 3** con `StateFlow`.<br>• *AV2:* Consolidó la documentación técnica del Sprint 2, la trazabilidad entre historias de usuario y pruebas, y realizó ajustes de navegación, control de audio de fondo y cierre de sesión en Android.<br>• *TB2:* Aplicó guías **Flat UI sin emojis**, accesibilidad (`a11y`), internacionalización bilingüe (`en_US` / `es_419`), iconografía SVG en la Landing Page, suites automatizadas con **Cucumber 8.1.0 + JUnit 5** en backend y principios éticos ACM/IEEE + CIP en los flujos de registro y términos de servicio.<br><br>**Tavara Correa, Sebastian Oswaldo**<br>• *AV1:* Investigó **Domain-Driven Design (DDD)** estratégico y el modelo C4.<br>• *TB1:* Implementó Web Services RESTful en Spring Boot con Java 21 y OpenAPI/Swagger.<br>• *AV2:* Cerró los flujos funcionales comprometidos de la aplicación Android para el Sprint 2 y habilitó la documentación pública **Swagger/OpenAPI** del backend.<br>• *TB2:* Configuró el despliegue productivo en **Render (Docker) + Aiven for MySQL (SSL)** y los flujos de trabajo CI/CD de **Firebase App Distribution**; implementó firma criptográfica **HMAC-SHA256** del emisor para certificados, reserva/liberación de vacantes, notificaciones con polling y sonido nativo (`.ogg`/`.caf`), persistencia local en Android con **`androidx.room3`** (`AndroidSQLiteDriver`), suite de pruebas unitarias Android (**19 pruebas en 6 suites**) y asumió el liderazgo técnico del equipo (`Team Leader`).<br><br>**Tuncar Vila, Ghorghet Saul**<br>• *AV1:* Investigó normalización en **MySQL 8.0** (3FN) y modelado relacional.<br>• *TB1:* Profundizó en persistencia ORM con Spring Data JPA e Hibernate.<br>• *AV2:* Diseñó e implementó la primera versión navegable de la aplicación multiplataforma **Flutter/iOS**, incorporando autenticación inicial, navegación principal, descubrimiento (`discovery_page`) y formulario de creación de voluntariados.<br>• *TB2:* Evolucionó el cliente **Flutter/iOS** a Cupertino Flat UI con caché SQLite (`sqflite` + `get_it`), integró geolocalización GPS (Haversine), mapas OpenStreetMap + Nominatim, lectura/generación de códigos QR mediante **CameraX + ML Kit + ZXing** y `mobile_scanner`, gestión persistida de perfiles de ONG (`OrganizationsController`), DNI de estudiante, distritos del Perú y evaluaciones recíprocas. | **Conclusiones Grupales sobre el Criterio 1:**<br>1. El equipo demostró solvencia para transformar documentación oficial (Android Room3, Google ML Kit, OpenStreetMap Nominatim, Flutter Cupertino, Spring Security, Cucumber BDD, Render y Aiven MySQL) en incrementos comprobables de software.<br>2. La evolución entre AV1, TB1, AV2 y TB2 permitió migrar de prototipos estáticos y repositorios en memoria a clientes conectados al backend productivo en Render con persistencia local real, notificaciones con audio nativo y verificación criptográfica. |
+| **Criterio 2:**<br>Reconoce la necesidad del aprendizaje permanente para el desempeño profesional y el desarrollo de proyectos en soluciones de software. | **Cabrejos Chocco, Diego Alexander**<br>• *AV1 y TB1:* Reconoce la necesidad de actualización continua en técnicas de descubrimiento de usuarios (Lean UX) y desarrollo declarativo moderno en Jetpack Compose.<br>• *AV2:* Identificó la importancia de actualizar criterios de documentación arquitectónica, trazabilidad de pruebas y refinamiento continuo de la usabilidad móvil.<br>• *TB2:* Reconoce la rápida evolución de los sistemas de diseño móvil y web (Material 3, Cupertino Flat UI sin emojis, i18n accesible), las pruebas de aceptación automatizadas BDD y los códigos éticos (ACM/IEEE y CIP), exigiendo actualización continua en calidad de software.<br><br>**Tavara Correa, Sebastian Oswaldo**<br>• *AV1 y TB1:* Reconoce que el diseño estratégico DDD, la arquitectura C4 y la exposición de servicios RESTful seguros requieren formación constante.<br>• *AV2:* Comprendió la necesidad de evolucionar continuamente la integración móvil-servidor y la documentación viva OpenAPI para respaldar cada incremento.<br>• *TB2:* Reconoce que las prácticas de seguridad de APIs, verificación de integridad documental (SHA-256 + HMAC), infraestructura cloud administrada (Render, Aiven SSL, Firebase App Distribution) y arquitectura desacoplada requieren formación continua para liderar sistemas confiables.<br><br>**Tuncar Vila, Ghorghet Saul**<br>• *AV1 y TB1:* Reconoce la importancia del aprendizaje permanente en modelado relacional 3FN, optimización MySQL y mapeo objeto-relacional con Spring Data JPA.<br>• *AV2:* Asumió la adopción autodidacta de **Flutter y Dart** para iniciar desde cero la aplicación móvil multiplataforma integrada con la API REST.<br>• *TB2:* Reconoce que el desarrollo multiplataforma (Kotlin Compose y Flutter Cupertino), los sensores del dispositivo (GPS, cámara) y la persistencia offline (`Room3`, `sqflite`) evolucionan constantemente y exigen aprendizaje autónomo sostenido. | **Conclusiones Grupales sobre el Criterio 2:**<br>1. Los integrantes comprenden que la ingeniería de software exige aprendizaje permanente ante el retiro o evolución de herramientas y APIs.<br>2. El desarrollo completo de BlockVoluntariado demostró que investigar e integrar tecnologías nuevas (ML Kit QR, Nominatim, HMAC-SHA256, Cucumber, Render + Aiven, Firebase App Distribution) fortalece la autonomía técnica del equipo. |
 
 ---
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
@@ -335,7 +335,7 @@ Nos enfrentamos a varios competidores de plataformas de voluntariado digital y p
 **Análisis competitivo — parte 1**
 
 <table style="width:100%; border-collapse:collapse; font-size:8pt; table-layout:fixed;">
-<thead><tr><th style="width:15%">Criterio</th><th style="width:17%">BlockVoluntariado (Su startup)</th><th>Idealist</th><th>HacesFalta</th><th>GoVolunteer</th><th>Catchafire</th></tr></thead><tbody>
+<thead><tr><th style="width:15%">Criterio</th><th style="width:17%">BlockVoluntariado</th><th>Idealist</th><th>HacesFalta</th><th>GoVolunteer</th><th>Catchafire</th></tr></thead><tbody>
 <tr style="break-inside:avoid;page-break-inside:avoid;"><td><strong>Overview</strong></td><td>Ecosistema móvil nativo (Android) y multiplataforma (Flutter/iOS) conectado a una API REST DDD, orientado a conectar estudiantes universitarios con ONG mediante microvoluntariados flexibles, mapas abiertos y certificados verificables con SHA-256 + HMAC-SHA256.</td><td>Es una de las plataformas más grandes y antiguas a nivel mundial para conectar a las personas con oportunidades de impacto social. Allí se pueden encontrar voluntariado y empleos en ONG, tanto presenciales como virtuales.</td><td>Es una plataforma española, gestionada por la Fundación Hazloposible, que conecta voluntarios, ONG y profesionales. Además de voluntariado, ofrece empleos y tiene presencia en España y México.</td><td>Es una plataforma creada en Alemania que conecta a voluntarios, ONG y empresas. Tiene un fuerte enfoque local: permite encontrar proyectos de voluntariado según ciudad o región, y colabora con gobiernos y centros comunitarios.</td><td>Es una plataforma global especializada en voluntariado por habilidades profesionales. Conecta a profesionales con ONG que necesitan ayuda en proyectos específicos, mayormente de forma virtual.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid;"><td><strong>Ventaja competitiva ¿Qué valor ofrece a los clientes?</strong></td><td>Centraliza oportunidades universitarias geolocalizadas (GPS Haversine, distritos del Perú y OpenStreetMap/Nominatim), controla asistencia en campo con códigos QR y emite constancias con firma HMAC-SHA256 verificable y caché offline.</td><td>Su ventaja competitiva es reunir en un solo lugar miles de oportunidades sociales de todo el mundo, convirtiéndose en un punto de encuentro global para personas interesadas en ayudar y organizaciones.</td><td>Su ventaja competitiva es permitir encontrar voluntarios según causas específicas (medioambiente, infancia, salud, etc.), lo que la hace cercana y especializada para el público hispano.</td><td>Su ventaja competitiva es el emparejamiento local que ayuda a los usuarios a encontrar proyectos cercanos y a las empresas a gestionar programas de voluntariado corporativo.</td><td>Su ventaja competitiva es ofrecer voluntariados estructurados y de alto impacto con objetivos claros, plantillas y entregables definidos.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid;"><td><strong>Mercado objetivo</strong></td><td>Estudiantes universitarios (18–30 años) en Perú que buscan experiencias flexibles y constancias trazables, junto con ONG y fundaciones sociales locales.</td><td>Jóvenes, estudiantes, profesionales con interés social y ONG de distintos países.</td><td>Voluntarios jóvenes y adultos en España y Latinoamérica, ONG que buscan apoyo y personas interesadas en el sector social.</td><td>Voluntarios en ciudades alemanas y europeas, ONG locales y empresas con programas de Responsabilidad Social Corporativa.</td><td>Profesionales con experiencia que desean donar su tiempo y empresas con programas de voluntariado corporativo.</td></tr>
@@ -346,7 +346,7 @@ Nos enfrentamos a varios competidores de plataformas de voluntariado digital y p
 **Análisis competitivo — parte 2**
 
 <table style="width:100%; border-collapse:collapse; font-size:8pt; table-layout:fixed;">
-<thead><tr><th style="width:15%">Criterio</th><th style="width:17%">BlockVoluntariado (Su startup)</th><th>Idealist</th><th>HacesFalta</th><th>GoVolunteer</th><th>Catchafire</th></tr></thead><tbody>
+<thead><tr><th style="width:15%">Criterio</th><th style="width:17%">BlockVoluntariado</th><th>Idealist</th><th>HacesFalta</th><th>GoVolunteer</th><th>Catchafire</th></tr></thead><tbody>
 <tr style="break-inside:avoid;page-break-inside:avoid;"><td><strong>Estrategias de marketing</strong></td><td>Alianzas con universidades peruanas y ONG locales, Landing Page bilingüe optimizada (SEO/ASO), distribución directa vía Firebase App Distribution y difusión de certificados verificables en redes profesionales.</td><td>Se posiciona como portal de referencia en Google (SEO), publica artículos en su blog, mantiene presencia en redes sociales y alianzas con universidades.</td><td>Difunde oportunidades en redes sociales, utiliza SEO local en español y trabaja en colaboración con ministerios y fundaciones.</td><td>Realiza campañas comunitarias, alianzas con gobiernos locales, centros de voluntariado y colaboraciones con empresas.</td><td>Se apoya en alianzas con corporaciones para ofrecer voluntariado a empleados y ampliar su alcance digital.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid;"><td><strong>Productos y Servicios</strong></td><td>Landing Page responsiva (HTML5/CSS3/JS), App Android nativa (Kotlin/Compose), App Flutter/iOS (Cupertino), API REST Spring Boot con reserva automática de vacantes, notificaciones in-app, control de asistencia QR y diplomas verificables.</td><td>Buscador de oportunidades de voluntariado y empleo social, espacios para que ONG publiquen ofertas y guías informativas.</td><td>Buscador de voluntariados, ofertas de empleo en ONG, foros, noticias y recursos de selección.</td><td>Buscador de oportunidades según ciudad, recursos para ONG y programas corporativos.</td><td>Emparejamiento de voluntarios por habilidades, proyectos estructurados y programas de voluntariado corporativo.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid;"><td><strong>Precios y Costos</strong></td><td>Gratuito para estudiantes universitarios y gratuito en plan base para ONG aliadas, con futura escalabilidad hacia reportes de impacto institucional y convenios universitarios.</td><td>Gratuito para voluntarios; cobros a ONG en publicación de empleos o servicios de difusión.</td><td>Gratuito para voluntarios; cobros a ONG en empleo o servicios de visibilidad.</td><td>Gratuito para voluntarios y ONG; cobros a empresas por gestión de proyectos corporativos.</td><td>Cobra membresías a ONG y empresas enfocadas en voluntariado corporativo.</td></tr>
@@ -357,7 +357,7 @@ Nos enfrentamos a varios competidores de plataformas de voluntariado digital y p
 **Análisis competitivo — parte 3**
 
 <table style="width:100%; border-collapse:collapse; font-size:8pt; table-layout:fixed;">
-<thead><tr><th style="width:15%">Criterio</th><th style="width:17%">BlockVoluntariado (Su startup)</th><th>Idealist</th><th>HacesFalta</th><th>GoVolunteer</th><th>Catchafire</th></tr></thead><tbody>
+<thead><tr><th style="width:15%">Criterio</th><th style="width:17%">BlockVoluntariado</th><th>Idealist</th><th>HacesFalta</th><th>GoVolunteer</th><th>Catchafire</th></tr></thead><tbody>
 <tr style="break-inside:avoid;page-break-inside:avoid;"><td><strong>Canales de distribución (Web y/o móvil)</strong></td><td>Landing Page en GitHub Pages (con descarga APK), App Android nativa (Firebase App Distribution) y App Flutter/iOS multiplataforma respaldadas por API REST en Render.</td><td>Principalmente sitio web y presencia en Facebook.</td><td>Sitio web principal, portales regionales en España y México y redes sociales.</td><td>Sitio web principal y alianzas con instituciones locales.</td><td>Sitio web principal con portales dedicados para empresas.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid;"><td><strong>Fortalezas</strong></td><td>Enfoque móvil-primero con modo offline (Room3/sqflite), geolocalización sin costo propietario (OSM/Nominatim), asistencia QR, firma HMAC-SHA256 en certificados, interfaz bilingüe (`en_US`/`es_419`) y Flat UI accesible.</td><td>Reconocimiento mundial, gran volumen de ofertas y usuarios, variedad de empleos y voluntariados.</td><td>Reconocimiento y reputación en el sector social hispano y especialización en causas.</td><td>Fuerte respaldo local con apoyo de gobiernos municipales y empresas.</td><td>Enfoque especializado en voluntariado profesional y sólida relación corporativa.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid;"><td><strong>Debilidades</strong></td><td>Marca emergente en etapa de lanzamiento inicial, requiere consolidar masa crítica de ONG verificadas y completar publicación en tiendas oficiales.</td><td>Enfoque centrado en voluntariados tradicionales y empleos largos; escasa innovación en experiencia móvil.</td><td>Menor alcance en Sudamérica, alta dependencia del portal web y baja presencia móvil moderna.</td><td>Alcance concentrado en Europa; limitada penetración fuera de socios locales.</td><td>Poco útil para estudiantes sin trayectoria profesional previa o que buscan actividades presenciales cortas.</td></tr>
@@ -368,7 +368,7 @@ Nos enfrentamos a varios competidores de plataformas de voluntariado digital y p
 **Análisis competitivo — parte 4**
 
 <table style="width:100%; border-collapse:collapse; font-size:8pt; table-layout:fixed;">
-<thead><tr><th style="width:15%">Criterio</th><th style="width:17%">BlockVoluntariado (Su startup)</th><th>Idealist</th><th>HacesFalta</th><th>GoVolunteer</th><th>Catchafire</th></tr></thead><tbody>
+<thead><tr><th style="width:15%">Criterio</th><th style="width:17%">BlockVoluntariado</th><th>Idealist</th><th>HacesFalta</th><th>GoVolunteer</th><th>Catchafire</th></tr></thead><tbody>
 <tr style="break-inside:avoid;page-break-inside:avoid;"><td><strong>Oportunidades</strong></td><td>Integración directa con oficinas de responsabilidad social universitaria para convalidación de créditos extracurriculares mediante constancias HMAC-SHA256 verificables.</td><td>Incluir voluntariados cortos y sencillos, aplicaciones móviles atractivas y certificados digitales.</td><td>Atraer jóvenes con microvoluntariado, gamificación y aplicaciones móviles interactivas.</td><td>Ampliar alcance internacional y adoptar herramientas de verificación móvil en campo.</td><td>Ampliar su modelo hacia voluntariado universitario sencillo y gamificado.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid;"><td><strong>Amenazas</strong></td><td>Adopción de soluciones similares por portales de empleo universitario o redes sociales institucionales consolidadas.</td><td>Plataformas y aplicaciones más modernas centradas en microvoluntariado para nuevas generaciones.</td><td>Plataformas globales que entren al mercado hispano con mejor experiencia móvil.</td><td>Competidores globales con mayor alcance tecnológico y móvil.</td><td>Plataformas que combinen microvoluntariado con voluntariado profesional y certificación.</td></tr>
 </tbody></table>
@@ -834,13 +834,14 @@ Para BlockVoluntariado se identificaron los siguientes candidatos:
 
 | Candidate Context | Responsabilidad principal | Eventos relacionados |
 |---|---|---|
-| **Identity and Access Management** | Gestionar el registro, autenticación y acceso de los usuarios al sistema. | Estudiante registrado, ONG registrada, sesión iniciada, perfil actualizado. |
-| **Volunteer Management** | Gestionar la información, intereses, habilidades y perfil de los voluntarios. | Perfil de voluntario actualizado, preferencias registradas, historial consultado. |
+| **Identity and Access Management** | Gestionar el registro, autenticación y acceso de los usuarios al sistema. | Estudiante registrado, ONG registrada, sesión iniciada, credenciales validadas. |
+| **Volunteer Management** | Gestionar la información, DNI, universidad, intereses, habilidades y perfil de los voluntarios. | Perfil de voluntario actualizado, preferencias registradas, horas acumuladas consultadas. |
+| **Organization Management** | Gestionar la identidad institucional, perfil público, RUC, distrito y datos de contacto de las organizaciones sociales (ONG). | Organización registrada, perfil institucional inicializado, perfil de ONG actualizado, nombre de organización resuelto. |
 | **Volunteering Management** | Gestionar la creación, publicación, edición y cierre de oportunidades de voluntariado. | Convocatoria creada, requisitos definidos, voluntariado publicado, convocatoria actualizada, convocatoria cerrada. |
-| **Application Management** | Gestionar las postulaciones realizadas por los estudiantes y la evaluación por parte de las ONG. | Postulación enviada, postulación revisada, postulación aceptada, postulación rechazada. |
+| **Application Management** | Gestionar las postulaciones realizadas por los estudiantes y la evaluación por parte de las ONG. | Postulación enviada, postulación revisada, postulación aceptada, postulación rechazada, postulación cancelada. |
 | **Participation Management** | Gestionar la participación de los voluntarios durante el desarrollo de las actividades. | Participación confirmada, asistencia registrada, actividad iniciada, actividad finalizada. |
-| **Recognition and Evaluation** | Gestionar las evaluaciones, certificados, horas registradas y reconocimiento de los participantes. | Voluntario evaluado, ONG calificada, horas registradas, certificado generado, insignia otorgada. |
-| **Communication and Notifications** | Gestionar avisos, recordatorios y comunicaciones relacionadas con las actividades y postulaciones. | Resultado enviado al estudiante, recordatorio enviado, notificación generada. |
+| **Recognition and Evaluation** | Gestionar las evaluaciones, certificados, horas registradas y reconocimiento de los participantes. | Voluntario evaluado, ONG calificada, horas registradas, certificado generado, firma verificada. |
+| **Communication and Notifications** | Gestionar avisos, recordatorios y comunicaciones relacionadas con las actividades y postulaciones. | Resultado enviado al estudiante, recordatorio enviado, notificación generada, preferencia actualizada. |
 
 Los candidatos identificados permiten organizar el dominio de BlockVoluntariado según las responsabilidades de cada proceso.
 
@@ -850,49 +851,55 @@ Asimismo, los Candidate Contexts permiten establecer una primera aproximación a
 
 #### 2.5.1.1.1. Descripción de los Bounded Context identificados
 
-A partir de la descomposicion del dominio y del análisis estratégico, se formalizan los **siete Bounded Contexts** que estructuran la arquitectura de **BlockVoluntariado**:
+A partir de la descomposición del dominio, del análisis estratégico y de la implementación real en el backend (`com.bv.platform.*`), se formalizan los **ocho Bounded Contexts** que estructuran la arquitectura de **BlockVoluntariado**:
 
 **1. Identity and Access Management — Identidad y Acceso (Supporting Domain)**
-* **Propósito:** Responsable del ciclo de autenticación, autorización y seguridad de credenciales para estudiantes universitarios y coordinadores de ONGs.
-* **Entidades y Agregados:** `User`, `Role` (`ROLE_VOLUNTEER`, `ROLE_ORGANIZATION`), `Credential`.
+* **Propósito:** Responsable del ciclo de autenticación, autorización y seguridad de credenciales para estudiantes universitarios, coordinadores de ONGs y administradores.
+* **Entidades y Agregados:** `User`, `Role` (`ROLE_STUDENT`, `ROLE_ORGANIZATION`, `ROLE_ADMIN`), credenciales BCrypt y tokens Bearer JWT.
 * **Eventos Publicados:** `UserRegisteredEvent`, `UserAuthenticatedEvent`, `UserRoleAssignedEvent`.
-* **Límites:** Gestiona la identidad y el token JWT de sesión; no administra la información de perfil personal, hoja de vida ni preferencias de voluntariado.
+* **Límites:** Gestiona la identidad y el token JWT de sesión; no administra la información de perfil personal de voluntarios ni los datos institucionales de cada ONG.
 
 **2. Volunteer Management — Gestión de Voluntarios (Supporting Domain)**
-* **Propósito:** Administra el perfil extendido del voluntario, registrando sus intereses, habilidades, carrera universitaria, disponibilidad horaria y ubicación de residencia.
-* **Entidades y Agregados:** `VolunteerProfile`, `Skill`, `Interest`, `AvailabilityWindow`.
+* **Propósito:** Administra el perfil extendido del voluntario, registrando su documento DNI, universidad, código de estudiante, teléfono, intereses, disponibilidad horaria y horas acumuladas.
+* **Entidades y Agregados:** `VolunteerProfile`, preferencias y disponibilidad de participación.
 * **Eventos Publicados:** `VolunteerProfileUpdatedEvent`, `VolunteerPreferencesConfiguredEvent`.
-* **Límites:** Suministra información del voluntario para procesos de matching y evaluación; no decide la admisión a convocatorias ni emite reconocimientos.
+* **Límites:** Suministra información del voluntario para procesos de emparejamiento y evaluación mediante `VolunteersContextFacade`; no decide la admisión a convocatorias ni emite reconocimientos.
 
-**3. Volunteering Management Core — Gestión de Convocatorias (Core Domain)**
+**3. Organization Management — Gestión de Organizaciones (Supporting Domain)**
+* **Propósito:** Administra la información institucional de las organizaciones sociales (ONG), inicializando automáticamente su perfil al registrarse y permitiendo su consulta y actualización (`organizationName`, `ruc`, `phoneNumber`, `district`, `address`, `description`, `website`).
+* **Entidades y Agregados:** `OrganizationProfile` (Aggregate Root), `OrganizationProfileResource`, `UpdateOrganizationProfileResource`.
+* **Integración y Servicios:** `OrganizationProfileService`, `OrganizationsController` (`/api/v1/organizations/me`, `/{userId}/profile`) y `OrganizationsContextFacade` (expone inicialización de perfil por defecto hacia `iam` y resuelve el nombre institucional hacia `Volunteering Management Core`).
+* **Límites:** Protege los datos institucionales y valida la propiedad del perfil (`ROLE_ORGANIZATION`); no publica convocatorias ni administra postulaciones de estudiantes.
+
+**4. Volunteering Management Core — Gestión de Convocatorias (Core Domain)**
 * **Propósito:** Modela el corazón de la plataforma mediante la creación, configuración, publicación, actualización de cupos y cierre de oportunidades de voluntariado social.
-* **Entidades y Agregados:** `Convocatoria` (Aggregate Root), `Vacante`, `HorarioActividad`, `Ubicacion`.
+* **Entidades y Agregados:** `Convocatoria` (Aggregate Root), `Horario`, `Ubicacion`, `EstadoConvocatoria` (`BORRADOR`, `PUBLICADA`, `CERRADA`).
 * **Eventos Publicados:** `ConvocatoriaCreadaEvent`, `ConvocatoriaPublicadaEvent`, `VacantesAgotadasEvent`, `ConvocatoriaCerradaEvent`.
-* **Límites:** Protege las invariantes de las convocatorias (fechas válidas, cupos no negativos, organización verificada). No gestiona las solicitudes individuales de los postulantes.
+* **Límites:** Protege las invariantes de las convocatorias (fechas válidas, cupos no menores a ocupados, máquina de estados). No gestiona las solicitudes individuales de los postulantes.
 
-**4. Application Management — Gestión de Postulaciones (Core Domain)**
-* **Propósito:** Administra el flujo de admisión, emparejamiento y selección entre los voluntarios postulantes y las oportunidades activas de las organizaciones.
-* **Entidades y Agregados:** `Postulacion` (Aggregate Root), `EstadoPostulacion` (`PENDIENTE`, `ACEPTADA`, `RECHAZADA`), `MotivoRechazo`.
-* **Eventos Publicados:** `PostulacionEnviadaEvent`, `PostulacionAceptadaEvent`, `PostulacionRechazadaEvent`.
+**5. Application Management — Gestión de Postulaciones (Core Domain)**
+* **Propósito:** Administra el flujo de admisión, emparejamiento y selección entre los voluntarios postulantes y las oportunidades activas de las organizaciones, reservando y liberando vacantes vía `VolunteeringContextFacade`.
+* **Entidades y Agregados:** `Postulacion` (Aggregate Root), `EstadoPostulacion` (`PENDIENTE`, `ACEPTADA`, `RECHAZADA`, `CANCELADA`).
+* **Eventos Publicados:** `PostulacionEnviadaEvent`, `PostulacionAceptadaEvent`, `PostulacionRechazadaEvent`, `PostulacionCanceladaEvent`.
 * **Límites:** Controla que no existan postulaciones duplicadas y que solo la ONG propietaria de la convocatoria pueda decidir la admisión. La aceptación no certifica por sí misma la asistencia.
 
-**5. Participation & Attendance Tracking — Gestión de Participación y Asistencia (Supporting Domain)**
-* **Propósito:** Supervisa la ejecución en campo de las actividades de voluntariado, controlando el pase de asistencia mediante geolocalización o listas digitales y contabilizando las horas efectivas realizadas.
-* **Entidades y Agregados:** `Participacion`, `RegistroAsistencia` (Aggregate Root), `HorasEfectivas`.
+**6. Participation Management — Gestión de Participación y Asistencia (Supporting Domain)**
+* **Propósito:** Supervisa la ejecución en campo de las actividades de voluntariado, sincronizando postulantes aceptados al iniciar, controlando el pase de asistencia individual o masivo y contabilizando las horas efectivas realizadas.
+* **Entidades y Agregados:** `ActividadVoluntariado` (Aggregate Root), `AttendanceRecord`.
 * **Eventos Publicados:** `ParticipacionIniciadaEvent`, `AsistenciaMarcadaEvent`, `HorasValidadasEvent`, `ActividadFinalizadaEvent`.
-* **Límites:** Acredita formalmente el cumplimiento en campo de los voluntarios; proporciona la evidencia auditable que habilita la emisión posterior de reconocimientos.
+* **Límites:** Acredita formalmente el cumplimiento en campo de los voluntarios; proporciona la evidencia auditable que habilita la emisión posterior de certificados.
 
-**6. Recognition & Certification — Evaluación y Reconocimiento (Supporting Domain)**
-* **Propósito:** Gestiona la gamificación de la plataforma mediante la entrega de insignias por hitos, valoraciones recíprocas entre partes y la generación de certificados digitales oficiales verificables.
-* **Entidades y Agregados:** `Certificado` (Aggregate Root), `Insignia`, `Calificacion` (Feedback cuantitativo y cualitativo).
-* **Eventos Publicados:** `CertificadoGeneradoEvent`, `InsigniaDesbloqueadaEvent`, `FeedbackRegistradoEvent`.
-* **Límites:** Valida que exista evidencia de asistencia aprobada en el contexto de participación antes de firmar digitalmente cualquier certificado.
+**7. Recognition & Evaluation — Evaluación y Reconocimiento (Supporting Domain)**
+* **Propósito:** Gestiona las valoraciones recíprocas entre ONG y voluntarios y la generación de certificados digitales oficiales verificables con hash SHA-256 y firma HMAC-SHA256 del emisor.
+* **Entidades y Agregados:** `DigitalCertificate` (Aggregate Root), `Evaluacion`.
+* **Eventos Publicados:** `CertificadoGeneradoEvent`, `FeedbackRegistradoEvent`.
+* **Límites:** Valida que exista evidencia de asistencia completada en el contexto de participación antes de firmar digitalmente cualquier certificado.
 
-**7. Communication & Notifications — Comunicación y Notificaciones (Generic Domain)**
-* **Propósito:** Gestiona el despacho reactivo de alertas en tiempo real, recordatorios de inicio de actividades y notificaciones push hacia los dispositivos móviles.
-* **Entidades y Agregados:** `Notificacion`, `PreferenciaNotificacion`, `DispositivoToken`.
-* **Eventos Publicados:** `NotificacionPushEnviadaEvent`, `AlertaGeneradaEvent`.
-* **Límites:** Es un canal desacoplado que reacciona a eventos de otros contextos; no toma decisiones de negocio sobre convocatorias ni admisiones.
+**8. Communication & Notifications — Comunicación y Notificaciones (Generic Domain)**
+* **Propósito:** Gestiona el despacho reactivo de alertas in-app, preferencias de notificación, marcado de lectura y avisos automáticos ante cambios de estado de negocio.
+* **Entidades y Agregados:** `Notification` (Aggregate Root), `NotificationPreference`.
+* **Eventos Publicados:** `NotificacionEnviadaEvent`, `PreferenciasNotificacionActualizadasEvent`.
+* **Límites:** Es un canal desacoplado que reacciona a invocaciones de otros contextos vía `NotificationsContextFacade`; no toma decisiones de negocio sobre convocatorias ni admisiones.
 
 <div style="page-break-before: always;"></div>
 
@@ -1104,6 +1111,9 @@ La topología física de despliegue vigente para el **Trabajo Final (TB2)** dist
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
 ## 2.6. Tactical-Level Domain-Driven Design
+
+El diseño táctico de la plataforma materializa los **ocho Bounded Contexts** definidos en `2.5.1.1` dentro de `Blockvoluntariado-platform` (`com.bv.platform.*`: `iam`, `volunteers`, `organizations`, `volunteering`, `applications`, `participation`, `recognition` y `notifications`), estructurados en las capas `domain`, `application`, `infrastructure` e `interfaces`. A continuación se detalla en profundidad el núcleo principal (`Volunteering Management Core` junto con `Application Management`) en `2.6.1`, seguido de la especificación táctica de los seis Bounded Contexts complementarios (incluido `Organization Management`) en `2.6.2`.
+
 ### 2.6.1. Bounded Context: Volunteering Management Core
 #### 2.6.1.1. Domain Layer
 
@@ -1143,7 +1153,7 @@ La topología física de despliegue vigente para el **Trabajo Final (TB2)** dist
 
 #### 2.6.1.4. Infrastructure Layer
 
-* **Entidades JPA:** `ConvocatoriaPersistenceEntity`, `PostulacionPersistenceEntity`, `OrganizationProfilePersistenceEntity`.
+* **Entidades JPA:** `ConvocatoriaPersistenceEntity`, `PostulacionPersistenceEntity`.
 * **Repositorios Spring Data:** `ConvocatoriaPersistenceRepository`, `PostulacionPersistenceRepository`.
 * **Adaptadores y Assemblers:** `ConvocatoriaRepositoryImpl`, `ConvocatoriaPersistenceAssembler`, `PostulacionRepositoryImpl`, `PostulacionPersistenceAssembler`.
 
@@ -1178,10 +1188,14 @@ En esta sección se detallan los diagramas de nivel de código correspondientes 
 
 ### 2.6.2. Bounded Contexts Complementarios Implementados en el Ecosistema
 
-Para cubrir el alcance funcional completo del producto en el backend (`Blockvoluntariado-platform`), el diseño táctico se extiende a los demás Bounded Contexts implementados en código Java:
-* **Identity & Access Management (`iam`):** Agregado `User`, entidad `Role` (`ROLE_STUDENT`, `ROLE_ORGANIZATION`, `ROLE_ADMIN`), hashing BCrypt, tokens Bearer JWT (`jjwt 0.12.6`) y controladores `AuthController`, `AuthenticationController`, `RolesController` y `UsersController`.
+Para cubrir los **ocho Bounded Contexts** implementados en el código Java del backend (`com.bv.platform.*`), el diseño táctico de `2.6.1` (*Volunteering Management Core* junto con *Application Management*) se complementa con los seis Bounded Contexts siguientes:
+* **Identity & Access Management (`iam`):** Agregado `User`, entidad `Role` (`ROLE_STUDENT`, `ROLE_ORGANIZATION`, `ROLE_ADMIN`), hashing BCrypt, tokens Bearer JWT (`jjwt 0.12.6`), `IamContextFacade` y controladores `AuthController`, `AuthenticationController`, `RolesController` y `UsersController`.
 * **Volunteer Management (`volunteers`):** Agregado `VolunteerProfile` (incluyendo actualización de `dniDocument`, universidad, código, teléfono, horas acumuladas y preferencias), `VolunteersContextFacade` y `VolunteersController`.
-* **Organization Management (`organizations`):** Agregado `OrganizationProfile` (`organizationName`, `ruc`, `phoneNumber`, `district`, `address`, `description`, `website`) inicializado automáticamente en el registro de ONG, `OrganizationsContextFacade` y `OrganizationsController` (`/api/v1/organizations/me` y `/{userId}/profile`).
+* **Organization Management (`organizations`):**
+  * **Domain Layer:** Agregado `OrganizationProfile` (`id`, `userId`, `organizationName`, `ruc`, `phoneNumber`, `district`, `address`, `description`, `website`) y puerto `OrganizationProfileRepository`.
+  * **Application Layer:** `OrganizationProfileService` y `OrganizationProfileServiceImpl` (inicialización automática `defaultForUser` y actualización validada).
+  * **Infrastructure Layer:** `OrganizationProfilePersistenceEntity`, `OrganizationProfilePersistenceRepository`, `OrganizationProfilePersistenceAssembler` y `OrganizationProfileRepositoryImpl`.
+  * **Interfaces & ACL:** `OrganizationsController` (`/api/v1/organizations/me`, `/api/v1/organizations/{userId}/profile` con `OrganizationProfileResource` y `UpdateOrganizationProfileResource`) y `OrganizationsContextFacade`.
 * **Participation Management (`participation`):** Agregado `ActividadVoluntariado`, entidad `AttendanceRecord`, sincronización automática de postulantes aceptados al iniciar actividad (`PATCH /iniciar`), registro individual o masivo de asistencia y finalización (`PATCH /finalizar`) mediante `ActividadesController`.
 * **Recognition & Evaluation (`recognition`):** Agregados `DigitalCertificate` (con `verificationHash` SHA-256 + `issuerSignature` HMAC-SHA256 y verificación obligatoria de asistencia completada) y `Evaluacion` (reseñas bidireccionales ONG $\leftrightarrow$ Voluntario con resolución de nombres), expuestos en `CertificadosController` y `EvaluacionesController`.
 * **Communication & Notifications (`notifications`):** Agregados `Notification` y `NotificationPreference`, despachados reactivamente vía `NotificationsContextFacade` en eventos de publicación, postulación, actividad, certificación y evaluación, expuestos en `NotificationsController` (`/leer`, `/leer-todas`, `/preferencias-notificaciones`, `/enviar`).
@@ -2595,10 +2609,10 @@ Se define la matriz de sesiones de validación para el cierre del proyecto, mant
 
 | Identificador | Participante | Segmento Objetivo | Tarea Evaluada | Canal / Modalidad | Métrica Clave | Estado de Registro |
 |---|---|---|---|---|---|---|
-| ENT-VAL-01 | Estudiante Universitario (Ingeniería) | Segmento 1: Voluntarios | Búsqueda con GPS, filtro y postulación | Remoto / Dispositivo físico | Tiempo en tarea y tasa de éxito | Planificada para grabación TB2 |
-| ENT-VAL-02 | Estudiante Universitaria (Comunicaciones) | Segmento 1: Voluntarios | Escaneo QR y verificación de certificado HMAC-SHA256 | Remoto / Dispositivo físico | Facilidad percibida y satisfacción | Planificada para grabación TB2 |
-| ENT-VAL-03 | Coordinador de Voluntariado (ONG) | Segmento 2: Organizaciones | Publicación con geocodificación Nominatim y postulantes | Presencial / Remoto | Comprensión de flujo y completitud | Planificada para grabación TB2 |
-| ENT-VAL-04 | Coordinadora Social | Segmento 2: Organizaciones | Registro de asistencia e idioma `en_US` / `es_419` | Remoto (Teams) | Claridad de controles e iconografía | Planificada para grabación TB2 |
+| ENT-VAL-01 | | Segmento 1: Voluntarios | Búsqueda con GPS, filtro y postulación | | | |
+| ENT-VAL-02 | | Segmento 1: Voluntarios | Escaneo QR y verificación de certificado HMAC-SHA256 | | | |
+| ENT-VAL-03 | | Segmento 2: Organizaciones | Publicación con geocodificación Nominatim y postulantes | | | |
+| ENT-VAL-04 | | Segmento 2: Organizaciones | Registro de asistencia e idioma `en_US` / `es_419` | | | |
 
 #### 4.3.3. Evaluaciones Heurísticas
 
@@ -2666,25 +2680,25 @@ El desarrollo iterativo de **BlockVoluntariado** hasta el cierre del **Trabajo F
 
 En esta sección se documentará la evaluación de la aplicación con usuarios reales de ambos segmentos objetivo (estudiantes universitarios y coordinadores de ONG), distribuida mediante **Firebase App Distribution** y evaluada siguiendo el formato heurístico de usabilidad, arquitectura de información y diseño inclusivo (**Anexo E**).
 
-* **Nomenclatura requerida:** `upc-pre-202620-1acc0238-4945-blockvoluntariado-validation-tb2.mp4`
-* **Enlace en OneDrive del curso:** *Pendiente de grabación y carga final por parte del equipo.*
-* **Captura representativa y resumen de sesiones:** *Por incorporar junto con la entrega definitiva de videos.*
+* **Nomenclatura requerida:**
+* **Enlace en OneDrive del curso:**
+* **Captura representativa y resumen de sesiones:**
 
 # Video About the product
 
 Video promocional y demostrativo dirigido a visitantes de la Landing Page y usuarios de BlockVoluntariado, resumiendo el modelo de negocio, los flujos en Android e iOS/Flutter (búsqueda GPS con OpenStreetMap, postulación, control de asistencia QR y verificación HMAC-SHA256) y testimonios de validación.
 
-* **Nomenclatura requerida:** `upc-pre-202620-1acc0238-4945-blockvoluntariado-about-the-product-tb2.mp4`
-* **Enlace configurado en Landing Page:** `#about-the-product` (`BlockVoluntariado-website/js/videos.js` -> `VIDEO_LINKS.aboutProduct`)
-* **Enlaces OneDrive / YouTube:** *Pendiente de grabación, publicación y carga en `js/videos.js`.*
+* **Nomenclatura requerida:**
+* **Enlace en OneDrive del curso:**
+* **Captura representativa y resumen de sesiones:**
 
 # Video About the team
 
 Video de retrospectiva del equipo **BlockVoluntariado** donde los integrantes presentan ante cámara su testimonio sobre las actividades ejecutadas, el logro del **ABET - EAC - Student Outcome 7**, el trabajo colaborativo con GitFlow y el liderazgo técnico ejercido durante el ciclo.
 
-* **Nomenclatura requerida:** `upc-pre-202620-1acc0238-4945-blockvoluntariado-about-the-team-tb2.mp4`
-* **Enlace configurado en Landing Page:** `#about-the-team` (`BlockVoluntariado-website/js/videos.js` -> `VIDEO_LINKS.aboutTeam`)
-* **Pauta de secuencias (`hh:mm:ss`) y enlaces OneDrive / Microsoft Stream / YouTube:** *Pendiente de grabación y edición final.*
+* **Nomenclatura requerida:**
+* **Enlace en OneDrive del curso:**
+* **Captura representativa y resumen de sesiones:**
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
