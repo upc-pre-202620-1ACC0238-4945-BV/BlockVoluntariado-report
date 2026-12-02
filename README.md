@@ -2310,6 +2310,20 @@ Landing Page en escritorio. Muestra la página web publicada, con iconos en luga
 Landing Page en móvil. Muestra la misma página adaptada al celular, con su menú y la sección de videos.<br><br><img src="assets/navigation-landing/LandingMobile.jpeg" height=500><br><br>
 
 
+#### Videos de navegación del producto
+
+A continuación se presentan los videos que muestran los principales flujos de navegación de BlockVoluntariado en cada aplicación, junto con la Landing Page, ejecutados en dispositivo.
+
+<div align="center">
+
+| Aplicación | Flujos mostrados | Duración | Enlace |
+|:---:|---|:---:|:---:|
+| **Android** (Kotlin / Jetpack Compose) | Registro e inicio de sesión, exploración con mapa y GPS, postulación, asistencia con QR, certificado y notificaciones | [mm:ss] | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241e107_upc_edu_pe/IQDSZ_DRzgw_QKdCRGxoWOIDAcolju-DjZ1rz_e-x2rboJ0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=GbQLPC) |
+| **Flutter / iOS** (Cupertino) | Registro e inicio de sesión, exploración, detalle con mapa, perfil o proyectos, certificado y notificaciones | [mm:ss] | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241e107_upc_edu_pe/IQDC37epYd0QRbnFJ7-8xzfYAfC59Ryxs_g7BGW4taKSirI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=y7NUwp) |
+
+</div>
+
+
 ##### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
 Los mensajes de commit indican trabajo de integración con recursos de red y almacenamiento. Android registra `BASE_URL`, servicios REST y Room; Flutter/iOS registra `ApiConfig`, clientes REST y cache sqflite. Se debe distinguir entre estos **cambios declarados en el historial** y un servicio efectivamente disponible en Internet.
