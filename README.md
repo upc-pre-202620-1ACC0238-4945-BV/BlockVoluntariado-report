@@ -2280,15 +2280,28 @@ A continuación se reportan los resultados reales ejecutados tras las ediciones 
 | **Idioma por defecto, a11y y Ética** | `en_US` por defecto (`es_419` alternable), `contentDescription` en iconos y Términos **ACM/IEEE y CIP** obligatorios en registro. | `en_US` por defecto (`es_419` alternable), `Semantics` y `CupertinoAlertDialog` de Términos **ACM/IEEE y CIP** obligatorio. | **Integrado y verificado en código** |
 
 <br>
-**Android (dispositivo físico):**<br><br>
-Exploración con mapa OpenStreetMap. Catálogo de voluntariados con el mapa abierto y los marcadores de cada convocatoria en Lima.<br><img src="assets/navigation-android/Mapa.jpg" height=500><br><br>
-Filtro por cercanía y distrito. Resultados filtrados con GPS ("Near me") y por distrito, con la distancia calculada hasta cada actividad.<br><img src="assets/navigation-android/FiltroXCercania.jpeg" height=500><br><br>
+
+**Android (dispositivo físico):**
+
+<br>
+Exploración con mapa OpenStreetMap. Catálogo de voluntariados con el mapa abierto y los marcadores de cada convocatoria en Lima.<br><br><img src="assets/navigation-android/Mapa.jpg" height=500><br><br>
+Filtro por cercanía y distrito. Resultados filtrados con GPS ("Near me") y por distrito, con la distancia calculada hasta cada actividad.<br><br><img src="assets/navigation-android/FiltroXCercania.jpeg" height=500><br><br>
 Detalle de convocatoria y postulación. Información de la actividad (organización, horario, ubicación, vacantes) con el botón de postular o cancelar.<br><img src="assets/navigation-android/DetalleConvocatoria1.jpeg" height=500> <img src="assets/navigation-android/DetalleConvocatoria2.jpeg" height=500> <img src="assets/navigation-android/DetalleConvocatoria3.jpeg" height=500><br><br>
-Escáner QR en vivo. Lectura de un código con la cámara (CameraX + ML Kit) para registrar o verificar la asistencia.<br><img src="assets/navigation-android/EscanerQr.jpeg" height=500><br><br>
+Escáner QR en vivo. Lectura de un código con la cámara (CameraX + ML Kit) para registrar o verificar la asistencia.<br><br><img src="assets/navigation-android/EscanerQr.jpeg" height=500><br><br>
 
 Certificado digital verificable. Pantalla de certificado con el hash SHA-256 y el resultado de la verificación de firma HMAC-SHA256.<br><img src="assets/navigation-android/CertificadoDigital.jpeg" height=500><br><br>
 
-Notificaciones y perfil. Centro de notificaciones (campana) y perfil del usuario, ya sea estudiante u ONG.<br><img src="assets/navigation-android/Notifiaciones.jpeg" height=500> <img src="assets/navigation-android/Perfil.jpeg" height=500><br><br>
+Notificaciones y perfil. Centro de notificaciones (campana) y perfil del usuario, ya sea estudiante u ONG.<br><br><img src="assets/navigation-android/Notifiaciones.jpeg" height=500> <img src="assets/navigation-android/Perfil.jpeg" height=500><br><br>
+
+**Flutter / iOS:**<br>
+
+Pantalla Explorar. Muestra la lista de voluntariados disponibles. Usa un diseño plano de iPhone, sin emojis y con textos en inglés.<br><br><img src="assets/navigation-ios/Explorar.jpeg" height=500><br><br>
+
+Proyectos o perfil. Muestra los proyectos de la ONG o el perfil del voluntario, organizados en listas simples al estilo iOS.<br><br><img src="assets/navigation-ios/Perfil1.jpeg" height=500> <img src="assets/navigation-ios/Perfil2.jpeg" height=500> <img src="assets/navigation-ios/GestionProyectos.jpeg" height=500><br><br>
+
+Certificado y notificaciones. Muestra el certificado con su código QR verificado y la bandeja de avisos del usuario.<br><br><img src="assets/navigation-ios/Notificaciones.jpeg" height=500>
+ <img src="assets/navigation-ios/CertificadoQr.jpeg" height=500><br><br>
+
 ##### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
 Los mensajes de commit indican trabajo de integración con recursos de red y almacenamiento. Android registra `BASE_URL`, servicios REST y Room; Flutter/iOS registra `ApiConfig`, clientes REST y cache sqflite. Se debe distinguir entre estos **cambios declarados en el historial** y un servicio efectivamente disponible en Internet.
