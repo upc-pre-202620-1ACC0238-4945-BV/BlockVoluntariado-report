@@ -1,0 +1,40 @@
+@startuml
+!include <C4/C4_Component>
+
+LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+skinparam ranksep 75
+skinparam nodesep 45
+title Diagrama de Componentes (C4 Nivel 3) - Bounded Context: Volunteering Management Core
+
+Container(mobile_clients, "Clientes Móviles (Android / Flutter iOS)", "Kotlin Retrofit / Dart HTTP", "Envían solicitudes REST con Bearer JWT")
+
+Container_Boundary(volunteering_bc, "Volunteering Management Core (Spring Boot 4.0.6)") {
+    Component(controller, "ConvocatoriasController", "Spring @RestController", "Expone /api/v1/convocatorias (GET, POST, PUT, PATCH publicar/cerrar, organization/{id}).")
+    Component(cmd_svc, "ConvocatoriaCommandServiceImpl", "Application Command Service", "Ejecuta Create, Update, Publish, Close, reserva y liberación de vacantes.")
+    Component(qry_svc, "ConvocatoriaQueryServiceImpl", "Application Query Service", "Resuelve consultas filtradas por causa, distrito, estado y organización.")
+    Component(facade, "VolunteeringContextFacade", "Anti-Corruption / ACL Facade", "Expone verificación de vacantes, reserva/liberación y cálculo de horas a Applications y Recognition.")
+    Component(org_acl, "OrganizationsContextFacade", "Outbound ACL Adapter", "Resuelve el nombre de la organización responsable al ensamblar respuestas.")
+    Component(notif_acl, "NotificationsContextFacade", "Outbound ACL Adapter", "Despacha notificaciones al publicar convocatorias.")
+    Component(domain, "Convocatoria Aggregate & VOs", "Domain Model (Horario, Ubicacion, EstadoConvocatoria)", "Protege invariantes: fechas válidas, cupos no menores a ocupados, máquina de estados.")
+    Component(repo_iface, "ConvocatoriaRepository", "Domain Repository Interface", "Contrato de persistencia independiente de infraestructura.")
+    Component(repo_impl, "ConvocatoriaRepositoryImpl & JpaRepo", "Infrastructure JPA Adapter", "Traduce Convocatoria <-> ConvocatoriaPersistenceEntity con Spring Data JPA.")
+}
+
+ContainerDb(mysql, "Aiven for MySQL 8.0", "Tabla: convocatorias", "Persistencia relacional cifrada con SSL")
+
+Rel(mobile_clients, controller, "Llamadas REST POST/GET/PUT/PATCH", "HTTPS / JSON")
+Rel(controller, cmd_svc, "Despacha comandos")
+Rel(controller, qry_svc, "Ejecuta queries")
+Rel(controller, org_acl, "Enriquece nombre de ONG")
+Rel(cmd_svc, domain, "Invoca reglas e invariantes")
+Rel(cmd_svc, repo_iface, "Persiste agregado")
+Rel(cmd_svc, notif_acl, "Notifica publicación")
+Rel(qry_svc, repo_iface, "Consulta oportunidades")
+Rel(facade, cmd_svc, "Reserva / libera vacantes")
+Rel(facade, qry_svc, "Consulta detalle y duración")
+Rel(repo_impl, repo_iface, "Implementa")
+Rel(repo_impl, mysql, "Lectura/escritura SQL", "JDBC / SSL")
+
+SHOW_LEGEND()
+@enduml

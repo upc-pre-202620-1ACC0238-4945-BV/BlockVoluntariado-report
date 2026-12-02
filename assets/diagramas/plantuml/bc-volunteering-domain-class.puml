@@ -1,0 +1,93 @@
+@startuml
+title Domain Layer Class Diagram - Volunteering & Applications Core (Código Real)
+
+package "com.bv.platform.volunteering.domain" {
+    class Convocatoria <<Aggregate Root>> {
+        - id : Long
+        - organizationId : Long
+        - title : String
+        - description : String
+        - causeType : String
+        - totalVacancies : int
+        - occupiedVacancies : int
+        - horario : Horario
+        - ubicacion : Ubicacion
+        - status : EstadoConvocatoria
+        + update(title, description, causeType, totalVacancies, horario, ubicacion) : void
+        + publish() : void
+        + close() : void
+        + incrementOccupiedVacancies() : boolean
+        + decrementOccupiedVacancies() : void
+        + hasAvailableVacancies() : boolean
+        + isOpen() : boolean
+        + getRemainingVacancies() : int
+    }
+
+    class Horario <<Value Object / Record>> {
+        - startDate : LocalDate
+        - endDate : LocalDate
+        - startTime : String
+        - endTime : String
+        + {static} of(startDate, endDate, startTime, endTime) : Horario
+        + calculateDurationHours() : int
+    }
+
+    class Ubicacion <<Value Object / Record>> {
+        - district : String
+        - addressLine : String
+        - latitude : Double
+        - longitude : Double
+        + {static} of(district, addressLine, latitude, longitude) : Ubicacion
+    }
+
+    enum EstadoConvocatoria {
+        BORRADOR
+        PUBLICADA
+        CERRADA
+    }
+
+    interface ConvocatoriaRepository <<Repository Interface>> {
+        + save(convocatoria : Convocatoria) : Convocatoria
+        + findById(id : Long) : Optional<Convocatoria>
+        + findAll() : List<Convocatoria>
+        + findByFilters(causeType : String, district : String, status : EstadoConvocatoria) : List<Convocatoria>
+        + findByOrganizationId(organizationId : Long) : List<Convocatoria>
+    }
+}
+
+package "com.bv.platform.applications.domain" {
+    class Postulacion <<Aggregate Root>> {
+        - id : Long
+        - convocatoriaId : Long
+        - volunteerId : Long
+        - status : EstadoPostulacion
+        - motivationMessage : String
+        - rejectionReason : String
+        - appliedAt : LocalDateTime
+        + accept() : void
+        + reject(reason : String) : void
+        + cancel() : void
+    }
+
+    enum EstadoPostulacion {
+        PENDIENTE
+        ACEPTADA
+        RECHAZADA
+        CANCELADA
+    }
+
+    interface PostulacionRepository <<Repository Interface>> {
+        + save(postulacion : Postulacion) : Postulacion
+        + findById(id : Long) : Optional<Postulacion>
+        + findByConvocatoriaId(convocatoriaId : Long) : List<Postulacion>
+        + findByVolunteerId(volunteerId : Long) : List<Postulacion>
+        + existsByConvocatoriaIdAndVolunteerId(convocatoriaId : Long, volunteerId : Long) : boolean
+    }
+}
+
+Convocatoria "1" *-- "1" Horario : horario
+Convocatoria "1" *-- "1" Ubicacion : ubicacion
+Convocatoria "1" --> "1" EstadoConvocatoria : status
+Convocatoria "1" <-- "0..*" Postulacion : postula a >
+Postulacion "1" --> "1" EstadoPostulacion : status
+@enduml

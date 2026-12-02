@@ -1,0 +1,45 @@
+@startuml
+title Domain Message Flow Modelling - Escenarios Principales BlockVoluntariado
+
+== Escenario 1: Creación y Publicación de Convocatoria ==
+actor "Coordinador ONG" as ONG
+participant "Organizations BC" as OrgBC
+participant "Volunteering Core BC" as VolBC
+participant "Notifications BC" as NotifBC
+
+ONG -> OrgBC : PutOrganizationProfileCommand (perfil ONG)
+ONG -> VolBC : CreateConvocatoriaCommand (título, fechas, horario, ubicación, cupos)
+VolBC -> VolBC : Crea Convocatoria (estado = BORRADOR)
+ONG -> VolBC : PublishConvocatoriaCommand (convocatoriaId)
+VolBC -> VolBC : Valida estado != CERRADA -> PUBLICADA
+VolBC -> NotifBC : Notifica publicación de convocatoria (NotificationsContextFacade)
+
+== Escenario 2: Búsqueda, Postulación y Reserva de Vacantes ==
+actor "Estudiante" as EST
+participant "Applications BC" as AppBC
+
+EST -> VolBC : GetFilteredConvocatoriasQuery (causa, distrito, estado, GPS Haversine)
+VolBC --> EST : Catálogo con remainingVacancies y coordenadas OSM
+EST -> AppBC : CreatePostulacionCommand (convocatoriaId, volunteerId, motivationMessage)
+AppBC -> VolBC : reserveVacancy(convocatoriaId) vía VolunteeringContextFacade
+AppBC -> NotifBC : Notifica nueva postulación a la ONG
+ONG -> AppBC : AcceptPostulacionCommand / RejectPostulacionCommand
+AppBC -> VolBC : Si rechaza o cancela -> releaseVacancy(convocatoriaId)
+AppBC -> NotifBC : Notifica resultado (ACEPTADA / RECHAZADA) al estudiante
+
+== Escenario 3: Ejecución en Campo, Asistencia y Certificación HMAC-SHA256 ==
+participant "Participation BC" as PartBC
+participant "Recognition BC" as RecBC
+
+ONG -> PartBC : CreateActividadCommand & StartActividadCommand
+PartBC -> AppBC : Sincroniza postulantes ACEPTADA en la actividad
+ONG -> PartBC : RecordAttendanceCommand / RecordBulkAttendanceCommand (QR / checklist)
+ONG -> PartBC : CompleteActividadCommand (estado = FINALIZADA)
+PartBC -> NotifBC : Notifica actividad finalizada y horas acreditadas
+ONG -> RecBC : IssueCertificateCommand (volunteerId, convocatoriaId)
+RecBC -> PartBC : Verifica asistencia completada y calcula horas del Horario
+RecBC -> RecBC : Genera verificationHash (SHA-256) + issuerSignature (HMAC-SHA256)
+RecBC -> NotifBC : Notifica emisión de certificado al voluntario
+EST -> RecBC : GetCertificateByHashQuery (/api/v1/certificados/verificar/{hash})
+RecBC --> EST : DigitalCertificateResource (integrityVerified = true)
+@enduml

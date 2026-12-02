@@ -1,0 +1,166 @@
+@startuml
+title Database Design Diagram (ER) - BlockVoluntariado Platform (MySQL 8.0 / Aiven SSL)
+
+hide circle
+skinparam linetype ortho
+
+entity "users" as users {
+  * **id** : BIGINT <<PK>>
+  --
+  * username : VARCHAR(100) <<UQ>>
+  * password : VARCHAR(255)
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "roles" as roles {
+  * **id** : BIGINT <<PK>>
+  --
+  * name : VARCHAR(30) <<UQ>>
+}
+
+entity "user_roles" as user_roles {
+  * **user_id** : BIGINT <<PK, FK>>
+  * **role_id** : BIGINT <<PK, FK>>
+}
+
+entity "volunteer_profiles" as volunteer_profiles {
+  * **id** : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK, UQ>>
+  * first_name : VARCHAR(100)
+  * last_name : VARCHAR(100)
+  * dni_document : VARCHAR(20) <<UQ>>
+  university_name : VARCHAR(150)
+  student_code : VARCHAR(50)
+  phone_number : VARCHAR(30)
+  * accumulated_hours : INT
+  causes : VARCHAR(255)
+  availability : VARCHAR(100)
+  preferred_modality : VARCHAR(50)
+}
+
+entity "organization_profiles" as organization_profiles {
+  * **id** : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK, UQ>>
+  * organization_name : VARCHAR(150)
+  ruc : VARCHAR(20)
+  phone_number : VARCHAR(30)
+  district : VARCHAR(100)
+  address : VARCHAR(255)
+  description : VARCHAR(1000)
+  website : VARCHAR(255)
+}
+
+entity "convocatorias" as convocatorias {
+  * **id** : BIGINT <<PK>>
+  --
+  * organization_id : BIGINT <<FK>>
+  * title : VARCHAR(150)
+  description : TEXT
+  cause_type : VARCHAR(80)
+  * total_vacancies : INT
+  * occupied_vacancies : INT
+  start_date : DATE
+  end_date : DATE
+  start_time : VARCHAR(20)
+  end_time : VARCHAR(20)
+  district : VARCHAR(100)
+  address_line : VARCHAR(255)
+  latitude : DOUBLE
+  longitude : DOUBLE
+  * status : VARCHAR(30)
+}
+
+entity "postulaciones" as postulaciones {
+  * **id** : BIGINT <<PK>>
+  --
+  * convocatoria_id : BIGINT <<FK>>
+  * volunteer_id : BIGINT <<FK>>
+  * status : VARCHAR(30)
+  motivation_message : VARCHAR(500)
+  rejection_reason : VARCHAR(255)
+  * applied_at : DATETIME
+}
+
+entity "actividades" as actividades {
+  * **id** : BIGINT <<PK>>
+  --
+  * convocatoria_id : BIGINT <<FK>>
+  * titulo : VARCHAR(150)
+  * status : VARCHAR(30)
+  fecha_actividad : DATE
+}
+
+entity "asistencias" as asistencias {
+  * **id** : BIGINT <<PK>>
+  --
+  * actividad_id : BIGINT <<FK>>
+  postulacion_id : BIGINT
+  * volunteer_id : BIGINT <<FK>>
+  * is_present : BOOLEAN
+  * certified_hours : INT
+  check_in_time : DATETIME
+  supervisor_notes : VARCHAR(255)
+}
+
+entity "certificados_digitales" as certificados_digitales {
+  * **id** : BIGINT <<PK>>
+  --
+  * volunteer_id : BIGINT <<FK>>
+  * convocatoria_id : BIGINT <<FK>>
+  * verification_hash : VARCHAR(64) <<UQ>>
+  issuer_signature : VARCHAR(64)
+  * accredited_hours : INT
+  pdf_download_url : VARCHAR(255)
+  * issued_at : DATETIME
+}
+
+entity "evaluaciones" as evaluaciones {
+  * **id** : BIGINT <<PK>>
+  --
+  * evaluador_id : BIGINT
+  * evaluado_id : BIGINT
+  * tipo_evaluador : VARCHAR(20)
+  * score : INT
+  feedback : TEXT
+  * fecha : DATETIME
+}
+
+entity "notificaciones" as notificaciones {
+  * **id** : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK>>
+  * title : VARCHAR(150)
+  * message : TEXT
+  * type : VARCHAR(30)
+  * is_read : BOOLEAN
+  * sent_at : DATETIME
+}
+
+entity "notification_preferences" as notification_preferences {
+  * **id** : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK, UQ>>
+  * email_enabled : BOOLEAN
+  * push_enabled : BOOLEAN
+  * cause_alerts : BOOLEAN
+}
+
+users ||--o{ user_roles
+roles ||--o{ user_roles
+users ||--o| volunteer_profiles
+users ||--o| organization_profiles
+users ||--o{ convocatorias
+convocatorias ||--o{ postulaciones
+volunteer_profiles ||--o{ postulaciones
+convocatorias ||--o{ actividades
+actividades ||--o{ asistencias
+volunteer_profiles ||--o{ asistencias
+volunteer_profiles ||--o{ certificados_digitales
+convocatorias ||--o{ certificados_digitales
+users ||--o{ notificaciones
+users ||--o| notification_preferences
+users ||..o{ evaluaciones
+@enduml
