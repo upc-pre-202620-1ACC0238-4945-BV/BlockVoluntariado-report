@@ -2302,6 +2302,14 @@ Proyectos o perfil. Muestra los proyectos de la ONG o el perfil del voluntario, 
 Certificado y notificaciones. Muestra el certificado con su código QR verificado y la bandeja de avisos del usuario.<br><br><img src="assets/navigation-ios/Notificaciones.jpeg" height=500>
  <img src="assets/navigation-ios/CertificadoQr.jpeg" height=500><br><br>
 
+ 
+**Landing Page**<br>
+
+Landing Page en escritorio. Muestra la página web publicada, con iconos en lugar de emojis y los espacios para los videos del producto y del equipo.<br><br><img src="assets/navigation-landing/LandingPc.jpeg" height=500><br><br>
+
+Landing Page en móvil. Muestra la misma página adaptada al celular, con su menú y la sección de videos.<br><br><img src="assets/navigation-landing/LandingMobile.jpeg" height=500><br><br>
+
+
 ##### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
 Los mensajes de commit indican trabajo de integración con recursos de red y almacenamiento. Android registra `BASE_URL`, servicios REST y Room; Flutter/iOS registra `ApiConfig`, clientes REST y cache sqflite. Se debe distinguir entre estos **cambios declarados en el historial** y un servicio efectivamente disponible en Internet.
