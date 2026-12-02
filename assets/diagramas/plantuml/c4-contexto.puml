@@ -1,7 +1,10 @@
 @startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+!include <C4/C4_Context>
 
 LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+skinparam ranksep 70
+skinparam nodesep 50
 title Diagrama de Contexto (C4 Nivel 1) - Plataforma BlockVoluntariado
 
 Person(student, "Estudiante Universitario", "Descubre convocatorias por causa, distrito y cercanía GPS; postula, marca asistencia y verifica certificados digitales.")

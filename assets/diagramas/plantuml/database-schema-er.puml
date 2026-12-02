@@ -162,4 +162,5 @@ volunteer_profiles ||--o{ certificados_digitales
 convocatorias ||--o{ certificados_digitales
 users ||--o{ notificaciones
 users ||--o| notification_preferences
+users ||..o{ evaluaciones
 @enduml

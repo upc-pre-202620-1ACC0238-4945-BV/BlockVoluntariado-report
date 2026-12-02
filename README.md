@@ -941,6 +941,11 @@ Se modelan los tres escenarios operacionales más relevantes de la plataforma:
   <p><em>Figura 2.5.2.3. Domain Message Flow - Escenario 3: Ejecución en Campo, Asistencia y Certificación en Miro.</em></p>
 </div>
 
+<div align="center" style="break-inside: avoid;">
+  <img src="assets/diagramas/domain-message-flow.png" alt="Domain Message Flow Consolidado (Escenarios 1, 2 y 3) - BlockVoluntariado" width="850" style="max-width:100%; height:auto;" />
+  <p><em>Figura 2.5.2.4. Diagrama consolidado de Domain Message Flow (Escenarios 1, 2 y 3) renderizado desde PlantUML (código fuente en <code>assets/diagramas/plantuml/domain-message-flow.puml</code>).</em></p>
+</div>
+
 <div style="page-break-before: always;"></div>
 
 #### 2.5.1.3. Bounded Context Canvases
@@ -1025,7 +1030,7 @@ El **Context Mapping** ([DDD Crew – Context Mapping](https://github.com/ddd-cr
 
 <div align="center">
   <img src="assets/md-images-chapter2/context-mapping.png" alt="Context Map de BlockVoluntariado" width="850" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.5.4. Mapa de Contextos (Context Map) formal de BlockVoluntariado desarrollado en Miro con relaciones Upstream/Downstream.</em></p>
+  <p><em>Figura 2.5.4. Mapa de Contextos (Context Map) formal de los 8 Bounded Contexts de BlockVoluntariado con relaciones Upstream/Downstream renderizado desde PlantUML (código fuente en <code>assets/diagramas/plantuml/context-mapping.puml</code>).</em></p>
 </div>
 
 A continuación, se justifican técnicamente los patrones de integración empleados:
@@ -1069,15 +1074,16 @@ El sistema permite la interacción coordinada entre los actores humanos clave y 
 #### 2.5.3.2. Software Architecture Container Level Diagrams
 
 En el nivel de contenedores (C4 Nivel 2), la solución integra cinco contenedores propios y dos sistemas externos:
-1. **Landing Page Web (`BlockVoluntariado-website`):** Sitio estático HTML5/CSS3/ES6 alojado en **GitHub Pages**, con iconos SVG inline, traducción bilingüe EN/ES, enlaces a términos ACM/IEEE + CIP y descarga del paquete Android actualizado.
+1. **Landing Page Web (`BlockVoluntariado-website`):** Sitio estático HTML5/CSS3/ES6 alojado en **GitHub Pages**, con iconos SVG inline, traducción bilingüe EN/ES, enlaces a términos ACM/IEEE + CIP y sección de descarga del paquete Android (`Downloads/app-debug.apk`).
 2. **Aplicación Móvil Nativa Android (`BlockVoluntariado-android`):** Desarrollada en **Kotlin 2.4.20** y **Jetpack Compose (Material 3)** con caché local **Room3 (`androidx.room3`)**, consumo REST vía **Retrofit/OkHttp**, GPS (Haversine), **OpenStreetMap (`osmdroid`) + Nominatim** y escáner/generador QR (**CameraX + Google ML Kit + ZXing**).
 3. **Aplicación Móvil Multiplataforma Flutter/iOS (`BlockVoluntariado-iOS`):** Desarrollada en **Flutter 3.50 / Dart 3.13** con estética **Cupertino Flat UI**, inyección de dependencias **GetIt**, caché SQLite (**`sqflite`**), **`geolocator`**, **`mobile_scanner`**, **`qr_flutter`** y alertas sonoras nativas `.caf`.
 4. **Backend REST API (`Blockvoluntariado-platform`):** Servicio **Spring Boot 4.0.6 (Java 21)** estructurado bajo DDD con Spring Security JWT, **49 operaciones OpenAPI 3.1**, firma HMAC-SHA256 e internacionalización (`en_US` / `es_419`).
 5. **Base de Datos Relacional:** **Aiven for MySQL 8.0** con conexión JDBC cifrada por SSL/TLS y pool **HikariCP**.
 
-![ContainerDiagram](assets/md-images-chapter2/ContainerDiagram.png)
-
-*Figura 2.5.6. Diagrama de Contenedores C4 (Nivel 2) de la Plataforma BlockVoluntariado (código PlantUML actualizado disponible en `assets/diagramas/plantuml/c4-container.puml`).*
+<div align="center">
+  <img src="assets/md-images-chapter2/ContainerDiagram.png" alt="Diagrama de Contenedores C4 (Nivel 2) - Plataforma BlockVoluntariado" width="850" style="max-width:100%; height:auto;" />
+  <p><em>Figura 2.5.6. Diagrama de Contenedores C4 (Nivel 2) de la Plataforma BlockVoluntariado renderizado desde PlantUML (código fuente en <code>assets/diagramas/plantuml/c4-container.puml</code>).</em></p>
+</div>
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
@@ -1086,13 +1092,14 @@ En el nivel de contenedores (C4 Nivel 2), la solución integra cinco contenedore
 La topología física de despliegue vigente para el **Trabajo Final (TB2)** distribuye cada componente sobre infraestructura administrada gratuita con cifrado TLS extremo a extremo:
 * **Render Cloud (`blockvoluntariado-api.onrender.com`):** Ejecuta el contenedor Docker multi-etapa (`eclipse-temurin:21-jre-alpine`, perfil `SPRING_PROFILES_ACTIVE=prod`, puerto `8080` y verificación de salud en `/v3/api-docs`).
 * **Aiven Cloud (`Aiven for MySQL 8.0`):** Base de datos administrada (`defaultdb`) conectada obligatoriamente bajo SSL (`useSSL=true&requireSSL=true`).
-* **GitHub Pages:** Sirve el sitio web estático y el instalador APK conectado a Render.
+* **GitHub Pages:** Sirve el sitio web estático y la sección de descarga del instalador APK.
 * **GitHub Actions + Firebase App Distribution:** Compila los artefactos release de Android y Flutter con `API_BASE_URL=https://blockvoluntariado-api.onrender.com/api/` y distribuye versiones de prueba al grupo `testers`.
 * **Dispositivos Físicos Móviles (Android e iOS/Flutter):** Consumen el API REST en Render y los servicios externos de **OpenStreetMap & Nominatim** por HTTPS.
 
-![DeploymentDiagram](assets/md-images-chapter2/DeploymentDiagram.png)
-
-*Figura 2.5.7. Diagrama de Despliegue C4 (Nivel 4) de la Plataforma BlockVoluntariado sobre Render, Aiven MySQL SSL, GitHub Pages y Firebase App Distribution (código PlantUML actualizado disponible en `assets/diagramas/plantuml/c4-deployment.puml`).*
+<div align="center">
+  <img src="assets/md-images-chapter2/DeploymentDiagram.png" alt="Diagrama de Despliegue C4 (Nivel 4) - Plataforma BlockVoluntariado" width="850" style="max-width:100%; height:auto;" />
+  <p><em>Figura 2.5.7. Diagrama de Despliegue C4 (Nivel 4) de la Plataforma BlockVoluntariado sobre Render, Aiven MySQL SSL, GitHub Pages y Firebase App Distribution renderizado desde PlantUML (código fuente en <code>assets/diagramas/plantuml/c4-deployment.puml</code>).</em></p>
+</div>
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
@@ -1143,9 +1150,10 @@ La topología física de despliegue vigente para el **Trabajo Final (TB2)** dist
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
 #### 2.6.1.5. Bounded Context Software Architecture Component Level Diagrams
-![BC1-ComponentDiagram](assets/md-images-chapter2/BC1-ComponentDiagram.png)
-
-*Figura 2.6.1. Diagrama de Componentes C4 (Nivel 3) del Bounded Context Volunteering Management Core (código PlantUML actualizado disponible en `assets/diagramas/plantuml/bc-volunteering-component.puml`).*
+<div align="center">
+  <img src="assets/md-images-chapter2/BC1-ComponentDiagram.png" alt="Diagrama de Componentes C4 (Nivel 3) - Volunteering Management Core" width="850" style="max-width:100%; height:auto;" />
+  <p><em>Figura 2.6.1. Diagrama de Componentes C4 (Nivel 3) del Bounded Context Volunteering Management Core renderizado desde PlantUML (código fuente en <code>assets/diagramas/plantuml/bc-volunteering-component.puml</code>).</em></p>
+</div>
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
@@ -1155,16 +1163,18 @@ En esta sección se detallan los diagramas de nivel de código correspondientes 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
 ##### 2.6.1.6.1. Bounded Context Domain Layer Class Diagrams
-![BC1DomainLayerClassDiagram](assets/md-images-chapter2/BC1DomainLayerClassDiagram.png)
-
-*Figura 2.6.2. Diagrama de clases de la capa de dominio en UML (código PlantUML actualizado disponible en `assets/diagramas/plantuml/bc-volunteering-domain-class.puml`).*
+<div align="center">
+  <img src="assets/md-images-chapter2/BC1DomainLayerClassDiagram.png" alt="Diagrama de Clases de Capa de Dominio - Volunteering y Applications Core" width="850" style="max-width:100%; height:auto;" />
+  <p><em>Figura 2.6.2. Diagrama de clases de la capa de dominio en UML (Volunteering y Applications Core) renderizado desde PlantUML (código fuente en <code>assets/diagramas/plantuml/bc-volunteering-domain-class.puml</code>).</em></p>
+</div>
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
 ##### 2.6.1.6.2. Bounded Context Database Design Diagram
-![BC1DatabaseDesignDiagram](assets/md-images-chapter2/BC1DatabaseDesignDiagram.png)
-
-*Figura 2.6.3. Diagrama entidad-relación de base de datos MySQL 8.0 / Aiven SSL (código PlantUML actualizado completo de las 12 tablas disponible en `assets/diagramas/plantuml/database-schema-er.puml`).*
+<div align="center">
+  <img src="assets/md-images-chapter2/BC1DatabaseDesignDiagram.png" alt="Diagrama Entidad-Relación de Base de Datos MySQL 8.0 / Aiven SSL" width="850" style="max-width:100%; height:auto;" />
+  <p><em>Figura 2.6.3. Diagrama entidad-relación de las 12 tablas de base de datos MySQL 8.0 / Aiven SSL renderizado desde PlantUML (código fuente en <code>assets/diagramas/plantuml/database-schema-er.puml</code>).</em></p>
+</div>
 
 ### 2.6.2. Bounded Contexts Complementarios Implementados en el Ecosistema
 
@@ -2289,7 +2299,7 @@ El Sprint 3 consolidó el cierre técnico integral para el **Trabajo Final (TB2)
 | Meta 1: Backend (`Blockvoluntariado-platform`) | Desplegar en **Render (Docker)** con **Aiven for MySQL (SSL)**; incorporar firma `issuerSignature` (**HMAC-SHA256**) e `integrityVerified`, i18n `en_US`/`es_419`, `DemoDataSeeder`, perfil persistido de ONG (`OrganizationsController`), actualización de DNI, cálculo automático de horas desde horario, reserva/liberación de vacantes en postulaciones, cancelación, notificaciones automáticas de dominio, evaluaciones bidireccionales y suite ejecutable con **JUnit 5 + Cucumber BDD** (**18 pruebas**). |
 | Meta 2: Android (`BlockVoluntariado-android`) | Reemplazar `InMemoryRepository` por **Room3 (`AndroidSQLiteDriver`)** + REST real hacia `https://blockvoluntariado-api.onrender.com/api/`; integrar GPS, **OpenStreetMap (`osmdroid`)**, Nominatim, escáner/generador QR (CameraX + ML Kit + ZXing), gestión de proyectos ONG, perfil ONG/estudiante, distritos del Perú, centro de notificaciones con polling de 20 s y sonido `notification_sound.ogg`, Flat UI sin emojis, `en_US` por defecto, Términos ACM/IEEE+CIP, workflow de Firebase App Distribution y **6 suites reales JUnit 4 (19 pruebas)**. |
 | Meta 3: Flutter iOS (`BlockVoluntariado-iOS`) | Evolucionar a Cupertino Flat UI sin emojis (`BvIosHeader`, `CupertinoIcons`, `InsetGrouped`, `SafeArea`), persistencia **`sqflite`**, `ApiConfig` apuntando a Render, `geolocator`, `mobile_scanner` QR, gestión ONG, distritos del Perú, centro de notificaciones con sonido nativo `notification-sound.caf`, actualización a **Flutter 3.50 / Gradle 9.5.0 / AGP 9.3.1 / Kotlin 2.4.20**, workflow de Firebase App Distribution y **20 pruebas unitarias y de widget**. |
-| Meta 4: Landing Page (`BlockVoluntariado-website`) | Reemplazar todos los emojis por iconos SVG inline, completar traducciones EN/ES, reemplazar `Downloads/app-debug.apk` por la compilación conectada a Render, habilitar `#about-the-product` y `#about-the-team` (`js/videos.js`) y publicar `terms.html` (ACM/IEEE y CIP) y `privacy.html` (Ley 29733). |
+| Meta 4: Landing Page (`BlockVoluntariado-website`) | Reemplazar todos los emojis por iconos SVG inline, completar traducciones EN/ES, mantener el enlace de descarga `Downloads/app-debug.apk`, habilitar `#about-the-product` y `#about-the-team` (`js/videos.js`) y publicar `terms.html` (ACM/IEEE y CIP) y `privacy.html` (Ley 29733). |
 | Meta 5: Informe y Gestión (`BlockVoluntariado-report`) | Subsanar las 15 observaciones de AV2, documentar el despliegue real en Render + Aiven + Firebase, actualizar Arquitectura de Información (`3.1.2`), Análisis Competitivo (`2.1.1`), diagramas PlantUML, bibliografía Q1/Q2 (Anexo G), resultados ejecutados de pruebas y emitir el **Team Performance Report (Anexo B)**. |
 | Sprint 3 Velocity / Story Points completados | 34 Story Points cerrados en `Done` (`HU01`, `HU02`, `HU04`, `HU07`, `HU09`, `HU12`, `HU13`, `HU19`, `HU21`, `HU27`, `HU35`). |
 
@@ -2313,7 +2323,7 @@ El Sprint 3 consolidó el cierre técnico integral para el **Trabajo Final (TB2)
 | HU07/HU09: Flat UI, i18n y Ética Android | BV-T51 | Rediseño sin emojis, `en_US` y Términos | Eliminación total de emojis, idioma `en_US` por defecto y modal ACM/IEEE + CIP en registro (`MOTOX-bot` / `MOTOX-357`). | 6 | Diego Cabrejos | Done |
 | Pruebas Unitarias y Firebase Android | BV-T52 | 6 suites JUnit 4 y CI Firebase App Distribution | `DistanceCalculatorTest`, `QrPayloadParserTest`, `ConvocatoriaMapperTest`, `ConvocatoriaPersistenceQaTest`, `DigitalCertificateDtoTest`, `VolunteerMapperTest` (**19 tests**) y workflow Firebase. | 6 | Sebastian Tavara | Done |
 | HU01/HU04/HU07/HU19/HU35: Flutter iOS | BV-T53 | Arquitectura `sqflite`, Cupertino Flat UI, sonido `.caf` y Firebase CI | `ApiConfig` (Render), `AppDatabase`, `geolocator`, `mobile_scanner`, `qr_flutter`, perfil ONG, notificaciones `.caf`, Gradle 9.5.0 / Flutter 3.50 y **20 tests**. | 14 | Ghorghet / Sebastian / Diego | Done |
-| HU09/Product: Landing Page TB2 | BV-T54 | Iconos SVG, i18n, APK Render y slots de video | Reemplazo de emojis por SVG, reemplazo de `Downloads/app-debug.apk` conectado a Render, `#about-the-product`, `#about-the-team` y legales. | 8 | Diego / Ghorghet / Sebastian | Done |
+| HU09/Product: Landing Page TB2 | BV-T54 | Iconos SVG, i18n, slots de video y legales | Reemplazo de emojis por SVG, traducción EN/ES, integración de `#about-the-product`, `#about-the-team` y páginas legales (gestión de APK en `BlockVoluntariado-website`). | 8 | Diego / Ghorghet / Sebastian | Done |
 | Cierre documental TB2 | BV-T55 | Subsanación AV2, IA, PlantUML, Anexo G y Performance | Actualización integral de despliegue, nuevas funcionalidades, Análisis Competitivo, IA (`3.1.2`), fuentes Q1/Q2, Anexo F y **Performance Report (Anexo B)**. | 8 | Sebastian / Diego / Ghorghet | Done |
 
 ##### 4.2.3.4. Development Evidence for Sprint 3 Review
@@ -2352,8 +2362,8 @@ A continuación se reportan los resultados reales ejecutados el **02/12/2026** s
 |---|---|:---:|:---:|---|:---:|
 | `Blockvoluntariado-platform` | `./mvnw.cmd test -B` (JUnit 5 + H2 + Cucumber 8.1.0 BDD) | **18** | 0 fallos / 0 omitidos | `PostulacionDomainTest` (3), `BlockVoluntariadoPlatformApplicationTests` (1), `ApplicationAndRecognitionIntegrationTest` (1), `AuthAndVolunteeringIntegrationTest` (2), `ActividadVoluntariadoDomainTest` (1), `DigitalCertificateIntegrityTest` (3), `ConvocatoriaDomainTest` (5), `RunCucumberTest` (2 escenarios / 12 pasos BDD). | **PASS (verificado)** |
 | `BlockVoluntariado-android` | `.\gradlew.bat testDebugUnitTest --rerun-tasks --no-daemon` | **19** | 0 fallos / 0 omitidos | `DistanceCalculatorTest` (3), `QrPayloadParserTest` (4), `ConvocatoriaMapperTest` (2), `ConvocatoriaPersistenceQaTest` (6), `DigitalCertificateDtoTest` (2), `VolunteerMapperTest` (2) + compilación completa `assembleDebug` (`BUILD SUCCESSFUL`). | **PASS (verificado)** |
-| `BlockVoluntariado-iOS` | `flutter test` en CI (`firebase-distribution.yml`) y verificación de código (`test/*.dart`) | **20 tests definidos** | 0 fallos reportados en CI (sin SDK Flutter local) | `core_services_test.dart` (6), `persistence_qa_test.dart` (11, incluyendo adaptaciones headless `sqflite` en `709668b` y `63b5aa8`), `widget_test.dart` (2), `volunteering_page_test.dart` (1). | **PASS en GitHub Actions (captura de run pendiente de adjuntar)** |
-| `BlockVoluntariado-website` | Verificación estática HTML/JS/CSS + actualización de binario APK | 100 % archivos | 0 emojis / 0 claves faltantes | Verificación de 0 emojis, 0 claves `data-i18n` faltantes y reemplazo de `Downloads/app-debug.apk` con compilación conectada a Render (`54,568,813` bytes). | **PASS (verificado)** |
+| `BlockVoluntariado-iOS` | `flutter test` en CI (`firebase-distribution.yml`) y verificación de código (`test/*.dart`) | **20 tests definidos** | 0 fallos reportados en CI (sin SDK Flutter local) | `core_services_test.dart` (6), `persistence_qa_test.dart` (11, incluyendo adaptaciones headless `sqflite` en `709668b` y `63b5aa8`), `widget_test.dart` (2), `volunteering_page_test.dart` (1). | **PASS en GitHub Actions (ejecución #6 verificada en 4.2.3.8)** |
+| `BlockVoluntariado-website` | Verificación estática HTML/JS/CSS | 100 % archivos | 0 emojis / 0 claves faltantes | Verificación de 0 emojis, 0 claves `data-i18n` faltantes y páginas legales ACM/IEEE + CIP y Ley 29733 publicadas en GitHub Pages. | **PASS (verificado)** |
 
 ##### 4.2.3.6. Execution Evidence for Sprint 3 Review
 
@@ -2425,7 +2435,20 @@ El backend **BlockVoluntariado Platform** se encuentra desplegado y operativo p�
 | `POST` / `GET` | `/api/v1/evaluaciones/voluntarios/{volunteerId}`, `/ong/{ongId}`, `/target/{targetId}` | Recognition | Registra y consulta evaluaciones bidireccionales ONG $\leftrightarrow$ Voluntario resolviendo nombres reales de participantes. | Bearer JWT (`201 Created` / `200 OK`) |
 | `PATCH` / `POST` | `/api/v1/usuarios/{userId}/notificaciones/leer-todas`, `/api/v1/notificaciones/enviar` | Notifications | Marca toda la bandeja como leída y despacha avisos automáticos ante cambios de estado. | Bearer JWT (`200 OK`) |
 
-* *Espacio reservado 4.2.3.7:* Capturas reales de **Swagger UI en Render** (`/swagger-ui.html`) mostrando los controladores desplegados y la ejecución de *Try it out* (`GET /api/v1/convocatorias` y verificación de certificado).
+<div align="center" style="break-inside: avoid; page-break-inside: avoid;">
+  <img src="assets/sprint3/swagger-ui-controller-groups-render.png" alt="Swagger UI en Render mostrando grupos de controladores Volunteering Management y Application Management" width="760" style="max-width: 100%; height: auto;" />
+  <p><em>Figura 4.14. Interfaz de Swagger UI desplegada en <code>blockvoluntariado-api.onrender.com/swagger-ui/index.html</code> mostrando los grupos de controladores OpenAPI (<code>Volunteering Management</code> y <code>Application Management</code>) y el selector de autorización Bearer JWT.</em></p>
+</div>
+
+<div align="center" style="break-inside: avoid; page-break-inside: avoid;">
+  <img src="assets/sprint3/swagger-try-it-out-get-convocatorias-params.png" alt="Parámetros de consulta en Try it out de GET /api/v1/convocatorias en Swagger UI" width="760" style="max-width: 100%; height: auto;" />
+  <p><em>Figura 4.15. Ejecución interactiva (Try it out) de <code>GET /api/v1/convocatorias</code> en Swagger UI con los parámetros opcionales de filtro por causa, distrito, estado y duración.</em></p>
+</div>
+
+<div align="center" style="break-inside: avoid; page-break-inside: avoid;">
+  <img src="assets/sprint3/swagger-try-it-out-get-convocatorias-200.png" alt="Respuesta HTTP 200 OK de GET /api/v1/convocatorias en Render desde Swagger UI" width="760" style="max-width: 100%; height: auto;" />
+  <p><em>Figura 4.16. Respuesta real <code>HTTP 200 OK</code> obtenida desde <code>https://blockvoluntariado-api.onrender.com/api/v1/convocatorias</code> en Swagger UI con carga útil JSON de convocatorias publicadas y encabezados de respuesta.</em></p>
+</div>
 
 ##### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
@@ -2433,12 +2456,35 @@ Se documenta el estado de despliegue productivo al `02/12/2026`:
 
 | Producto | Entorno / Plataforma | URL / Identificador de Despliegue | Evidencia Operativa y Estado |
 |---|---|---|---|
-| **Backend REST API** | **Render Cloud (Docker)** + **Aiven for MySQL 8.0 (SSL)** | `https://blockvoluntariado-api.onrender.com/swagger-ui.html` | Servicio desplegado y verificado en vivo (`HTTP 200` en `/v3/api-docs` y `/api/v1/convocatorias`), con perfil `prod` conectado por SSL a Aiven MySQL. |
-| **Aplicación Android** | **Firebase App Distribution** (`.github/workflows/firebase-distribution.yml`) + **APK Debug** | Build conectado a `https://blockvoluntariado-api.onrender.com/api/` (`Downloads/app-debug.apk`) | Workflow CI ejecutado hacia grupo `testers` y compilación local `app-debug.apk` (`54,568,813` bytes) actualizada en el repositorio web. |
-| **Aplicación Flutter / iOS** | **Firebase App Distribution** (`.github/workflows/firebase-distribution.yml`) | Build configurado con `API_BASE_URL=https://blockvoluntariado-api.onrender.com/api` | Workflow CI ejecutado (incluyendo `flutter test`, mirror Maven Central, `flutter build apk --release` y distribución a testers). |
-| **Landing Page** | **GitHub Pages** (`BlockVoluntariado-website`) | `https://upc-pre-202620-1acc0238-4945-bv.github.io/BlockVoluntariado-website/` | Sitio web estático accesible públicamente por HTTPS con icono SVG sin emojis, términos ACM/IEEE + CIP y `Downloads/app-debug.apk` regenerado localmente. |
+| **Backend REST API** | **Render Cloud (Docker)** + **Aiven for MySQL 8.0 (SSL)** | `https://blockvoluntariado-api.onrender.com/swagger-ui.html` | Servicio desplegado y verificado en estado `Live` (commit `12a0715` en `main`, `HTTP 200` en `/v3/api-docs` y `/api/v1/convocatorias`), con perfil `prod` conectado por SSL obligatorio a `defaultdb` en Aiven MySQL `8.4.11`. |
+| **Aplicación Android** | **Firebase App Distribution** (`.github/workflows/firebase-distribution.yml`) | Compilación `1.0 (1)` conectada a `https://blockvoluntariado-api.onrender.com/api/` | Flujo de trabajo CI `#2` (`6m 10s`) ejecutado con éxito sobre `main`; versión `1.0 (1)` publicada en Firebase App Distribution (`3` invitados, `2` aceptadas, `2` descargas). |
+| **Aplicación Flutter / iOS** | **Firebase App Distribution** (`.github/workflows/firebase-distribution.yml`) | Compilación configurada con `API_BASE_URL=https://blockvoluntariado-api.onrender.com/api` | Flujo de trabajo CI `#6` (`6m 30s`) completado con éxito sobre `main` en GitHub Actions (pruebas `flutter test`, compilación release y envío a Firebase App Distribution). |
+| **Landing Page** | **GitHub Pages** (`BlockVoluntariado-website`) | `https://upc-pre-202620-1acc0238-4945-bv.github.io/BlockVoluntariado-website/` | Sitio web estático accesible públicamente por HTTPS con iconos SVG sin emojis, traducción EN/ES, enlaces a términos ACM/IEEE + CIP y sección de descarga APK administrada en el repositorio web. |
 
-* *Espacio reservado 4.2.3.8:* Capturas de la consola de **Firebase App Distribution** (releases publicados para Android y Flutter/iOS e invitaciones/descargas de testers), capturas del dashboard de **Render / Aiven** y fotografías/capturas de la instalación en **dispositivos físicos**.
+<div align="center" style="break-inside: avoid; page-break-inside: avoid;">
+  <img src="assets/sprint3/render-blockvoluntariado-api-live.png" alt="Panel de Render mostrando blockvoluntariado-api en estado Live" width="760" style="max-width: 100%; height: auto;" />
+  <p><em>Figura 4.17. Consola de Render Cloud mostrando el servicio Docker <code>blockvoluntariado-api</code> en estado <code>Live</code> (rama <code>main</code>, despliegue <code>12a0715</code> e historial de despliegues automáticos previos).</em></p>
+</div>
+
+<div align="center" style="break-inside: avoid; page-break-inside: avoid;">
+  <img src="assets/sprint3/aiven-mysql-defaultdb-running.png" alt="Consola de Aiven Cloud mostrando instancia blockvoluntariado-db y base defaultdb activa con SSL" width="760" style="max-width: 100%; height: auto;" />
+  <p><em>Figura 4.18. Consola de Aiven Cloud evidenciando la instancia <code>blockvoluntariado-db</code> (<code>MySQL 8.4.11</code>, estado <code>Running</code>), base de datos <code>defaultdb</code>, puerto <code>18732</code> y parámetro <code>SSL mode: REQUIRED</code>.</em></p>
+</div>
+
+<div align="center" style="break-inside: avoid; page-break-inside: avoid;">
+  <img src="assets/sprint3/github-actions-android-firebase-workflow.png" alt="Ejecución exitosa del workflow Distribute Android APK via Firebase App Distribution en GitHub Actions" width="760" style="max-width: 100%; height: auto;" />
+  <p><em>Figura 4.19. Ejecución exitosa (<code>#2</code>, duración <code>6m 10s</code>) del flujo de trabajo <code>Distribute Android APK via Firebase App Distribution</code> sobre la rama <code>main</code> en <code>BlockVoluntariado-android</code>.</em></p>
+</div>
+
+<div align="center" style="break-inside: avoid; page-break-inside: avoid;">
+  <img src="assets/sprint3/github-actions-ios-firebase-workflow.png" alt="Ejecución exitosa del workflow Distribute Flutter Build via Firebase App Distribution en GitHub Actions" width="760" style="max-width: 100%; height: auto;" />
+  <p><em>Figura 4.20. Ejecución exitosa (<code>#6</code>, duración <code>6m 30s</code>) del flujo de trabajo <code>Distribute Flutter Build via Firebase App Distribution</code> sobre la rama <code>main</code> en <code>BlockVoluntariado-iOS</code>.</em></p>
+</div>
+
+<div align="center" style="break-inside: avoid; page-break-inside: avoid;">
+  <img src="assets/sprint3/firebase-app-distribution-android-release.png" alt="Consola de Firebase App Distribution para BlockVoluntariado Android versión 1.0 (1)" width="760" style="max-width: 100%; height: auto;" />
+  <p><em>Figura 4.21. Consola de Firebase App Distribution para <code>BlockVoluntariado Android</code> (<code>com.example.blockvoluntariado</code>) evidenciando la publicación de la versión <code>1.0 (1)</code> conectada a Render (3 invitados, 2 invitaciones aceptadas y 2 descargas registradas).</em></p>
+</div>
 
 ##### 4.2.3.9. Team Collaboration Insights during Sprint
 
@@ -2452,17 +2498,17 @@ El Sprint 3 se ejecutó entre el **20/11/2026 y el 02/12/2026**, con coordinaci�
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
   <img src="assets/sprint3/github_android_commits_2026-12-01.png" alt="Historial de commits del Sprint 3 en BlockVoluntariado-android" width="760" style="max-width: 100%; height: auto;" />
-  <p><em>Figura 4.14. Evidencia de commits en GitHub para el repositorio BlockVoluntariado-android (incluye commits de MOTOX-357 / MOTOX-bot atribuidos a Diego Cabrejos, Ghorghet Tuncar y Sebastian Tavara).</em></p>
+  <p><em>Figura 4.22. Evidencia de commits en GitHub para el repositorio BlockVoluntariado-android (incluye commits de MOTOX-357 / MOTOX-bot atribuidos a Diego Cabrejos, Ghorghet Tuncar y Sebastian Tavara).</em></p>
 </div>
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
   <img src="assets/sprint3/github_ios_commits_2026-12-01.png" alt="Historial de commits del Sprint 3 en BlockVoluntariado-iOS" width="760" style="max-width: 100%; height: auto;" />
-  <p><em>Figura 4.15. Evidencia de commits en GitHub para el repositorio BlockVoluntariado-iOS durante el Sprint 3.</em></p>
+  <p><em>Figura 4.23. Evidencia de commits en GitHub para el repositorio BlockVoluntariado-iOS durante el Sprint 3.</em></p>
 </div>
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
   <img src="assets/sprint3/sprint3_trello_reconstruido.png" alt="Tablero Trello reconstruido del Sprint 3" width="760" style="max-width: 100%; height: auto;" />
-  <p><em>Figura 4.16. Tablero Trello del Sprint 3 — TB2 (<a href="https://trello.com/b/wFBzt7ph/blockvoluntariado-sprint-3-tb2-27-nov-01-dic-2026-reconstrucci%C3%B3n">enlace público</a>; matriz CSV respaldada en <code>assets/sprint3/sprint3_backlog_reconstruido.csv</code>).</em></p>
+  <p><em>Figura 4.24. Tablero Trello del Sprint 3 — TB2 (<a href="https://trello.com/b/wFBzt7ph/blockvoluntariado-sprint-3-tb2-27-nov-01-dic-2026-reconstrucci%C3%B3n">enlace público</a>; matriz CSV respaldada en <code>assets/sprint3/sprint3_backlog_reconstruido.csv</code>).</em></p>
 </div>
 
 
@@ -2540,7 +2586,7 @@ BlockVoluntariado implementa una arquitectura desacoplada y orientada al dominio
    - **Diseño iOS Nativo:** Navegación inline con chevron `<` (`BvIosHeader`), SF Symbols (`CupertinoIcons`), listas `InsetGrouped`, `CupertinoSwitch`, `SafeArea` y tipografía `.SF Pro Text` sin emojis.
 
 4. **Landing Page Web (`BlockVoluntariado-website`):**
-   - **Arquitectura Web Moderna:** Sitio estático HTML5/CSS3/ES6 en GitHub Pages con modo claro/oscuro, iconos vectoriales SVG inline (0 emojis), i18n EN/ES completa, compilación actualizada `Downloads/app-debug.apk` conectada a Render, bloques `#about-the-product` y `#about-the-team` (`js/videos.js`) y páginas legales `terms.html` (ACM/IEEE y CIP) y `privacy.html` (Ley 29733).
+   - **Arquitectura Web Moderna:** Sitio estático HTML5/CSS3/ES6 en GitHub Pages con modo claro/oscuro, iconos vectoriales SVG inline (0 emojis), i18n EN/ES completa, enlace de descarga del paquete Android en `Downloads/app-debug.apk`, bloques `#about-the-product` y `#about-the-team` (`js/videos.js`) y páginas legales `terms.html` (ACM/IEEE y CIP) y `privacy.html` (Ley 29733).
 
 ---
 

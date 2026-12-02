@@ -1,7 +1,10 @@
 @startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+!include <C4/C4_Component>
 
 LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+skinparam ranksep 75
+skinparam nodesep 45
 title Diagrama de Componentes (C4 Nivel 3) - Bounded Context: Volunteering Management Core
 
 Container(mobile_clients, "Clientes Móviles (Android / Flutter iOS)", "Kotlin Retrofit / Dart HTTP", "Envían solicitudes REST con Bearer JWT")

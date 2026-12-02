@@ -1,7 +1,11 @@
 @startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include <C4/C4_Container>
 
 LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+skinparam packageTitleAlignment left
+skinparam ranksep 95
+skinparam nodesep 55
 title Diagrama de Contenedores (C4 Nivel 2) - Plataforma BlockVoluntariado
 
 Person(student, "Estudiante Universitario", "Usuario móvil y visitante web")
