@@ -2385,6 +2385,51 @@ A continuación se consolida la matriz de cumplimiento funcional y técnico veri
 * *Espacio reservado 4.2.3.6-B:* Capturas de la aplicación **Flutter/iOS** ejecutándose en dispositivo físico / simulador (Cupertino Flat UI, detalle con mapa OSM, certificado QR y notificaciones).
 * *Espacio reservado 4.2.3.6-C:* Captura vigente de la **Landing Page** publicada en GitHub Pages (`https://upc-pre-202620-1acc0238-4945-bv.github.io/BlockVoluntariado-website/`) y enlace al video de navegación del producto final.
 
+<br>
+
+**Android (dispositivo físico):**
+
+<br>
+Exploración con mapa OpenStreetMap. Catálogo de voluntariados con el mapa abierto y los marcadores de cada convocatoria en Lima.<br><br><img src="assets/navigation-android/Mapa.jpg" height=500><br><br>
+Filtro por cercanía y distrito. Resultados filtrados con GPS ("Near me") y por distrito, con la distancia calculada hasta cada actividad.<br><br><img src="assets/navigation-android/FiltroXCercania.jpeg" height=500><br><br>
+Detalle de convocatoria y postulación. Información de la actividad (organización, horario, ubicación, vacantes) con el botón de postular o cancelar.<br><img src="assets/navigation-android/DetalleConvocatoria1.jpeg" height=500> <img src="assets/navigation-android/DetalleConvocatoria2.jpeg" height=500> <img src="assets/navigation-android/DetalleConvocatoria3.jpeg" height=500><br><br>
+Escáner QR en vivo. Lectura de un código con la cámara (CameraX + ML Kit) para registrar o verificar la asistencia.<br><br><img src="assets/navigation-android/EscanerQr.jpeg" height=500><br><br>
+
+Certificado digital verificable. Pantalla de certificado con el hash SHA-256 y el resultado de la verificación de firma HMAC-SHA256.<br><img src="assets/navigation-android/CertificadoDigital.jpeg" height=500><br><br>
+
+Notificaciones y perfil. Centro de notificaciones (campana) y perfil del usuario, ya sea estudiante u ONG.<br><br><img src="assets/navigation-android/Notifiaciones.jpeg" height=500> <img src="assets/navigation-android/Perfil.jpeg" height=500><br><br>
+
+**Flutter / iOS:**<br>
+
+Pantalla Explorar. Muestra la lista de voluntariados disponibles. Usa un diseño plano de iPhone, sin emojis y con textos en inglés.<br><br><img src="assets/navigation-ios/Explorar.jpeg" height=500><br><br>
+
+Proyectos o perfil. Muestra los proyectos de la ONG o el perfil del voluntario, organizados en listas simples al estilo iOS.<br><br><img src="assets/navigation-ios/Perfil1.jpeg" height=500> <img src="assets/navigation-ios/Perfil2.jpeg" height=500> <img src="assets/navigation-ios/GestionProyectos.jpeg" height=500><br><br>
+
+Certificado y notificaciones. Muestra el certificado con su código QR verificado y la bandeja de avisos del usuario.<br><br><img src="assets/navigation-ios/Notificaciones.jpeg" height=500>
+ <img src="assets/navigation-ios/CertificadoQr.jpeg" height=500><br><br>
+
+ 
+**Landing Page**<br>
+
+Landing Page en escritorio. Muestra la página web publicada, con iconos en lugar de emojis y los espacios para los videos del producto y del equipo.<br><br><img src="assets/navigation-landing/LandingPc.jpeg" height=500><br><br>
+
+Landing Page en móvil. Muestra la misma página adaptada al celular, con su menú y la sección de videos.<br><br><img src="assets/navigation-landing/LandingMobile.jpeg" height=500><br><br>
+
+
+#### Videos de navegación del producto
+
+A continuación se presentan los videos que muestran los principales flujos de navegación de BlockVoluntariado en cada aplicación, junto con la Landing Page, ejecutados en dispositivo.
+
+<div align="center">
+
+| Aplicación | Flujos mostrados | Duración | Enlace |
+|:---:|---|:---:|:---:|
+| **Android** (Kotlin / Jetpack Compose) | Registro e inicio de sesión, exploración con mapa y GPS, postulación, asistencia con QR, certificado y notificaciones | [4:46] | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241e107_upc_edu_pe/IQDSZ_DRzgw_QKdCRGxoWOIDAcolju-DjZ1rz_e-x2rboJ0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=GbQLPC) |
+| **Flutter / iOS** (Cupertino) | Registro e inicio de sesión, exploración, detalle con mapa, perfil o proyectos, certificado y notificaciones | [4:49] | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241e107_upc_edu_pe/IQDC37epYd0QRbnFJ7-8xzfYAfC59Ryxs_g7BGW4taKSirI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=y7NUwp) |
+
+</div>
+
+
 ##### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
 El backend **BlockVoluntariado Platform** se encuentra desplegado y operativo públicamente en **Render**, con especificación OpenAPI 3.1.0 verificada en línea (`49` rutas de endpoints en `/v3/api-docs`):
