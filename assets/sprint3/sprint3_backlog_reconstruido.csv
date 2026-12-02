@@ -1,0 +1,16 @@
+﻿Task ID,Plataforma,Tarea,Responsable (referencial),Commit (captura),SP orientativos,Estado documental,Nota de procedencia
+BV-S3-A01,Android,UI más fiel a Figma,Diego Cabrejos,27f56ca,3,Completado — commit,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-A02,Android,"BASE_URL, Room3 y REST",Sebastian Tavara,7990c8e,5,Completado — commit,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-A03,Android,"GPS, OSM, Nominatim y QR",Ghorghet Tuncar,86d7052,5,Completado — commit,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-A04,Android,"Flat UI, i18n y términos",MOTOX-bot / Sebastian,a7ada49,3,Completado — commit,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-A05,Android,"Tests mapper, GPS, QR, certificados",Sebastian Tavara,059fca3,2,Completado — commit,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-I01,iOS,Pantalla Discovery,Ghorghet Tuncar,bc6c3f8,2,Completado — commit,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-I02,iOS,"ApiConfig, AppSettings, sqflite",Sebastian Tavara,be61317,3,Completado — commit,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-I03,iOS,"REST, sqflite, GPS, QR parser",Ghorghet Tuncar,718d03e,5,Completado — commit,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-I04,iOS,"Cupertino Flat UI, camera QR, OSM",MOTOX-bot / Sebastian,dc95f9d,3,Completado — commit,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-I05,iOS,Unit y widget tests,Sebastian Tavara,1c67b90,2,Completado — commit,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-V01,Ambas,Ejecución de pruebas y reportes,Equipo,,3,Por hacer — evidencia,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-V02,Ambas,Firebase y dispositivos físicos,Equipo,,5,Por hacer — evidencia,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-V03,Backend,Swagger público y HTTP reales,Sebastian + equipo,,3,Por hacer — evidencia,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-V04,Ambas,Videos y entrevistas finales,Equipo,,5,Por hacer — evidencia,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
+BV-S3-V05,Ambas,Comparativa Figma / i18n / a11y,Diego + Ghorghet,,3,En revisión — evidencia,Reconstrucción preparada el 01/12/2026; no equivale a acta o tablero de trabajo histórico
