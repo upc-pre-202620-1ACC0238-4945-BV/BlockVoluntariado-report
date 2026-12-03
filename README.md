@@ -2661,8 +2661,8 @@ Se define la matriz de registro de pruebas con usuarios para ambos segmentos obj
 
 | N | Datos |Descripción |Imagen referencial
 |--|--|--|--|
-|1  | Nombre: Carolina <br>Apellido: Lopez <br>Edad: 40 <br> | Carolina Lopez tiene el cargo de RRHH en una ONG, opina que le parece intuitiva la aplicacion sin embargo se tarda mucho en cambiar entre vistas | <img src="assets/entrevistasValidacion/EntrevistaCarolina.jpeg">
-|2  | Nombre: Orlando <br>Apellido: Trinidad <br>Edad: 42  | Orlando Trinidad tiene el cargo de Recepcion de voluntarios, opina que la aplicacion android es interesante sin embargo le gustaria que haya mas atributos al crear una nueva convocatoria  | <img src="assets/entrevistasValidacion/EntrevistaOrlando.jpeg">
+|1  | Nombre: Carolina <br>Apellido: Lopez <br>Edad: 40 <br> | Carolina Lopez tiene el cargo de RRHH en una ONG, opina que le parece intuitiva la aplicacion sin embargo se tarda mucho en cambiar entre vistas | <img src="assets/entrevistasValidacion/EntrevistaCarolina.png">
+|2  | Nombre: Orlando <br>Apellido: Trinidad <br>Edad: 42  | Orlando Trinidad tiene el cargo de Recepcion de voluntarios, opina que la aplicacion android es interesante sin embargo le gustaria que haya mas atributos al crear una nueva convocatoria  | <img src="assets/entrevistasValidacion/EntrevistaOrlando.png">
 
 
 #### 4.3.3. Evaluaciones Heurísticas
