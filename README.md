@@ -2664,6 +2664,7 @@ Se define la matriz de registro de pruebas con usuarios para ambos segmentos obj
 |1  | Nombre: Carolina <br>Apellido: Lopez <br>Edad: 40 <br> | Carolina Lopez tiene el cargo de RRHH en una ONG, opina que le parece intuitiva la aplicacion sin embargo se tarda mucho en cambiar entre vistas | <img src="assets/entrevistasValidacion/EntrevistaCarolina.png">
 |2  | Nombre: Orlando <br>Apellido: Trinidad <br>Edad: 42  | Orlando Trinidad tiene el cargo de Recepcion de voluntarios, opina que la aplicacion android es interesante sin embargo le gustaria que haya mas atributos al crear una nueva convocatoria  | <img src="assets/entrevistasValidacion/EntrevistaOrlando.png">
 
+**Enlace de Validation Interviews:** https://drive.google.com/file/d/1OU2mPlzIQevEGM8IndTwCzv2tyyyRE-r/view?usp=sharing
 
 #### 4.3.3. Evaluaciones Heurísticas
 
@@ -2731,25 +2732,27 @@ El desarrollo iterativo de **BlockVoluntariado** hasta el cierre del **Trabajo F
 
 En esta sección se documentará la evaluación de la aplicación con usuarios reales de ambos segmentos objetivo (estudiantes universitarios y coordinadores de ONG), distribuida mediante **Firebase App Distribution** y evaluada siguiendo el formato heurístico de usabilidad, arquitectura de información y diseño inclusivo (**Anexo E de la rúbrica**).
 
-* **Nomenclatura requerida:**
-* **Enlace en OneDrive del curso:**
-* **Captura representativa y resumen de sesiones:**
+IOS
+* **Nomenclatura requerida:** upc-pre-202620-1acc0238-4945-blockvoluntariado-productnavigationIos-tb2
+* **Enlace en OneDrive del curso:** <a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241e107_upc_edu_pe/IQDC37epYd0QRbnFJ7-8xzfYAfC59Ryxs_g7BGW4taKSirI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=y7NUwp">App Validation IOS</a> 
+
+Android
+* **Nomenclatura requerida:** upc-pre-202620-1acc0238-4945-blockvoluntariado-productnavigationAndroid-tb2
+* **Enlace en OneDrive del curso:** <a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241e107_upc_edu_pe/IQDSZ_DRzgw_QKdCRGxoWOIDAcolju-DjZ1rz_e-x2rboJ0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=GbQLPC">App Validation Android</a>
 
 # Video About the product
 
 Video promocional y demostrativo dirigido a visitantes de la Landing Page y usuarios de BlockVoluntariado, resumiendo el modelo de negocio, los flujos en Android e iOS/Flutter (búsqueda GPS con OpenStreetMap, postulación, control de asistencia QR y verificación HMAC-SHA256) y testimonios de validación.
 
-* **Nomenclatura requerida:**
-* **Enlace en OneDrive del curso:**
-* **Captura representativa y resumen de sesiones:**
+* **Nomenclatura requerida:** upc-pre-202602-1acc0238-4945-BlockVoluntariado-about-the-product-tb2
+* **Enlace en OneDrive del curso:** https://drive.google.com/file/d/1_zrEs89i5xCpZndVqD95Lt_lMzF3yHGI/view?usp=sharing
 
 # Video About the team
 
 Video de retrospectiva del equipo **BlockVoluntariado** donde los integrantes presentan ante cámara su testimonio sobre las actividades ejecutadas, el logro del **ABET - EAC - Student Outcome 7**, el trabajo colaborativo con GitFlow y el liderazgo técnico ejercido durante el ciclo.
 
-* **Nomenclatura requerida:**
-* **Enlace en OneDrive del curso:**
-* **Captura representativa y resumen de sesiones:**
+* **Nomenclatura requerida:** upc-pre-202602-1acc0238-4945-BlockVoluntariado-about-the-team-tb2
+* **Enlace en OneDrive del curso:** https://drive.google.com/file/d/1d6qnlOP9PVcVnMMexgfgxJC3GmWAEPtc/view?usp=sharing
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
