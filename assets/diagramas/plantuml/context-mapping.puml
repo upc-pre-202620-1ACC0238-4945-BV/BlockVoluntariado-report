@@ -1,0 +1,50 @@
+@startuml
+title BlockVoluntariado Context Map (Bounded Contexts Reales)
+
+package "BlockVoluntariado Context Map" {
+    [Identity & Access Management\n(IAM)] as IAM
+    [Volunteer Management\n(Volunteers)] as VOL
+    [Organization Management\n(Organizations)] as ORG
+    [Volunteering Management Core\n(Volunteering)] as CORE
+    [Application Management\n(Applications)] as APP
+    [Participation Management\n(Participation)] as PART
+    [Recognition & Evaluation\n(Recognition)] as REC
+    [Communication & Notifications\n(Notifications)] as NOTIF
+}
+
+cloud "OpenStreetMap &\nNominatim API" as OSM
+
+IAM --> CORE : [U, OHS/PL] -> [D]
+IAM --> APP : [U, OHS/PL] -> [D]
+IAM --> VOL : [U, OHS/PL] -> [D]
+IAM --> ORG : [U, OHS/PL] -> [D]
+IAM --> PART : [U, OHS/PL] -> [D]
+IAM --> REC : [U, OHS/PL] -> [D]
+IAM --> NOTIF : [U, OHS/PL] -> [D]
+
+ORG --> CORE : [U] C/S -> [D]\n(OrganizationsContextFacade)
+CORE --> APP : [U] C/S -> [D]\n(VolunteeringContextFacade:\nreserva/libera vacantes)
+APP --> PART : [U] C/S -> [D]\n(sincroniza aceptados al iniciar)
+VOL --> PART : [U] ACL -> [D]\n(VolunteersContextFacade)
+VOL --> REC : [U] ACL -> [D]\n(resuelve nombres/DNI/horas)
+PART --> REC : [U] C/S -> [D]\n(exige asistencia completada)
+
+CORE ..> NOTIF : Pub/Sub / Facade\n(Convocatoria publicada)
+APP ..> NOTIF : Facade\n(Postulación enviada/aceptada/rechazada)
+PART ..> NOTIF : Facade\n(Actividad iniciada/finalizada)
+REC ..> NOTIF : Facade\n(Certificado emitido/Evaluación)
+
+CORE --> OSM : [D, ACL] -> [U]\n(Geocodificación lat/lng)
+
+note right of IAM
+  Open Host Service / Published Language:
+  Expone JWT Bearer y Roles
+  (ROLE_STUDENT, ROLE_ORGANIZATION)
+end note
+
+note bottom of REC
+  Customer / Supplier:
+  Valida asistencia completada en Participation
+  antes de firmar certificados con SHA-256 + HMAC-SHA256
+end note
+@enduml
