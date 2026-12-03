@@ -8,7 +8,7 @@ Carrera de Ingeniería de Software<br><br>
 <strong>1ACC0238</strong><br>
 <strong>Aplicaciones para Dispositivos Móviles</strong><br>
 <strong>NRC</strong> <strong>4945</strong><br>
-<strong>Informe del Trabajo Final (TB2)</strong><br>
+<strong>Informe de Trabajo Final (TB2)</strong><br>
 Docente<br>
 <strong>Jorge Luis Mayta Guillermo</strong><br>
 Equipo<br>
@@ -51,7 +51,8 @@ Proyecto<br>
 ## Registro de Versiones del Informe
 | Versión | Fecha | Autor(es) | Descripción de Modificación |
 | :---: | :---: | :--- | :--- |
-| **3.1** | 02/12/2026 | Todos los integrantes | **Cierre Técnico Final TB2:** Actualización de despliegue productivo a **Render (Docker)** y **Aiven for MySQL (SSL)** (`https://blockvoluntariado-api.onrender.com`); documentación de workflows CI/CD con **Firebase App Distribution** para Android y Flutter/iOS; incorporación de nuevas funcionalidades de backend (perfil ONG, DNI de estudiante, reserva/liberación de vacantes, cancelación, notificaciones automáticas, evaluaciones), Android e iOS (centro de notificaciones con polling y alertas `.ogg`/`.caf`, gestión de proyectos ONG, distritos del Perú, cálculo de horas); actualización de resultados reales ejecutados (`18` tests Backend, `19` tests Android); ampliación de Análisis Competitivo (`2.1.1`), Arquitectura de Información (`3.1.2`), fuentes Q1/Q2 clasificadas según Anexo G, diagramas PlantUML y correcciones del Anexo F. |
+| **3.2** | 02/12/2026 | Todos los integrantes | **Auditoría Integral de Consistencia TB2:** Alineación transversal entre el código fuente real (Backend Spring Boot `4.0.6`, Android Kotlin/Room3, Flutter/iOS Cupertino/`sqflite` y Landing Page `index.html`/`js/i18n.js`) y el informe; cierre estricto de alcance en `ROLE_STUDENT` y `ROLE_ORGANIZATION` (retirando `ROLE_ADMIN` y empresas); reconstrucción de las 50 User Stories implementadas (`HU01`–`HU50`), Technical Stories (`TS01`–`TS05`), Spike Stories (`SPK01`–`SPK03`) y Product Backlog priorizado con asignación de Sprints; sincronización de contratos OpenAPI (`49` rutas / `57` operaciones HTTP), commits reales de Sprint 1–3, esquemas de persistencia (`13` tablas MySQL + `Room3` + `sqflite`) y numeración secuencial de figuras. |
+| **3.1** | 02/12/2026 | Todos los integrantes | **Cierre Técnico Final TB2:** Actualización de despliegue productivo a **Render (Docker)** y **Aiven for MySQL (SSL)** (`https://blockvoluntariado-api.onrender.com`); documentación de workflows CI/CD con **Firebase App Distribution** para Android y Flutter/iOS; incorporación de nuevas funcionalidades de backend (perfil ONG, DNI de estudiante, reserva/liberación de vacantes, cancelación, notificaciones automáticas, evaluaciones), Android e iOS (centro de notificaciones con polling y alertas `.ogg`/`.caf`, gestión de proyectos ONG, distritos del Perú, cálculo de horas); actualización de resultados reales ejecutados (`18` tests Backend, `19` tests Android, `20` tests Flutter/iOS); ampliación de Análisis Competitivo (`2.1.1`), Arquitectura de Información (`3.1.2`), fuentes Q1/Q2 clasificadas según Anexo G, diagramas PlantUML y correcciones del Anexo F. |
 | **3.0** | 01/12/2026 | Todos los integrantes | **Entrega Oficial Trabajo Final (TB2):** Levantamiento integral de las 15 observaciones de AV2; integración de almacenamiento local (`Room3` en Android y `sqflite` en Flutter), recursos del dispositivo (GPS + Cámara QR con ML Kit y ZXing), mapas OpenStreetMap + Nominatim, firma HMAC-SHA256 en certificados, pruebas automatizadas en Backend (17 JUnit5 + Cucumber BDD) y Android (13 JUnit4), Flat UI sin emojis, i18n `en_US` por defecto, Términos ACM/IEEE y CIP, Sprint 3 y Team Performance Report. |
 | **2.1** | 07/11/2026 | Todos los integrantes | **Entrega Avance 2 (AV2):** Incorporación de incrementos iniciales del Sprint 2 en Flutter/iOS, seguimiento de trazabilidad y registro preliminar de evidencias de repositorio. |
 | **2.0** | 09/10/2026 | Todos los integrantes | **Entrega Oficial Trabajo Parcial (TB1):** Orden alfabético de carátula; reestructuración formal del Student Outcome 7; Bounded Context Canvases; Domain Message Flow Modelling; Context Mapping; diagramas C4; normalización de títulos UI/UX y evidencias del Sprint 1. |
@@ -100,7 +101,7 @@ A lo largo de todo el ciclo hasta el Trabajo Final (TB2), el equipo consolidó c
     - [2.3.5. Big Picture EventStorming](#235-big-picture-eventstorming)
     - [2.3.6. Ubiquitous Language](#236-ubiquitous-language)
   - [2.4. Requirements specification](#24-requirements-specification)
-    - [2.4.1. User Stories](#241-user-stories)
+    - [2.4.1. User Stories, Technical Stories & Spike Stories](#241-user-stories-technical-stories--spike-stories)
     - [2.4.2. Impact Mapping](#242-impact-mapping)
     - [2.4.3. Product Backlog](#243-product-backlog)
   - [2.5. Strategic-Level Domain-Driven Design](#25-strategic-level-domain-driven-design)
@@ -197,12 +198,12 @@ En el siguiente cuadro se describen las acciones realizadas y enunciados de conc
   * **R (Relevante):** Acreditar formalmente competencias de desarrollo móvil moderno vigentes ante la industria global.
   * **T (Temporal):** En un plazo de 6 meses tras culminar los estudios universitarios.
 * **Objetivo SMART 2 (Impacto en Experiencia de Usuario y Calidad Móvil):**
-  * **Declaración:** Diseñar y publicar en Google Play Store una aplicación móvil nativa con impacto social o educativo que alcance una valoración promedio mínima de **4.5 estrellas** (con al menos 150 reseñas de usuarios) y una tasa de retención a 30 días superior al **25%**, dentro de los primeros **10 meses posteriores al lanzamiento**.
+  * **Declaración:** Diseñar y publicar en Google Play Store tras la culminación de la etapa universitaria una aplicación móvil nativa con impacto social o educativo que alcance una valoración promedio mínima de **4.5 estrellas** (con al menos 150 reseñas de usuarios) y una tasa de retención a 30 días superior al **25%**, dentro de los primeros **10 meses posteriores al lanzamiento**.
   * **S (Específico):** Desarrollar y lanzar al mercado una app móvil intuitiva, accesible y de alta usabilidad.
   * **M (Medible):** Mantener $\ge 4.5$ estrellas y tasa de retención D30 $\ge 25\%$.
   * **A (Alcanzable):** Aplicando procesos rigurosos de Lean UX y arquitectura reactiva libre de bloqueos de interfaz.
   * **R (Relevante):** Demostrar la capacidad de alinear el valor percibido por el usuario final con ingeniería móvil de primer nivel.
-  * **T (Temporal):** Dentro de los primeros 10 meses posteriores al lanzamiento.
+  * **T (Temporal):** Dentro de los primeros 10 meses posteriores al egreso universitario y lanzamiento público.
 
 ### 2. Tavara Correa, Sebastian Oswaldo
 * **Objetivo SMART 1 (Certificación Cloud & Arquitectura):**
@@ -243,24 +244,24 @@ En el siguiente cuadro se describen las acciones realizadas y enunciados de conc
 ## 1.1. Startup Profile
 ### 1.1.1. Descripción de la Startup
 
-Es una plataforma en donde los ciudadanos puedan tener la oportunidad de participar en un voluntariado, estos voluntarios son ofrecidos por ONG 's, instituciones o empresas. El objetivo de esta plataforma es facilitar el acceso a voluntariados.
+Es una plataforma móvil y backend en la que estudiantes universitarios tienen la oportunidad de descubrir y participar en actividades de voluntariado publicadas directamente por ONG y fundaciones sociales verificables dentro del sistema. El objetivo principal de la plataforma es centralizar, agilizar y transparentar el acceso a oportunidades de impacto social y su certificación.
 
 ### 1.1.2. Perfiles de integrantes del equipo
 
 | **Nombre Completo del integrante**    |   **Descripcion de la carrera**                                   | **Fotografia**                                                         | **Conocimientos y habilidades**
 | :------------------------------------ |:-----------------------------------------------------------------|:-----------------------------------------------------------------------|:------------------------------------ |
-| Cabrejos Chocco, Diego Alexander      | Ingeniería de Software Universidad Peruana de Ciencias Aplicadas | <img src="assets/md-images-chapter1/diego-cabrejos.jpeg">               | Soy Diego Alexander Cabrejos Chocco estudiante de la carrera de ingeniería de software, actualmente cursando el 6to ciclo, soy una persona sociable, creativa, que trabaja bien en equipo y busco que todo el equipo participe en las actividades activamente. Me adapto rapidamente a la modalidad de trabajo. Mi meta es poder crear y desarrollar proyectos tecnologicos que tenga un impacto positivo y que sea entretenido. Lo mas interesante de la Software es que cada vez se va expandiendo, y las opciones para poder desarrollar algun proyecto por mas interesante o loco que paresca el tema, no es impedimento para desarrollar lo que desees. (claro que siempre siguiendo el tema legal)
-| Tavara Correa, Sebastian Oswaldo      | Ingeniería de Software Universidad Peruana de Ciencias Aplicadas | <img src="assets/md-images-chapter1/sebastian-tavara.jpeg"> | Soy Sebastian Oswaldo Tavara Correa estudiante de la carrera de ingeniería de software, actualmente cursando el 6to ciclo, me considero una persona estudiosa y muy colaborativa al trabajar en grupo. Me adapto rápidamente a cualquier entorno. Me interesa desarrollar soluciones tecnológicas que tengan un impacto positivo. Creo que el desarrollo de software no debe limitarse en buscar la mayor funcionalidad, sino que también en generar bienestar en la sociedad.
-| Tuncar Vila, Ghorghet Saul      | Ingeniería de Software Universidad Peruana de Ciencias Aplicadas | <img src="assets/md-images-chapter1/ghorghet-tuncar.png">               | Soy Ghorghet Saul Tuncar Vila, estudiante de 6to ciclo de Ingeniería de Software. Cuento con una base sólida en el desarrollo de algoritmos en C++, la creación de interfaces web interactivas mediante HTML, CSS y JavaScript, y el dominio de bases de datos relacionales (MySQL) y no relacionales (MongoDB). Me apasiona transformar problemas complejos en soluciones de software eficientes, escalables y con una gestión de datos versátil. Mi enfoque combina la rigurosidad técnica con habilidades blandas como la proactividad y la empatía, lo que me permite integrarme fácilmente en equipos colaborativos bajo metodologías ágiles.
+| Cabrejos Chocco, Diego Alexander      | Ingeniería de Software Universidad Peruana de Ciencias Aplicadas | <img src="assets/md-images-chapter1/diego-cabrejos.jpeg">               | Soy Diego Alexander Cabrejos Chocco estudiante de la carrera de ingeniería de software, actualmente cursando el 6to ciclo, soy una persona sociable, creativa, que trabaja bien en equipo y busco que todo el equipo participe en las actividades activamente. Me adapto rápidamente a la modalidad de trabajo. Mi meta es poder crear y desarrollar proyectos tecnológicos que tengan un impacto positivo y que sean entretenidos. Lo más interesante de la carrera de Software es que cada vez se va expandiendo, y las opciones para poder desarrollar algún proyecto, por más interesante o retador que parezca el tema, permiten innovar dentro del marco legal.
+| Tavara Correa, Sebastian Oswaldo      | Ingeniería de Software Universidad Peruana de Ciencias Aplicadas | <img src="assets/md-images-chapter1/sebastian-tavara.jpeg"> | Soy Sebastian Oswaldo Tavara Correa estudiante de la carrera de ingeniería de software, actualmente cursando el 6to ciclo, me considero una persona estudiosa y muy colaborativa al trabajar en grupo. Me adapto rápidamente a cualquier entorno. Me interesa desarrollar soluciones tecnológicas que tengan un impacto positivo. Creo que el desarrollo de software no debe limitarse a buscar la mayor funcionalidad, sino también a generar bienestar en la sociedad.
+| Tuncar Vila, Ghorghet Saul      | Ingeniería de Software Universidad Peruana de Ciencias Aplicadas | <img src="assets/md-images-chapter1/ghorghet-tuncar.png">               | Soy Ghorghet Saul Tuncar Vila, estudiante de 6to ciclo de Ingeniería de Software. Cuento con una base sólida en el desarrollo de algoritmos en C++, la creación de interfaces web interactivas mediante HTML, CSS y JavaScript, y el dominio de bases de datos relacionales (MySQL) y no relacionales (MongoDB). Me apasiona transformar problemas complejos en soluciones de software eficientes, escalables y con una gestión de datos versátil. Mi enfoque combina la rigurosidad técnica con habilidades blandas como la proactividad y la empatía, lo que me permite integrarme fácilmente en equipos colaborativos bajo marcos de trabajo ágiles.
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
 ## 1.2. Solution Profile
 ### 1.2.1. Antecedentes y problemática
 
-Según el Programa de los Voluntarios de las Naciones Unidas (VNU, 2022), la digitalización ha transformado las vías de compromiso, creando nuevos modelos de colaboración. A pesar de este avance tecnológico, muchas Organizaciones No Gubernamentales (ONG) y empresas con programas de responsabilidad social en América Latina aún dependen de canales de difusión fragmentados, como grupos de redes sociales no especializados o redes de contactos personales (CEPAL, 2021). Esto genera un ecosistema ineficiente donde las organizaciones invierten demasiados recursos en reclutamiento y los estudiantes universitarios no encuentran oportunidades confiables que se ajusten a su formación o tiempos. Aunque los estudiantes tienen una alta disposición para participar con el fin de aportar a la sociedad, ganar experiencia práctica y desarrollar habilidades blandas, se enfrentan a barreras estructurales:
+Según el Programa de los Voluntarios de las Naciones Unidas (VNU, 2022), la digitalización ha transformado las vías de compromiso, creando nuevos modelos de colaboración. A pesar de este avance tecnológico, muchas Organizaciones No Gubernamentales (ONG) y fundaciones sociales en América Latina aún dependen de canales de difusión fragmentados, como grupos de redes sociales no especializados o redes de contactos personales (CEPAL, 2021). Esto genera un ecosistema ineficiente donde las organizaciones invierten demasiados recursos en reclutamiento y los estudiantes universitarios no encuentran oportunidades confiables que se ajusten a su formación o tiempos. Aunque los estudiantes tienen una alta disposición para participar con el fin de aportar a la sociedad, ganar experiencia práctica y desarrollar habilidades blandas, se enfrentan a barreras estructurales:
 
-Falta de centralización: No existe una plataforma unificada y de fácil acceso desde dispositivos móviles que consolide las convocatorias formales de ONG y empresas.
+Falta de centralización: No existe una plataforma unificada y de fácil acceso desde dispositivos móviles que consolide las convocatorias formales de ONG y fundaciones sociales.
 
 Gestión de tiempos y reconocimiento: Los estudiantes tienen horarios académicos rígidos y necesitan que sus horas de voluntariado sean certificadas formalmente para sus currículums o créditos universitarios. Actualmente, el proceso de seguimiento de horas y emisión de constancias es manual, burocrático y propenso a errores (VNU, 2022). Estudios recientes en plataformas de voluntariado digital destacan que la coordinación descentralizada dificulta la trazabilidad, la asignación oportuna de voluntarios y la retención en campañas sociales (Sha et al., 2025). Asimismo, investigaciones sobre adopción tecnológica en voluntariado evidencian que la facilidad de uso percibida, la autoeficacia y la reducción de barreras digitales inciden directamente en la intención de participación sostenida a través de plataformas móviles (Sui et al., 2025).
 
@@ -268,24 +269,24 @@ Gestión de tiempos y reconocimiento: Los estudiantes tienen horarios académico
 
 #### 1.2.2.1. Lean UX Problem Statements
 
-La problemática fue detectada en el sector de voluntarios, nos enfocaremos principalmente en estudiantes universitarios que buscan voluntariados de forma manual por redes sociales o paneles publicitarios y ONGs que realizan convocatorias de voluntariados, nuestro enfoque inicial serán estudiantes universitarios que necesitan créditos extracurriculares para graduarse de la universidad y no cuentan con una aplicación que facilite la búsqueda de voluntarios basándose a sus preferencias y nesecidades, block voluntariado es una aplicación móvil donde después de registrarte podrás filtrar un voluntariado según tus preferencias y matricularte. Sabremos que tendremos éxito cuando veamos que el 50% de los estudiantes registrados logren matricularse en la aplicación en la primera semana de uso.
+La problemática fue detectada en el sector de voluntarios, enfocándonos en estudiantes universitarios que buscan voluntariados de forma manual por redes sociales o paneles publicitarios y en ONG o fundaciones sociales que realizan convocatorias de voluntariado. Nuestro enfoque inicial son estudiantes universitarios que necesitan créditos extracurriculares para graduarse y no cuentan con una aplicación que facilite la búsqueda de voluntariados basándose en sus preferencias y necesidades. BlockVoluntariado es una aplicación móvil donde, después de registrarse, el estudiante puede filtrar una convocatoria según su causa, distrito y duración para postular directamente. Sabremos que tendremos éxito cuando veamos que el 50 % de los estudiantes registrados logren postular en la aplicación durante la primera semana de uso.
 
 #### 1.2.2.2. Lean UX Assumptions
 - Los jóvenes universitarios están interesados en realizar microvoluntariados.
-- Los voluntarios valoran que su participación sea reconocida mediante certificados digitales, créditos sociales o mecanismos equivalentes.
+- Los voluntarios valoran que su participación sea reconocida mediante certificados digitales verificables, niveles de avance e insignias.
 - Las ONG confían más en una plataforma especializada y organizada que en convocatorias abiertas publicadas únicamente en redes sociales.
-- Las organizaciones necesitan medir la participación social de sus miembros para realizar seguimiento, generar reportes y demostrar el impacto de sus actividades.
-- Las ONG podrían estar dispuestas a contratar servicios adicionales de la plataforma si estos reducen el costo y esfuerzo de gestión de voluntarios.
-- Los usuarios continuarán utilizando la plataforma si obtienen beneficios emocionales, como el sentido de pertenencia y ayuda social, y beneficios tangibles, como certificados o reconocimientos.
+- Las organizaciones necesitan medir la participación social de sus miembros para realizar seguimiento, controlar asistencia y demostrar el impacto de sus actividades.
+- Las ONG podrían estar dispuestas a adoptar módulos institucionales avanzados en etapas posteriores si estos reducen el costo y esfuerzo de gestión de voluntarios.
+- Los usuarios continuarán utilizando la plataforma si obtienen beneficios emocionales, como el sentido de pertenencia y ayuda social, y beneficios tangibles, como certificados digitales o insignias.
 
 #### 1.2.2.3. Lean UX Hypothesis Statements
 - Creemos que la aplicación incrementará la cantidad de personas interesadas en participar como voluntarios. Sabremos que hemos tenido éxito cuando observemos un crecimiento de al menos 25 % en los voluntarios registrados respecto al trimestre anterior. Esto se medirá mediante las estadísticas de registro y participación de la plataforma.
 - Creemos que las ONG publicarán más convocatorias si encuentran una comunidad de estudiantes correctamente registrados y con perfiles completos. Sabremos que esto es cierto cuando aumente de forma sostenida la cantidad de organizaciones activas y convocatorias publicadas.
-- Creemos que los jóvenes participarán más si encuentran voluntariados que se ajusten a su disponibilidad. Sabremos que logramos el objetivo cuando una parte importante de las postulaciones utilice los filtros de tiempo y duración. Esto se medirá mediante métricas de interacción y registros de búsqueda.
+- Creemos que los jóvenes participarán más si encuentran voluntariados que se ajusten a su disponibilidad. Sabremos que logramos el objetivo cuando una parte importante de las postulaciones utilice los filtros de causa, distrito y duración. Esto se medirá mediante métricas de interacción y registros de búsqueda.
 - Creemos que una interfaz fácil e intuitiva motivará a los voluntarios a utilizar con mayor frecuencia la aplicación. Sabremos que esto es cierto cuando la mayoría de usuarios califique la experiencia como “fácil” o “muy fácil” en las evaluaciones de usabilidad.
-- Creemos que trabajar con ONG reconocidas aumentará la confianza de los voluntarios. Sabremos que hemos tenido éxito cuando una proporción relevante de los usuarios participe en oportunidades publicadas por organizaciones aliadas.
-- Creemos que clasificar los voluntariados por categorías, ubicación, duración y otros criterios ayudará a los usuarios a encontrar oportunidades adecuadas. Lo mediremos mediante el uso de filtros y categorías en las búsquedas.
-- Creemos que entregar insignias, puntos o certificados por completar correctamente un voluntariado aumentará la motivación y la responsabilidad de los usuarios. Lo mediremos mediante la cantidad de logros obtenidos y reclamados después de finalizar una actividad.
+- Creemos que trabajar con ONG reconocidas aumentará la confianza de los voluntarios. Sabremos que hemos tenido éxito cuando una proporción relevante de los usuarios participe en oportunidades publicadas por organizaciones registradas.
+- Creemos que clasificar los voluntariados por causa, distrito, ubicación geográfica y duración ayudará a los usuarios a encontrar oportunidades adecuadas. Lo mediremos mediante el uso de filtros y categorías en las búsquedas.
+- Creemos que entregar insignias, niveles de progreso o certificados digitales verificables por completar correctamente un voluntariado aumentará la motivación y la responsabilidad de los usuarios. Lo mediremos mediante la cantidad de logros obtenidos y constancias emitidas tras finalizar una actividad.
 
 #### 1.2.2.4. Lean UX Canvas
 El Lean UX Canvas de BlockVoluntariado resume el problema de negocio, los usuarios, los resultados esperados y las principales hipótesis de la solución.
@@ -306,10 +307,10 @@ El Lean UX Canvas de BlockVoluntariado resume el problema de negocio, los usuari
 - Las ONG podrán publicar convocatorias y gestionar postulantes desde un mismo espacio, mejorando el seguimiento y la confiabilidad del proceso.
 
 **Solutions.**
-- Aplicación móvil con listado de voluntariados y filtros por tiempo, ubicación, modalidad y categoría.
+- Aplicación móvil con listado de voluntariados y filtros por causa, distrito, ubicación geográfica y duración.
 - Herramientas para publicar y administrar convocatorias.
 - Gestión del historial y participación de los voluntarios.
-- Mecanismos de reconocimiento, como certificados, puntos o insignias.
+- Mecanismos de reconocimiento, como certificados digitales verificables, niveles e insignias.
 
 **Aprendizajes prioritarios.** Se necesita validar qué factores hacen que un voluntario abandone una actividad, en qué periodos existe mayor riesgo de inasistencia y qué elementos de la experiencia digital generan mayor motivación y confianza.
 
@@ -376,11 +377,11 @@ Nos enfrentamos a varios competidores de plataformas de voluntariado digital y p
 
 ### 2.1.2. Estrategias y tácticas frente a competidores
 
-BlockVoluntariado busca diferenciarse de competidores consolidados como Idealist, Hacesfalta, GoVolunteer y Catchafire mediante una propuesta enfocada en voluntariados flexibles y accesibles para jóvenes universitarios. Una de las principales tácticas consiste en facilitar la búsqueda de oportunidades según disponibilidad, ubicación, modalidad y tipo de causa, reduciendo el tiempo necesario para encontrar una actividad compatible con la rutina académica.
+BlockVoluntariado busca diferenciarse de competidores consolidados como Idealist, Hacesfalta, GoVolunteer y Catchafire mediante una propuesta enfocada en voluntariados flexibles y accesibles para jóvenes universitarios. Una de las principales tácticas consiste en facilitar la búsqueda de oportunidades según causa, distrito, proximidad geográfica (Haversine) y duración, reduciendo el tiempo necesario para encontrar una actividad compatible con la rutina académica.
 
-Como elemento adicional de diferenciación, la plataforma contempla mecanismos de reconocimiento como certificados digitales, puntos e insignias, que permiten hacer visible el esfuerzo de los voluntarios y reforzar su motivación. También se plantea mostrar el historial de participación y el impacto acumulado, de modo que el usuario pueda evidenciar su experiencia en futuras oportunidades académicas o profesionales.
+Como elemento adicional de diferenciación, la plataforma contempla mecanismos de reconocimiento como certificados digitales verificables (`SHA-256` + `HMAC-SHA256`), niveles de progreso e insignias, que permiten hacer visible el esfuerzo de los voluntarios y reforzar su motivación. También se plantea mostrar el historial de participación y el total de horas certificadas, de modo que el usuario pueda evidenciar su experiencia en futuras oportunidades académicas o profesionales.
 
-Otra estrategia importante es establecer alianzas con universidades, ONG y empresas. En el caso de las universidades, la plataforma puede facilitar el acceso de estudiantes a actividades que requieran horas de voluntariado o participación social. Para las ONG, BlockVoluntariado busca reducir la dependencia de canales dispersos como redes sociales, correos o grupos de mensajería, ofreciendo un espacio centralizado para publicar convocatorias y gestionar postulantes.
+Otra estrategia importante es establecer alianzas con universidades, ONG y fundaciones sociales. En el caso de las universidades, la plataforma puede facilitar el acceso de estudiantes a actividades que requieran horas de voluntariado o participación social. Para las ONG, BlockVoluntariado busca reducir la dependencia de canales dispersos como redes sociales, correos o grupos de mensajería, ofreciendo un espacio centralizado para publicar convocatorias y gestionar postulantes.
 
 Asimismo, se prioriza la cercanía con el usuario mediante notificaciones y opciones de búsqueda que permitan encontrar oportunidades relevantes de manera rápida. De esta forma, BlockVoluntariado busca competir no solo por la cantidad de convocatorias disponibles, sino también por ofrecer una experiencia organizada, sencilla y orientada a las necesidades específicas de los voluntarios y de las organizaciones sociales.
 
@@ -554,7 +555,7 @@ Este mapa representa a estudiantes que desean participar en actividades sociales
   <p><em>Figura 2.3.4.1. Mapa de empatía del segmento jóvenes universitarios. Elaboración propia a partir del análisis de entrevistas.</em></p>
 </div>
 
-Hallazgos para el diseño: se priorizan filtros de horario, ubicación, modalidad y tipo de causa; información clara de las organizaciones; un proceso de postulación sencillo; y un historial de participación con reconocimientos cuando corresponda. Estas necesidades se relacionan con las historias HU01–HU04, HU19, HU21 y HU24.
+Hallazgos para el diseño: se priorizan filtros por tipo de causa, búsqueda por distrito o palabra clave, cercanía geográfica por GPS y mapa abierto; información clara de las organizaciones con reseñas; un proceso de postulación sencillo; y un historial de participación con certificados verificables cuando corresponda. Estas necesidades se relacionan con las historias `HU01`–`HU04`, `HU19`, `HU21` y `HU24`.
 <div style="break-before: page; page-break-before: always;"></div>
 
 ### 2.3.4.2. Mapa de empatía: ONG y fundaciones sociales
@@ -564,7 +565,7 @@ Este mapa sintetiza los problemas de las organizaciones para convocar, seleccion
   <p><em>Figura 2.3.4.2. Mapa de empatía del segmento ONG y fundaciones sociales. Elaboración propia a partir del análisis de entrevistas.</em></p>
 </div>
 
-Hallazgos para el diseño: las organizaciones necesitan publicar y actualizar convocatorias, revisar postulantes, registrar asistencia y consultar indicadores de participación. Estas necesidades se relacionan con las historias HU35–HU42, HU44–HU45 y HU48–HU50.
+Hallazgos para el diseño: las organizaciones necesitan publicar y actualizar convocatorias, revisar postulantes, registrar asistencia en campo y supervisar el estado de vacantes y participantes de cada proyecto. Estas necesidades se relacionan con las historias `HU35`–`HU39`, `HU41`–`HU42`, `HU44`–`HU45` y `HU48`–`HU49`.
 Síntesis: ambos mapas respaldan una plataforma que conecta oportunidades con estudiantes y facilita la gestión de las organizaciones. Los hallazgos constituyen insumos para validar prioridades, no resultados de pruebas de usabilidad ni evidencia de funcionalidades ya implementadas.
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
@@ -572,13 +573,13 @@ Síntesis: ambos mapas respaldan una plataforma que conecta oportunidades con es
 ### 2.3.5. Big Picture EventStorming
 El **Big Picture EventStorming** es un taller de modelado colaborativo rápido y visual que reúne a los integrantes del equipo para explorar y comprender el dominio completo del negocio de **BlockVoluntariado**, descubriendo eventos significativos, dependencias, roles y puntos críticos sin sesgos tecnológicos prematuros.
 
-Para la ejecución del proceso se siguió la guía metodológica canónica (*Step-by-Step Guide for Big Picture EventStorming* - [bpes-guide](https://bit.ly/bpes-guide)), estructurada en las siguientes etapas consecutivas:
+Para la ejecución del proceso se siguió la guía práctica canónica (*Step-by-Step Guide for Big Picture EventStorming* - [bpes-guide](https://bit.ly/bpes-guide)), estructurada en las siguientes etapas consecutivas:
 
 1. **Paso 1: Generación Caótica de Eventos de Dominio (Domain Events):** Cada integrante redactó en post-its de color naranja todos los eventos relevantes que ocurren en el ciclo de vida del voluntariado, formulados estrictamente en tiempo pasado (ej. `Convocatoria Publicada`, `Postulación Enviada`, `Asistencia Registrada`).
 
 <div align="center" style="break-inside: avoid;">
   <img src="assets/md-images-chapter2/event-storming-paso1-caotico.jpg" alt="Paso 1: Generación Caótica de Eventos de Dominio" width="850" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.3.5.1. Big Picture EventStorming - Paso 1: Generación Caótica de Eventos de Dominio en Miro.</em></p>
+  <p><em>Figura 2.3.5.1. Borrador inicial en Miro (Hito AV1/TB1): Big Picture EventStorming - Paso 1: Generación Caótica de Eventos de Dominio, posteriormente refinado hacia la arquitectura final TB2.</em></p>
 </div>
 
 2. **Paso 2: Línea de Tiempo y Ordenamiento Temporal (Timeline):** Se eliminaron duplicados y se organizaron los eventos en un eje temporal secuencial de izquierda a derecha, estableciendo bifurcaciones paralelas y caminos alternativos (ej. `Postulación Aceptada` vs `Postulación Rechazada`).
@@ -587,7 +588,7 @@ Para la ejecución del proceso se siguió la guía metodológica canónica (*Ste
 
 <div align="center" style="break-inside: avoid;">
   <img src="assets/md-images-chapter2/event-storming-paso2-triggers.jpg" alt="Paso 2: Disparadores de Eventos (Commands y Actores)" width="850" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.3.5.2. Big Picture EventStorming - Paso 4: Disparadores de Eventos (Commands y Actores) en Miro.</em></p>
+  <p><em>Figura 2.3.5.2. Borrador inicial en Miro (Hito AV1/TB1): Big Picture EventStorming - Paso 4: Disparadores de Eventos (Commands y Actores), posteriormente refinado hacia la arquitectura final TB2.</em></p>
 </div>
 
 5. **Paso 5: Puntos Críticos y Preguntas Abiertas (Hotspots):** Se colocaron post-its rojos/rosados sobre las zonas de incertidumbre o fricción del negocio: validación de horas reales en campo, prevención de postulaciones duplicadas y criterios de emisión de constancias verificables.
@@ -595,148 +596,162 @@ Para la ejecución del proceso se siguió la guía metodológica canónica (*Ste
 
 <div align="center" style="break-inside: avoid;">
   <img src="assets/md-images-chapter2/event-storming-paso3-bounded-contexts.jpg" alt="Paso Final: Separación de posibles Bounded Contexts" width="850" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.3.5.3. Big Picture EventStorming - Paso Final: Delimitación de Bounded Contexts candidatos en Miro.</em></p>
+  <p><em>Figura 2.3.5.3. Borrador inicial en Miro (Hito AV1/TB1): Delimitación preliminar de Bounded Contexts en Miro, posteriormente refinada hacia los 8 Bounded Contexts definitivos en PlantUML (TB2).</em></p>
 </div>
 
-A continuación, se listan los eventos de dominio consolidados por área funcional:
+> **Nota de trazabilidad (TB1 → TB2):** Las capturas anteriores en Miro corresponden al taller exploratorio inicial realizado en AV1/TB1; durante la fase TB2 dicho análisis evolucionó hacia los diagramas formales en PlantUML, incorporando el Bounded Context `Organization Management`, la política de cancelación (`PostulacionCancelada`) con liberación de vacantes y retirando integraciones externas fuera de alcance (verificación externa de identidad).
 
-* **Gestión de Identidad y Perfil:** `UsuarioRegistrado`, `PerfilActualizado`, `IdentidadVerificada`, `SesiónIniciada`.
-* **Ciclo de Convocatorias:** `ConvocatoriaCreada`, `RequisitosDefinidos`, `ConvocatoriaPublicada`, `ConvocatoriaActualizada`, `ConvocatoriaCerrada`.
-* **Proceso de Postulación:** `PostulacionEnviada`, `PerfilPostulanteRevisado`, `PostulacionAceptada`, `PostulacionRechazada`.
-* **Ejecución y Asistencia en Campo:** `VoluntarioIncorporado`, `ActividadIniciada`, `AsistenciaRegistrada`, `HorasEfectivasAcreditadas`, `ActividadFinalizada`.
-* **Reconocimiento y Evaluación:** `VoluntariadoCompletado`, `CertificadoGenerado`, `InsigniaOtorgada`, `OrganizacionCalificada`, `VoluntarioEvaluado`.
+A continuación, se listan los eventos de dominio consolidados y vigentes en el alcance final por área funcional:
+
+* **Gestión de Identidad y Perfil:** `UsuarioRegistrado`, `PerfilVoluntarioActualizado`, `PerfilOrganizacionActualizado`, `SesiónIniciada`.
+* **Ciclo de Convocatorias:** `ConvocatoriaPublicada`, `ConvocatoriaActualizada`, `ConvocatoriaEliminada`, `ConvocatoriaCerrada`.
+* **Proceso de Postulación:** `PostulacionEnviada`, `VacanteReservada`, `PostulacionAceptada`, `PostulacionRechazada`, `PostulacionCancelada`, `VacanteLiberada`.
+* **Ejecución y Asistencia en Campo:** `ActividadIniciada`, `AsistenciaRegistrada`, `CheckInQRValidado`, `HorasEfectivasAcreditadas`.
+* **Reconocimiento, Evaluación y Notificaciones:** `CertificadoGenerado`, `InsigniaDesbloqueada`, `OrganizacionCalificada`, `VoluntarioEvaluado`, `NotificacionGenerada`.
 
 <div style="page-break-before: always;"></div>
 
 ### 2.3.6. Ubiquitous Language
 
-El Ubiquitous Language establece un vocabulario común entre los integrantes del equipo para evitar ambigüedades durante el diseño y desarrollo del sistema.
+El **Ubiquitous Language** (Lenguaje Ubicuo) establece los términos canónicos en inglés utilizados directamente en el código fuente del backend (`Blockvoluntariado-platform`), los modelos de persistencia y los contratos OpenAPI 3.1, junto con su equivalencia funcional en español para eliminar ambigüedades entre negocio e ingeniería.
 
-| Término | Definición |
-|---|---|
-| Voluntario | Usuario universitario que participa en oportunidades de voluntariado. |
-| ONG | Organización que publica y administra oportunidades de voluntariado. |
-| Voluntariado | Actividad social publicada por una organización y disponible para postulantes. |
-| Convocatoria | Publicación mediante la cual una ONG solicita voluntarios. |
-| Postulación | Solicitud realizada por un voluntario para participar en una convocatoria. |
-| Postulante | Voluntario que ha enviado una solicitud a una convocatoria. |
-| Participante | Voluntario cuya postulación ha sido aceptada. |
-| Perfil | Información personal, académica y relacionada con intereses del usuario. |
-| Certificado | Documento generado o proporcionado después de completar una actividad. |
-| Historial | Registro de voluntariados realizados por el usuario. |
-| Asistencia | Registro que indica la participación de un voluntario en una actividad. |
-| Organización | Entidad responsable de publicar y gestionar voluntariados. |
-| Evaluación | Calificación realizada al finalizar una experiencia de voluntariado. |
-| Insignia | Reconocimiento digital obtenido por participación o cumplimiento de objetivos. |
-| Notificación | Aviso enviado al usuario sobre cambios, recordatorios o nuevas oportunidades. |
+| Canonical English Term | Equivalente funcional | Definición en el dominio de BlockVoluntariado |
+|---|---|---|
+| **Volunteer (`ROLE_STUDENT`)** | Voluntario / Estudiante Universitario | Usuario universitario registrado con perfil académico y documental (DNI, universidad, ciclo, carrera, distrito y teléfono) que busca y participa en convocatorias. |
+| **Organization (`ROLE_ORGANIZATION`)** | ONG / Organización | Entidad social sin fines de lucro registrada en la plataforma que publica y administra convocatorias de voluntariado y evalúa la participación de los voluntarios. |
+| **Convocatoria (`VolunteeringOpportunity`)** | Convocatoria | Publicación de oportunidad de voluntariado creada por una organización, con título, descripción, causa, ubicación geográfica (distrito, dirección, coordenadas), fecha de inicio, horario, horas estimadas y límite de vacantes (`status`: `OPEN`, `CLOSED`, `FINISHED`). |
+| **DistrictLocation (`District`)** | Ubicación / Distrito | Entidad geográfica normalizada con departamento, provincia, distrito y coordenadas (`latitude`, `longitude`) utilizada para posicionamiento en mapa abierto y filtro espacial (`Haversine`). |
+| **Postulacion (`Application`)** | Postulación | Solicitud formal enviada por un estudiante a una convocatoria abierta, la cual reserva automáticamente un cupo y transita por los estados `PENDING`, `ACCEPTED`, `REJECTED` o `CANCELLED`. |
+| **Applicant / Participant** | Postulante / Participante | Estudiante cuya postulación se encuentra en revisión (`PENDING`) o ha sido aceptada (`ACCEPTED`) dentro de una convocatoria. |
+| **VolunteerProfile / OrganizationProfile** | Perfil | Información extendida de cada actor en la plataforma (`Volunteer Management` y `Organization Management`) asociada mediante `userId`. |
+| **Attendance** | Asistencia en Campo | Registro de participación efectiva (`PRESENT` / `ABSENT` / `PENDING`) validado por la organización o mediante código QR en campo, acompañado de `hoursAttended`. |
+| **DigitalCertificate** | Certificado Digital | Constancia verificable emitida automáticamente para un estudiante tras registrar asistencia efectiva (`status = PRESENT` y `hoursAttended > 0`), compuesta por `certificateCode`, hash `SHA-256` (`documentHash`), firma `HMAC-SHA256` (`digitalSignature`) y URL de verificación QR. |
+| **VolunteerLevel & Badge** | Nivel e Insignia | Indicadores de progreso calculados a partir de las horas certificadas (`Iniciado`, `Activo`, `Comprometido`, `Líder Social`) y logros desbloqueables (`bronze`, `silver`, `gold`, `platinum`). |
+| **Evaluation (`Evaluacion`)** | Evaluación | Calificación bidireccional (puntuación numérica de 1 a 5 y comentario) realizada entre la organización y el voluntario tras culminar una experiencia. |
+| **Notification** | Notificación In-App | Aviso persistido en base de datos y entregado al cliente móvil mediante polling sobre postulaciones, cambios de estado y emisión de certificados (`unread` / `read`). |
 
 <div style="page-break-before: always;"></div>
 
 ## 2.4. Requirements specification
-### 2.4.1. User Stories
-Para especificar los requisitos funcionales de BlockVoluntariado se emplearon User Stories, las cuales permiten representar las necesidades principales de los usuarios desde su propia perspectiva. Estas historias fueron planteadas tomando en consideración los dos segmentos objetivo definidos para el proyecto: jóvenes universitarios interesados en participar en actividades de voluntariado y ONG o fundaciones sociales que requieren publicar, organizar y gestionar dichas actividades.
+### 2.4.1. User Stories, Technical Stories & Spike Stories
+Para especificar los requisitos funcionales de BlockVoluntariado se emplearon **50 User Stories funcionales (`HU01`–`HU50`)** implementadas íntegramente en el ecosistema final, organizadas en 12 épicas (`EP01`–`EP12`) y acotadas estrictamente a los dos actores reales del sistema: **Estudiantes universitarios (`ROLE_STUDENT`)** y **ONG o fundaciones sociales (`ROLE_ORGANIZATION`)** (además del actor transversal autenticado `Usuario`). Adicionalmente, según los estándares de ingeniería ágil de la rúbrica, se documentan **5 Technical Stories (`TS01`–`TS05`)** asignadas al rol **`Developer`** y **3 Spike Stories (`SPK01`–`SPK03`)** que respaldan las decisiones de arquitectura e interoperabilidad móvil.
 
 Cada User Story sigue la estructura estándar: **Como [tipo de usuario], quiero [acción o necesidad], para [beneficio esperado]**.
 
-| User Story ID | Epic ID | Título | Descripción |
-|---|---|---|---|
-| HU01 | EP01 | Búsqueda según perfil | Como estudiante, quiero buscar oportunidades de voluntariado según mi perfil, para encontrar opciones que se ajusten a mis intereses, disponibilidad y necesidades. |
-| HU02 | EP01 | Filtro por tipo de causa | Como estudiante, quiero filtrar voluntariados por tipo de causa, para encontrar actividades relacionadas con temas que realmente me motiven. |
-| HU03 | EP01 | Filtro por duración | Como estudiante con horarios ajustados, quiero filtrar voluntariados según su duración, para elegir actividades compatibles con mi disponibilidad. |
-| HU04 | EP01 | Filtro por ubicación | Como estudiante, quiero filtrar oportunidades de voluntariado según mi ubicación, para evitar trasladarme a lugares demasiado alejados. |
-| HU05 | EP01 | Filtro por carrera universitaria | Como estudiante, quiero encontrar voluntariados relacionados con mi carrera universitaria, para obtener experiencia y desarrollar habilidades relacionadas con mi formación profesional. |
-| HU06 | EP01 | Filtro por especialización | Como estudiante próximo a finalizar su carrera, quiero buscar voluntariados relacionados con mi especialización, para fortalecer mi experiencia profesional y mi CV. |
-| HU07 | EP02 | Registro de usuario | Como estudiante, quiero registrarme en la aplicación, para acceder a las funcionalidades disponibles para voluntarios. |
-| HU08 | EP02 | Registro mediante cuenta externa | Como estudiante universitario, quiero registrarme utilizando mi cuenta de Google, para ahorrar tiempo y evitar completar formularios extensos. |
-| HU09 | EP02 | Inicio de sesión | Como usuario registrado, quiero iniciar sesión en mi cuenta, para acceder a mi información y actividades de voluntariado. |
-| HU10 | EP02 | Recuperación de contraseña | Como usuario, quiero recuperar mi contraseña mediante mi correo electrónico, para recuperar el acceso a mi cuenta en caso de olvidarla. |
-| HU11 | EP02 | Validación de identidad | Como voluntario, quiero verificar mi identidad, para generar mayor confianza en las organizaciones antes de participar en sus actividades. |
-| HU12 | EP03 | Perfil del voluntario | Como estudiante voluntario, quiero editar mi perfil con mis datos, intereses y habilidades, para mostrar información relevante a las organizaciones. |
-| HU13 | EP03 | Historial de voluntariados | Como estudiante, quiero visualizar mi historial de voluntariados realizados, para llevar un registro de mi participación. |
-| HU14 | EP03 | Visualización de progreso | Como estudiante, quiero visualizar mi progreso dentro de cada voluntariado, para conocer las actividades y días que he completado. |
-| HU15 | EP03 | Calendario de actividades | Como estudiante, quiero visualizar mis voluntariados programados en un calendario, para organizar mejor mi tiempo. |
-| HU16 | EP04 | Visualización de impacto personal | Como estudiante, quiero visualizar el impacto acumulado de mis acciones, para conocer los resultados generados mediante mi participación. |
-| HU17 | EP04 | Sistema de logros | Como estudiante voluntario, quiero obtener logros al completar actividades, para sentirme motivado a continuar participando. |
-| HU18 | EP04 | Insignias por participación | Como voluntario, quiero recibir insignias por completar voluntariados, para obtener reconocimiento por mi esfuerzo. |
-| HU19 | EP04 | Certificado digital | Como estudiante, quiero descargar un certificado al finalizar correctamente un voluntariado, para utilizarlo como evidencia de mi participación. |
-| HU20 | EP04 | Registro de horas | Como estudiante universitario, quiero mantener un registro de las horas realizadas en voluntariados, para acreditar mi participación en actividades sociales. |
-| HU21 | EP05 | Postulación a voluntariado | Como voluntario, quiero postularme a una oportunidad de voluntariado mediante un botón, para participar fácilmente en una actividad. |
-| HU22 | EP05 | Inscripción rápida | Como estudiante, quiero inscribirme rápidamente en un voluntariado, para evitar procedimientos innecesariamente largos. |
-| HU23 | EP05 | Horarios flexibles | Como estudiante con poca disponibilidad, quiero escoger horarios compatibles con mis actividades académicas, para evitar afectar mis estudios. |
-| HU24 | EP05 | Detalle del voluntariado | Como estudiante, quiero revisar la información detallada de un voluntariado antes de inscribirme, para conocer los requisitos, duración, ubicación y organización responsable. |
-| HU25 | EP06 | Recomendaciones según perfil | Como estudiante, quiero recibir recomendaciones según mis intereses y perfil, para descubrir oportunidades que puedan resultarme relevantes. |
-| HU26 | EP06 | Recomendaciones por ubicación | Como estudiante, quiero recibir recomendaciones de voluntariados cercanos a mi ubicación, para reducir el tiempo de traslado. |
-| HU27 | EP06 | Voluntariados favoritos | Como estudiante, quiero guardar oportunidades de voluntariado que me interesan, para revisarlas posteriormente. |
-| HU28 | EP07 | Notificaciones de nuevas oportunidades | Como estudiante, quiero recibir notificaciones cuando aparezcan nuevos voluntariados relacionados con mis intereses, para no perder oportunidades. |
-| HU29 | EP07 | Recordatorio de actividad | Como estudiante, quiero recibir un recordatorio antes del inicio de una actividad, para evitar olvidar mi compromiso o llegar tarde. |
-| HU30 | EP07 | Notificación de cambios | Como estudiante inscrito en un voluntariado, quiero recibir alertas cuando la organización modifique información importante, para mantenerme informado. |
-| HU31 | EP07 | Preferencias de notificaciones | Como usuario, quiero seleccionar qué tipos de notificaciones deseo recibir, para evitar recibir información que no sea relevante para mí. |
-| HU32 | EP08 | Comentarios de voluntarios | Como estudiante, quiero dejar un comentario después de finalizar un voluntariado, para compartir mi experiencia con otros usuarios. |
-| HU33 | EP08 | Calificación de ONG | Como estudiante, quiero calificar a la organización responsable de un voluntariado, para ayudar a otros usuarios a conocer la calidad de la experiencia. |
-| HU34 | EP08 | Testimonios de participantes | Como estudiante interesado en un voluntariado, quiero visualizar experiencias de otros voluntarios, para sentir mayor confianza antes de inscribirme. |
-| HU35 | EP09 | Crear convocatoria | Como organización, quiero crear una convocatoria de voluntariado indicando título, descripción, requisitos y fechas, para encontrar personas interesadas en participar. |
-| HU36 | EP09 | Editar convocatoria | Como organización, quiero editar una convocatoria publicada, para corregir o actualizar información cuando sea necesario. |
-| HU37 | EP09 | Cerrar convocatoria | Como organización, quiero cerrar una convocatoria cuando se hayan cubierto las vacantes disponibles, para evitar recibir nuevas postulaciones. |
-| HU38 | EP09 | Gestionar convocatorias | Como organización, quiero visualizar todas mis convocatorias publicadas, para administrar fácilmente mis actividades de voluntariado. |
-| HU39 | EP10 | Visualizar postulantes | Como organización, quiero consultar los perfiles de los estudiantes postulantes, para evaluar quiénes cumplen mejor con los requisitos de la actividad. |
-| HU40 | EP10 | Filtrar postulantes | Como organización, quiero filtrar postulantes por características como carrera, habilidades o experiencia, para encontrar voluntarios adecuados más rápidamente. |
-| HU41 | EP10 | Aceptar postulantes | Como organización, quiero aceptar la postulación de un voluntario, para incorporarlo oficialmente a una actividad. |
-| HU42 | EP10 | Rechazar postulantes | Como organización, quiero rechazar una postulación cuando el perfil no se ajuste a los requisitos, para mantener una selección adecuada de participantes. |
-| HU43 | EP10 | Perfil verificado del voluntario | Como organización, quiero visualizar si un voluntario posee un perfil verificado, para aumentar la confianza durante el proceso de selección. |
-| HU44 | EP11 | Seguimiento de voluntarios | Como organización, quiero realizar seguimiento de los voluntarios participantes, para conocer su asistencia y cumplimiento de las actividades asignadas. |
-| HU45 | EP11 | Registro de asistencia | Como organización, quiero registrar la asistencia de los voluntarios, para mantener evidencia de su participación. |
-| HU46 | EP11 | Calificación de voluntarios | Como organización, quiero evaluar el desempeño de los voluntarios al finalizar una actividad, para registrar referencias sobre su participación. |
-| HU47 | EP11 | Comentario sobre voluntario | Como organización, quiero dejar comentarios sobre la participación de un voluntario, para complementar su historial dentro de la plataforma. |
-| HU48 | EP12 | Reportes de participación | Como organización, quiero visualizar reportes sobre la participación de los voluntarios, para analizar el desempeño y alcance de mis convocatorias. |
-| HU49 | EP12 | Estadísticas de voluntariado | Como organización, quiero consultar estadísticas de mis actividades publicadas, para conocer la cantidad de postulantes, participantes y actividades completadas. |
-| HU50 | EP12 | Medición de impacto | Como organización, quiero visualizar indicadores relacionados con el impacto generado por mis proyectos, para evaluar los resultados obtenidos mediante los voluntarios. |
+| Story ID | Epic ID | Usuario | Título | Descripción |
+|:---:|:---:|---|---|---|
+| HU01 | EP01 | Estudiante | Catálogo de oportunidades activas | Como estudiante, quiero explorar el catálogo actualizado de convocatorias publicadas con su causa, distrito y vacantes, para descubrir oportunidades reales de voluntariado. |
+| HU02 | EP01 | Estudiante | Filtro por tipo de causa | Como estudiante, quiero filtrar las convocatorias por tipo de causa social (Educación, Medio Ambiente, Comunidad, entre otras), para enfocar mi búsqueda en temas que me motiven. |
+| HU03 | EP01 | Estudiante | Búsqueda por palabra clave y distrito | Como estudiante, quiero buscar convocatorias ingresando palabras clave de título, descripción, causa o distrito, para localizar rápidamente actividades relevantes. |
+| HU04 | EP01 | Estudiante | Ordenamiento por proximidad GPS (Haversine) | Como estudiante, quiero ordenar las convocatorias según la distancia calculada desde mi ubicación GPS actual mediante la fórmula Haversine (`Near me`), para priorizar voluntariados cercanos. |
+| HU05 | EP01 | Estudiante | Visualización en mapa OpenStreetMap | Como estudiante, quiero visualizar las convocatorias geolocalizadas en un mapa abierto basado en OpenStreetMap, para ubicar geográficamente el punto de encuentro sin depender de APIs propietarias de pago. |
+| HU06 | EP01 | Organización | Geocodificación de direcciones con Nominatim | Como organización, quiero convertir una dirección o distrito en coordenadas geográficas mediante Nominatim (OpenStreetMap) al crear o editar una convocatoria, para posicionarla automáticamente en el mapa. |
+| HU07 | EP02 | Estudiante | Registro de estudiante con términos éticos | Como estudiante universitario, quiero registrarme como `ROLE_STUDENT` aceptando expresamente los Términos del Servicio (ACM/IEEE, CIP y Ley 29733), para acceder a postulaciones y certificaciones. |
+| HU08 | EP02 | Organización | Registro de organización social | Como organización, quiero registrarme como `ROLE_ORGANIZATION` con mis credenciales institucionales, para habilitar la publicación y administración de convocatorias de voluntariado. |
+| HU09 | EP02 | Usuario | Inicio de sesión con token JWT | Como usuario registrado, quiero iniciar sesión con mi correo y contraseña obteniendo un token JWT persistido localmente, para operar de forma autenticada en los clientes móviles. |
+| HU10 | EP02 | Usuario | Onboarding guiado y cierre de sesión seguro | Como usuario, quiero recorrer un onboarding introductorio al abrir la aplicación por primera vez y cerrar sesión con confirmación explícita, para comprender el flujo del producto y proteger mi cuenta. |
+| HU11 | EP02 | Usuario | Alternancia de idioma (`en_US`/`es_419`) y tema visual | Como usuario, quiero alternar en tiempo real el idioma de la interfaz (inglés por defecto `en_US` o español `es_419`) y el modo visual Claro/Oscuro, para adaptar la lectura a mi preferencia. |
+| HU12 | EP03 | Estudiante | Consulta y edición de perfil universitario | Como estudiante voluntario, quiero consultar y actualizar mi perfil (`firstName`, `lastName`, `dniDocument`, `universityName`, `studentCode`, `phoneNumber`, `causes`, `availability` y `preferredModality`), para mantener completos mis datos ante las ONG. |
+| HU13 | EP03 | Estudiante | Historial de participación en voluntariados | Como estudiante, quiero consultar mi historial de voluntariados completados con fechas y horas acreditadas, para llevar un registro verificable de mi trayectoria social. |
+| HU14 | EP03 | Usuario | Catálogo normalizado de distritos del Perú | Como usuario, quiero seleccionar mi departamento, provincia o distrito desde el catálogo estructurado del Perú (`PeruDistricts`), para estandarizar ubicaciones al editar perfiles o crear convocatorias. |
+| HU15 | EP03 | Estudiante | Preferencias de causas de interés | Como estudiante, quiero configurar y actualizar mis causas de interés en mi perfil (`preferences`), para reflejar mis áreas de afinidad social dentro de la plataforma. |
+| HU16 | EP03 | Estudiante | Consulta offline de catálogo y favoritos | Como estudiante, quiero consultar las convocatorias y favoritos sincronizados localmente (`Room3` en Android y `sqflite` en Flutter/iOS), para revisar información relevante aun sin conexión temporal. |
+| HU17 | EP04 | Estudiante | Nivel de progreso y horas certificadas | Como estudiante voluntario, quiero visualizar mi nivel acumulado (`Iniciado`, `Activo`, `Comprometido`, `Líder Social`) y total de horas acreditadas, para monitorear mi avance de impacto social. |
+| HU18 | EP04 | Estudiante | Insignias digitales por horas acumuladas | Como voluntario, quiero desbloquear insignias digitales (`bronze`, `silver`, `gold`, `platinum`) conforme incremento mis horas verificadas, para obtener reconocimiento visible por mi constancia. |
+| HU19 | EP04 | Estudiante | Certificado digital verificable SHA-256 + HMAC-SHA256 | Como estudiante, quiero consultar los certificados digitales emitidos tras acreditar mi asistencia (`verificationHash` SHA-256, firma `issuerSignature` HMAC-SHA256 e `integrityVerified`), para sustentar mi participación ante terceros. |
+| HU20 | EP04 | Usuario | Generación y escaneo QR de verificación | Como usuario, quiero visualizar el código QR del certificado y escanear códigos QR con la cámara móvil (`CameraX + ML Kit / ZXing` en Android y `mobile_scanner` en iOS) contra `/api/v1/certificados/verificar/{hash}`, para validar su autenticidad al instante. |
+| HU21 | EP05 | Estudiante | Postulación con reserva automática de vacante | Como estudiante, quiero postularme a una convocatoria abierta con validación previa de disponibilidad y reserva automática de cupo, para asegurar mi vacante sin sobreinscripciones (`HTTP 409`). |
+| HU22 | EP05 | Estudiante | Seguimiento de estado de mis postulaciones | Como estudiante, quiero visualizar el listado actualizado de mis postulaciones enviadas y su estado (`PENDIENTE`, `ACEPTADA`, `RECHAZADA`, `CANCELADA`), para saber si fui admitido en cada proyecto. |
+| HU23 | EP05 | Estudiante | Cancelación de postulación y liberación de cupo | Como estudiante, quiero cancelar una postulación activa cuando no pueda asistir, para liberar automáticamente la vacante reservada a favor de otro participante. |
+| HU24 | EP05 | Estudiante | Detalle completo de la convocatoria | Como estudiante, quiero revisar la información completa de una convocatoria (descripción, causa, fecha de inicio, horario, horas calculadas, distrito, mapa OSM, vacantes y reseñas), para decidir con certeza antes de postular. |
+| HU25 | EP06 | Estudiante | Filtro rápido de oportunidades guardadas | Como estudiante, quiero filtrar el catálogo móvil por la pestaña o chip `Saved / Favoritos`, para acceder directamente a las convocatorias que guardé previamente. |
+| HU26 | EP06 | Organización | Cálculo automático de horas desde horario | Como organización, quiero ingresar fecha y rango horario mediante selectores visuales calculando automáticamente las horas efectivas de la convocatoria, para evitar errores manuales de duración. |
+| HU27 | EP06 | Estudiante | Guardado local persistente de favoritos | Como estudiante, quiero marcar y desmarcar convocatorias como favoritas persistiendo dicha selección en la base local (`Room3` / `sqflite`), para conservar mi lista de interés entre sesiones. |
+| HU28 | EP07 | Usuario | Bandeja de notificaciones con polling y alerta sonora | Como usuario autenticado, quiero recibir notificaciones automáticas in-app mediante polling periódico (20 s) con alerta sonora nativa (`.ogg`/`.caf`), para enterarme oportunamente de postulaciones y certificados emitidos. |
+| HU29 | EP07 | Usuario | Marcado de lectura individual y masivo | Como usuario, quiero marcar una notificación específica o toda mi bandeja como leída, para mantener ordenada mi bandeja de entrada. |
+| HU30 | EP07 | Usuario | Filtro de notificaciones no leídas | Como usuario, quiero alternar la vista de la bandeja de notificaciones entre todas y únicamente no leídas, para priorizar alertas pendientes de revisión. |
+| HU31 | EP07 | Usuario | Configuración de preferencias de notificación | Como usuario, quiero consultar y guardar mis preferencias de notificación por tipo de evento, para controlar qué avisos in-app deseo mantener activos. |
+| HU32 | EP08 | Estudiante | Comentario sobre experiencia con ONG | Como estudiante, quiero redactar un comentario descriptivo tras completar una actividad, para compartir retroalimentación constructiva sobre la organización responsable. |
+| HU33 | EP08 | Estudiante | Calificación cuantitativa a la organización | Como estudiante, quiero calificar con puntuación de 1 a 5 estrellas a la organización organizadora de una actividad, para reflejar la calidad de la experiencia vivida. |
+| HU34 | EP08 | Usuario | Consulta de calificación y reseñas de la ONG | Como usuario, quiero visualizar la puntuación promedio y las reseñas históricas de una organización antes de postular o revisar un perfil, para tomar decisiones informadas. |
+| HU35 | EP09 | Organización | Creación de convocatorias geolocalizadas | Como organización, quiero crear una convocatoria indicando título, descripción, causa, distrito, dirección, coordenadas, horario y límite de vacantes, para reclutar voluntarios universitarios. |
+| HU36 | EP09 | Organización | Edición de convocatorias publicadas | Como organización, quiero editar los datos generales, horarios, ubicación o vacantes de una convocatoria existente, para mantener actualizada su información operativa. |
+| HU37 | EP09 | Organización | Publicación y cierre de convocatorias | Como organización, quiero cambiar el estado de una convocatoria entre publicada (`PUBLICADA`) y cerrada (`CERRADA`), para habilitar o detener la recepción de nuevas postulaciones. |
+| HU38 | EP09 | Organización | Gestión consolidada de proyectos propios (`My Projects`) | Como organización, quiero visualizar en una vista dedicada todas las convocatorias publicadas por mi organización, para administrar su estado e incidencias desde un mismo lugar. |
+| HU39 | EP09 | Organización | Visualización de postulantes por convocatoria | Como organización, quiero listar los postulantes registrados en una convocatoria con su estado actual (`PENDIENTE`, `ACEPTADA`, `RECHAZADA`, `CANCELADA`), para iniciar la evaluación de candidatos. |
+| HU40 | EP09 | Organización | Gestión del perfil institucional de la ONG | Como organización, quiero consultar y editar mi perfil institucional persistido (`GET/PUT /api/v1/organizations/me`: `organizationName`, `ruc`, `phoneNumber`, `district`, `address`, `description` y `website`), para mostrar datos verídicos a los estudiantes. |
+| HU41 | EP10 | Organización | Aceptación de postulantes con notificación | Como organización, quiero aceptar la postulación de un estudiante confirmando su incorporación oficial y disparando una notificación automática in-app, para conformar el equipo de voluntarios. |
+| HU42 | EP10 | Organización | Rechazo de postulantes con liberación de cupo | Como organización, quiero rechazar una postulación que no cumpla los criterios de la actividad liberando automáticamente la vacante reservada, para habilitar dicho cupo a otros estudiantes. |
+| HU43 | EP10 | Organización | Consulta de perfil de postulante y avisos | Como organización, quiero inspeccionar los datos de perfil de los postulantes vinculados y enviar avisos informativos específicos a participantes, para coordinar detalles previos a la jornada. |
+| HU44 | EP11 | Organización | Gestión del ciclo de vida de actividades en campo | Como organización, quiero crear actividades operativas vinculadas a una convocatoria e iniciarlas o finalizarlas (`PATCH /iniciar`, `PATCH /finalizar`), para ordenar la ejecución en campo. |
+| HU45 | EP11 | Organización | Registro de asistencia efectiva y horas acreditadas | Como organización, quiero registrar la asistencia (`isPresent`: `true`/`false`) y las horas acreditadas (`certifiedHours`) de cada participante aceptado, para dejar evidencia auditable y habilitar su certificado. |
+| HU46 | EP11 | Organización | Evaluación de desempeño de voluntarios | Como organización, quiero calificar (1 a 5 estrellas) y comentar el desempeño de los voluntarios al concluir una actividad, para consolidar referencias sobre su participación. |
+| HU47 | EP11 | Organización | Historial de evaluaciones de participantes por proyecto | Como organización, quiero consultar las evaluaciones acumuladas de los participantes vinculados a una convocatoria, para revisar su trayectoria antes de futuras coordinaciones. |
+| HU48 | EP12 | Usuario | Seguimiento de participantes y estado de asistencia | Como usuario vinculado, quiero consultar la lista de participantes aceptados y su estado de asistencia por actividad (`MisActividades` / `OrganizationActivities`), para verificar la conformación operativa de la jornada. |
+| HU49 | EP12 | Organización | Supervisión operativa de cupos por proyecto | Como organización, quiero visualizar de forma comparativa vacantes disponibles, ocupadas y resumen de estado en cada proyecto (`ManageProject`), para monitorear el llenado de mis convocatorias. |
+| HU50 | EP12 | Usuario | Información pública y descarga móvil en Landing Page | Como estudiante u organización visitante, quiero consultar en la Landing Page bilingüe (`en`/`es`) la propuesta de BlockVoluntariado y acceder al enlace directo de descarga móvil Android, para incorporarme al ecosistema. |
 
 #### Especificación Gherkin de Historias Nucleares (Criterios de Aceptación)
 
-A continuación, se formalizan los criterios de aceptación bajo la sintaxis **Given-When-Then (Gherkin)** para las historias críticas del Core Domain (nota de trazabilidad: `HU08` contempla el acceso rápido con cuenta externa como mejora opcional posterior; en el ciclo actual la autenticación implementada y probada corresponde a credenciales universitarias/JWT de `HU07` y `HU09`):
+A continuación, se formalizan los criterios de aceptación bajo la sintaxis **Given-When-Then (Gherkin)** verificados en los flujos implementados del backend y clientes móviles:
 
 ```gherkin
-Feature: Autenticación y Seguridad Móvil (HU07, HU08, HU09, HU11)
-  Scenario: Inicio de sesión exitoso con cuenta externa proyectada (HU08) / credenciales universitarias (HU09)
-    Given que el estudiante tiene una cuenta registrada vinculada a su correo universitario
-    When presiona el botón "Continuar con Google" en la pantalla de bienvenida móvil
-    And el servicio Google Identity Services retorna un token de identidad válido
-    Then la aplicación móvil almacena el token JWT de sesión de forma cifrada
-    And redirige al estudiante a la pantalla principal del catálogo de voluntariados.
+Feature: Registro Ético y Autenticación JWT (HU07, HU08, HU09)
+  Scenario: Inicio de sesión exitoso con credenciales universitarias y emisión de JWT
+    Given que el estudiante ha completado su registro aceptando los Términos ACM/IEEE, CIP y Ley 29733
+    When ingresa su correo electrónico y contraseña en la pantalla de Login
+    And pulsa el botón "Sign In" invocando POST /api/v1/auth/login
+    Then el backend valida las credenciales BCrypt y retorna un token JWT firmado junto con el rol "ROLE_STUDENT"
+    And la aplicación móvil almacena la sesión localmente y redirige al catálogo de oportunidades.
 
-Feature: Búsqueda y Filtrado por Horario (HU03)
-  Scenario: Filtrado exitoso por ventana horaria compatible
-    Given que el estudiante se encuentra en la pantalla de catálogo de voluntariados
-    When selecciona el filtro de día "Sábado" y rango horario "08:00 - 13:00"
-    And pulsa el botón "Aplicar Filtros"
-    Then el sistema consulta el backend y muestra únicamente las convocatorias activas dentro de ese rango
-    And muestra el número total de vacantes disponibles para cada opción.
+Feature: Descubrimiento y Filtrado por Causa y Proximidad GPS (HU01, HU02, HU03, HU04)
+  Scenario: Filtrado por causa social y ordenamiento por distancia Haversine
+    Given que el estudiante se encuentra autenticado en la pantalla principal de exploración
+    And otorga permisos de ubicación GPS en su dispositivo móvil
+    When selecciona la causa "Medio Ambiente" y activa el filtro de cercanía ("Near me")
+    Then la aplicación consulta las convocatorias activas desde la API REST o caché local (Room3/sqflite)
+    And ordena ascendentemente los resultados calculando la distancia en kilómetros con la fórmula Haversine.
 
-Feature: Postulación Rápida a Oportunidad (HU21, HU22)
-  Scenario: Postulación confirmada con un solo toque
-    Given que el voluntario visualiza el detalle de una convocatoria con vacantes disponibles
-    And su perfil contiene nombre, teléfono y correo verificado
-    When presiona el botón "Postular Ahora"
-    Then el sistema registra la postulación con estado "PENDIENTE"
-    And actualiza la interfaz mostrando un mensaje de confirmación
-    And despacha una notificación a la organización responsable.
+Feature: Postulación con Reserva Automática y Cancelación de Vacante (HU21, HU23)
+  Scenario: Reserva de cupo al postular y liberación al cancelar
+    Given que el estudiante visualiza una convocatoria en estado "PUBLICADA" con 5 vacantes disponibles
+    When presiona "Postular" invocando POST /api/v1/convocatorias/{id}/postulaciones
+    Then el sistema crea la postulación con estado "PENDIENTE", descuenta a 4 vacantes disponibles y notifica a la ONG
+    When posteriormente el estudiante cancela dicha postulación mediante PATCH /api/v1/postulaciones/{id}/cancelar
+    Then el estado cambia a "CANCELADA" y el sistema restituye a 5 las vacantes disponibles.
 
-Feature: Marcado de Asistencia en Campo (HU45)
-  Scenario: Registro de asistencia exitoso por la ONG desde el smartphone
-    Given que el coordinador de la ONG se encuentra en el lugar de la actividad
-    And accede a la sección "Control de Asistencia" de la convocatoria en curso
-    When marca la casilla de asistencia junto al nombre del estudiante participante
-    And confirma las horas efectivas realizadas (ejemplo: "4 horas")
-    Then el sistema guarda el registro de asistencia en la base de datos con marca de tiempo
-    And actualiza el estado de participación a "ASISTENCIA_CONFIRMADA".
+Feature: Control de Asistencia Efectiva en Campo por ONG (HU44, HU45)
+  Scenario: Registro de asistencia efectiva y habilitación de acreditación de horas
+    Given que la organización ha iniciado una actividad vinculada a su convocatoria
+    And accede a la vista de participantes aceptados en la jornada
+    When marca al estudiante participante como presente ("isPresent = true") con 4 horas acreditadas mediante POST /api/v1/actividades/{id}/asistencias
+    Then el backend persiste la asistencia auditada con marca de tiempo y actualiza las horas acreditadas del voluntario.
 
-Feature: Emisión y Descarga de Certificado Digital (HU19)
-  Scenario: Generación inmediata de certificado con verificación digital
-    Given que el estudiante tiene su asistencia confirmada en una actividad finalizada
-    When accede a la pestaña "Mis Certificados" en su aplicación móvil
-    Then visualiza la tarjeta del certificado con el nombre de la ONG, fecha y horas cumplidas
-    And al presionar "Descargar Certificado", el sistema genera el documento oficial con código QR y firma digital.
+Feature: Emisión y Verificación Criptográfica QR + HMAC-SHA256 de Certificado (HU19, HU20)
+  Scenario: Generación y validación de integridad de constancia digital
+    Given que el estudiante cuenta con asistencia confirmada ("isPresent = true") y horas acreditadas mayores a cero
+    When la plataforma emite el certificado mediante POST /api/v1/volunteers/{id}/certificados
+    Then el backend calcula el hash "SHA-256" ("verificationHash") y la firma "HMAC-SHA256" ("issuerSignature")
+    And al escanear el código QR desde Android o iOS contra GET /api/v1/certificados/verificar/{hash}, el sistema retorna "integrityVerified = true".
 ```
+
+#### Technical Stories (`TS01`–`TS05` — Rol: `Developer`)
+
+| Story ID | Usuario | Título | Descripción | Criterio Gherkin (Given / When / Then) |
+|:---:|---|---|---|---|
+| **TS01** | Developer | API REST DDD y Seguridad JWT/OpenAPI | Como `Developer`, quiero estructurar los servicios RESTful bajo arquitectura limpia DDD en Spring Boot `4.0.6` (Java 21) con autenticación JWT y especificación OpenAPI 3.1, para exponer endpoints seguros y documentados. | **Given** un endpoint protegido en `/api/v1/**` / **When** un cliente realiza una petición HTTP con `Authorization: Bearer <JWT>` / **Then** `WebSecurityConfiguration` valida el token sin estado y SpringDoc expone las `49` rutas (`57` operaciones) en Swagger UI. |
+| **TS02** | Developer | Arquitectura Cliente Flutter/iOS Cupertino | Como `Developer`, quiero estructurar la aplicación Flutter/iOS con Clean Architecture, inyección mediante `get_it`, tema `Cupertino` Flat UI y consumo REST hacia Render, para mantener paridad multiplataforma con Android. | **Given** la configuración `ApiConfig` apuntando al entorno productivo / **When** la app inicia mediante `service_locator.dart` / **Then** resuelve repositorios e interfaces `Cupertino` sin errores y ejecuta la navegación completa iOS/Android. |
+| **TS03** | Developer | Persistencia Cloud SSL y Despliegue Render | Como `Developer`, quiero provisionar la base de datos `Aiven for MySQL 8.4.11` con TLS/SSL y el contenedor Docker en Render (`eclipse-temurin:21-jre-noble`) junto a `DemoDataSeeder`, para operar en producción 24/7. | **Given** las variables de entorno JDBC SSL y credenciales JWT en Render / **When** arranca el perfil `prod` (`application-prod.properties`) / **Then** Hibernate sincroniza las `13` tablas y siembra los datos semilla idempotentes si la base está vacía. |
+| **TS04** | Developer | Persistencia Local Offline-First Multiplataforma | Como `Developer`, quiero implementar almacenamiento SQLite local con `androidx.room3` (`AndroidSQLiteDriver`) en Android y `sqflite` en Flutter/iOS, para persistir convocatorias, perfiles y favoritos ante desconexiones. | **Given** respuesta exitosa de red en Android o iOS / **When** el repositorio almacena entidades en `Room3` (`3` tablas) o `sqflite` (`5` tablas) / **Then** una recarga sin conectividad muestra los datos cacheados sin fallos. |
+| **TS05** | Developer | Pipelines CI/CD Firebase y Suites Automatizadas | Como `Developer`, quiero automatizar la compilación y distribución APK en Firebase App Distribution mediante GitHub Actions y validar suites reales JUnit 5/Cucumber, JUnit 4 y Flutter Test, para asegurar calidad continua. | **Given** un push hacia la rama principal de `platform`, `android` o `iOS` / **When** se ejecutan las pruebas locales y workflows de CI / **Then** pasan las `18` pruebas Backend, `19` pruebas Android y `20` pruebas Flutter/iOS generando el APK distribuible. |
+
+#### Spike Stories (`SPK01`–`SPK03` — Investigación y Prueba de Concepto)
+
+| Spike ID | Timebox | Pregunta Técnica / Hipótesis | Criterio de Aceptación / Definition of Done (Given / When / Then) | Resultado Técnico Adoptado |
+|:---:|:---:|---|---|---|
+| **SPK01** | 8 h | ¿Es viable reemplazar servicios propietarios de mapas de pago por OpenStreetMap (`osmdroid` / tiles estáticos OSM) + Nominatim garantizando geocodificación y cálculo de distancia Haversine en Android y Flutter? | **Given** direcciones urbanas de distritos del Perú / **When** se ejecuta la prueba de concepto contra Nominatim API y renderizado de tiles OSM / **Then** se obtienen coordenadas válidas sin clave de facturación y `DistanceCalculator` calcula distancias con precisión $< 1\%$. | Aprobado e implementado en Sprint 3 (`OsmMapView.kt`, `NominatimService.kt` y `LocationHelper.kt` / `location_service.dart`). |
+| **SPK02** | 6 h | ¿Cómo unificar la persistencia local SQLite offline manteniendo compatibilidad con KSP/Kotlin 2.3 en Android (`androidx.room3` con `AndroidSQLiteDriver`) y Flutter (`sqflite`)? | **Given** el catálogo de convocatorias, favoritos y perfil de usuario / **When** se evalúa la compilación y consulta local en ambos clientes / **Then** se define el esquema relacional local mínimo sin bloqueos del hilo principal UI. | Aprobado e implementado en Sprint 3 (`AppDatabase.kt` en Room3 y `app_database.dart` en `sqflite`). |
+| **SPK03** | 6 h | ¿Qué mecanismo criptográfico liviano y estándar permite validar la autenticidad de constancias sin infraestructura PKI externa y conectarlo al lector QR móvil? | **Given** los datos del estudiante, convocatoria y código de certificado / **When** se prueba el pipeline `SHA-256` (`documentHash`) + `HMAC-SHA256` (`issuerSignature`) codificado en payload QR / **Then** la cámara móvil (`CameraX+ML Kit`/`mobile_scanner`) verifica en `< 1 s` mediante `/api/v1/certificados/verificar/{hash}`. | Aprobado e implementado en Sprint 3 (`DigitalCertificate.java`, `QrCodeHelper.kt`, `QrPayloadParser.kt` y `qr_payload_parser.dart`). |
 
 <div style="page-break-before: always;"></div>
 
@@ -745,49 +760,76 @@ Feature: Emisión y Descarga de Certificado Digital (HU19)
 
 ### 2.4.3. Product Backlog
 
-**Trazabilidad:** los identificadores de las 30 prioridades se han alineado con la tabla de User Stories de la sección `2.4.1`, consolidando durante la implementación el alcance de cada historia y evitando duplicidades funcionales (como la unificación de postulación rápida bajo `HU21`).
+**Trazabilidad integral:** El Product Backlog consolida los **55 ítems entregables** implementados del producto (`50` User Stories funcionales `HU01`–`HU50` + `5` Technical Stories `TS01`–`TS05`), priorizados estrictamente por valor de negocio (sin iniciar por módulos de autenticación/seguridad) y asignados de manera unívoca a **Sprint 1 (`64 SP`)**, **Sprint 2 (`43 SP`)** y **Sprint 3 (`74 SP`)**, totalizando **181 Story Points** en concordancia exacta con las actas de Sprint Planning del Capítulo IV.
 
-El Product Backlog de BlockVoluntariado reúne y prioriza las principales funcionalidades identificadas a partir de las necesidades de los usuarios, entrevistas, User Stories e Impact Mapping.
-
-Cada elemento del backlog representa una funcionalidad que aporta valor a uno de los segmentos objetivo del proyecto. La prioridad fue establecida considerando la importancia de la funcionalidad para el funcionamiento básico de la plataforma y su relación con los principales objetivos del producto.
-
-Los Story Points representan una estimación relativa del esfuerzo necesario para desarrollar cada User Story, considerando su complejidad, cantidad de componentes involucrados y posibles dependencias técnicas.
-
+Cada elemento del backlog representa una funcionalidad o habilitador técnico verificable dentro del código fuente real del backend Spring Boot, Android Kotlin, Flutter/iOS o Landing Page. Los Story Points utilizan exclusivamente la escala Fibonacci (`2`, `3`, `5`) según complejidad relativa e integración entre capas.
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
-| # Orden | User Story ID | Descripción | Story Points |
-|---:|---|---|---:|
-| 1 | HU07 | Como estudiante, quiero crear una cuenta para utilizar las funcionalidades disponibles dentro de BlockVoluntariado. | 3 |
-| 2 | HU09 | Como usuario registrado, quiero iniciar sesión para acceder a mi información y actividades de voluntariado. | 3 |
-| 3 | HU12 | Como voluntario, quiero actualizar mi perfil para mantener actualizados mis datos, intereses y habilidades. | 3 |
-| 4 | HU01 | Como estudiante, quiero buscar oportunidades de voluntariado según mi perfil para encontrar opciones relacionadas con mis intereses. | 5 |
-| 5 | HU02 | Como estudiante, quiero filtrar los voluntariados por tipo de causa para encontrar actividades que realmente me motiven. | 3 |
-| 6 | HU03 | Como estudiante, quiero filtrar los voluntariados por duración para encontrar actividades compatibles con mi disponibilidad. | 3 |
-| 7 | HU04 | Como estudiante, quiero encontrar voluntariados cercanos a mi ubicación para evitar desplazamientos innecesarios. | 5 |
-| 8 | HU05 | Como estudiante, quiero encontrar voluntariados relacionados con mi carrera universitaria para desarrollar experiencia profesional. | 3 |
-| 9 | HU24 | Como estudiante, quiero consultar los detalles de una actividad antes de inscribirme para conocer sus requisitos, horario, ubicación y organización responsable. | 3 |
-| 10 | HU21 | Como estudiante, quiero postularme rápidamente a una convocatoria para participar en un voluntariado. | 3 |
-| 11 | HU35 | Como ONG, quiero crear y publicar una convocatoria para encontrar voluntarios interesados en participar en mis actividades. | 5 |
-| 12 | HU36 | Como ONG, quiero modificar una convocatoria publicada para mantener actualizada su información. | 3 |
-| 13 | HU37 | Como ONG, quiero cerrar una convocatoria cuando ya no necesite recibir más postulantes. | 2 |
-| 14 | HU39 | Como ONG, quiero revisar los perfiles de los postulantes para seleccionar participantes adecuados. | 5 |
-| 15 | HU41 | Como ONG, quiero aceptar la postulación de un voluntario para incorporarlo oficialmente a una actividad. | 3 |
-| 16 | HU42 | Como ONG, quiero rechazar postulaciones que no cumplan con los requisitos establecidos. | 3 |
-| 17 | HU30 | Como estudiante, quiero recibir notificaciones sobre cambios importantes en mis voluntariados para mantenerme informado. | 3 |
-| 18 | HU29 | Como estudiante, quiero recibir recordatorios antes de una actividad para evitar olvidar mis compromisos. | 3 |
-| 19 | HU15 | Como estudiante, quiero visualizar mis actividades programadas en un calendario para organizar mejor mi tiempo. | 5 |
-| 20 | HU45 | Como ONG, quiero registrar la asistencia de los voluntarios para mantener evidencia de su participación. | 5 |
-| 21 | HU13 | Como voluntario, quiero consultar mi historial de voluntariados para mantener un registro de mis participaciones. | 3 |
-| 22 | HU19 | Como voluntario, quiero descargar un certificado al completar correctamente una actividad para demostrar mi participación. | 5 |
-| 23 | HU18 | Como voluntario, quiero obtener insignias por completar actividades para sentirme motivado a continuar participando. | 5 |
-| 24 | HU33 | Como estudiante, quiero calificar una organización al finalizar un voluntariado para compartir mi experiencia. | 3 |
-| 25 | HU32 | Como estudiante, quiero dejar comentarios después de completar un voluntariado para orientar a futuros participantes. | 3 |
-| 26 | HU46 | Como ONG, quiero evaluar a los voluntarios al finalizar una actividad para registrar información relacionada con su desempeño. | 3 |
-| 27 | HU49 | Como ONG, quiero consultar estadísticas de mis convocatorias para conocer su alcance y participación. | 5 |
-| 28 | HU48 | Como ONG, quiero generar reportes de participación para analizar los resultados obtenidos en mis actividades. | 5 |
-| 29 | HU25 | Como estudiante, quiero recibir recomendaciones basadas en mi perfil para descubrir oportunidades relevantes. | 5 |
-| 30 | HU10 | Como usuario, quiero recuperar mi contraseña mediante correo electrónico para recuperar el acceso a mi cuenta. | 3 |
+| # Orden | Story ID | Tipo | Sprint | Descripción | Story Points |
+|---:|:---:|:---:|:---:|---|---:|
+| 1 | `HU01` | User Story | Sprint 1 | Como estudiante, quiero explorar el catálogo actualizado de convocatorias activas para descubrir oportunidades reales de voluntariado. | 5 |
+| 2 | `HU24` | User Story | Sprint 1 | Como estudiante, quiero revisar el detalle completo de una convocatoria antes de postular para conocer requisitos, horario, mapa, vacantes y reseñas. | 3 |
+| 3 | `HU02` | User Story | Sprint 1 | Como estudiante, quiero filtrar las convocatorias por tipo de causa social para enfocar mi búsqueda en temas que me motiven. | 3 |
+| 4 | `HU03` | User Story | Sprint 1 | Como estudiante, quiero buscar convocatorias por palabra clave de título, descripción, causa o distrito para localizar actividades relevantes. | 3 |
+| 5 | `HU21` | User Story | Sprint 1 | Como estudiante, quiero postularme a una convocatoria abierta con validación previa y reserva automática de cupo para asegurar mi participación. | 5 |
+| 6 | `HU35` | User Story | Sprint 1 | Como ONG, quiero crear convocatorias geolocalizadas con causa, horario, distrito y límite de vacantes para reclutar voluntarios universitarios. | 5 |
+| 7 | `HU38` | User Story | Sprint 1 | Como ONG, quiero consultar todas mis convocatorias publicadas en una vista de proyectos para administrarlas desde un solo lugar. | 3 |
+| 8 | `HU39` | User Story | Sprint 1 | Como ONG, quiero visualizar los postulantes inscritos en una convocatoria junto a su estado actual para iniciar la selección. | 3 |
+| 9 | `HU41` | User Story | Sprint 1 | Como ONG, quiero aceptar la postulación de un voluntario incorporándolo a la actividad y generando una notificación automática. | 3 |
+| 10 | `HU42` | User Story | Sprint 1 | Como ONG, quiero rechazar una postulación liberando automáticamente la vacante reservada para reabrir dicho cupo a otros estudiantes. | 3 |
+| 11 | `HU36` | User Story | Sprint 1 | Como ONG, quiero editar los datos, horarios, ubicación o vacantes de una convocatoria existente para mantener su información vigente. | 3 |
+| 12 | `HU37` | User Story | Sprint 1 | Como ONG, quiero publicar o cerrar manualmente una convocatoria (`PUBLICADA`/`CERRADA`) para habilitar o detener la recepción de postulantes. | 2 |
+| 13 | `HU45` | User Story | Sprint 1 | Como ONG, quiero registrar la asistencia efectiva (`isPresent`) y `certifiedHours` de los participantes aceptados para respaldar su participación. | 5 |
+| 14 | `HU12` | User Story | Sprint 1 | Como estudiante, quiero consultar y editar mi perfil universitario (nombre, apellido, DNI, universidad, código, teléfono, causas y disponibilidad) ante las ONG. | 3 |
+| 15 | `HU07` | User Story | Sprint 1 | Como estudiante, quiero registrarme como `ROLE_STUDENT` aceptando los Términos ACM/IEEE, CIP y Ley 29733 para acceder a la plataforma. | 3 |
+| 16 | `HU08` | User Story | Sprint 1 | Como ONG, quiero registrarme como `ROLE_ORGANIZATION` para habilitar las funciones organizacionales en backend y clientes móviles. | 3 |
+| 17 | `HU09` | User Story | Sprint 1 | Como usuario registrado, quiero iniciar sesión con correo y contraseña obteniendo un token JWT persistido localmente. | 3 |
+| 18 | `HU50` | User Story | Sprint 1 | Como visitante (estudiante u ONG), quiero consultar la Landing Page bilingüe (`en`/`es`) y descargar la aplicación Android desde un canal oficial. | 3 |
+| 19 | `TS01` | Technical | Sprint 1 | Como `Developer`, quiero estructurar la API REST DDD en Spring Boot `4.0.6` (Java 21) con seguridad JWT y OpenAPI 3.1 (`49` rutas / `57` operaciones). | 3 |
+| 20 | `HU22` | User Story | Sprint 2 | Como estudiante, quiero consultar mis postulaciones enviadas y su estado (`PENDIENTE`, `ACEPTADA`, `RECHAZADA`, `CANCELADA`) para hacer seguimiento. | 3 |
+| 21 | `HU10` | User Story | Sprint 2 | Como usuario, quiero recorrer un onboarding introductorio y cerrar sesión con confirmación explícita para proteger mi cuenta. | 2 |
+| 22 | `HU15` | User Story | Sprint 2 | Como estudiante, quiero configurar y actualizar mis causas de interés en el perfil (`preferences`) para reflejar mis áreas de afinidad social. | 3 |
+| 23 | `HU13` | User Story | Sprint 2 | Como estudiante, quiero consultar mi historial cronológico de voluntariados completados para llevar registro de mi participación. | 3 |
+| 24 | `HU44` | User Story | Sprint 2 | Como ONG, quiero crear actividades operativas vinculadas a una convocatoria e iniciarlas o finalizarlas (`PATCH /iniciar`, `.../finalizar`). | 3 |
+| 25 | `HU48` | User Story | Sprint 2 | Como usuario vinculado, quiero consultar la lista de participantes aceptados y su estado de asistencia por actividad (`MisActividades`). | 3 |
+| 26 | `HU17` | User Story | Sprint 2 | Como estudiante, quiero visualizar mi nivel acumulado (`Iniciado`, `Activo`, `Comprometido`, `Líder Social`) y total de horas certificadas. | 3 |
+| 27 | `HU18` | User Story | Sprint 2 | Como estudiante, quiero desbloquear insignias digitales (`bronze`, `silver`, `gold`, `platinum`) según mis horas acumuladas en actividades verificadas. | 3 |
+| 28 | `HU29` | User Story | Sprint 2 | Como usuario, quiero marcar una notificación individual o toda la bandeja como leída para mantener ordenada mi bandeja de entrada. | 2 |
+| 29 | `HU30` | User Story | Sprint 2 | Como usuario, quiero filtrar la bandeja de notificaciones entre todas y únicamente no leídas para priorizar avisos pendientes. | 2 |
+| 30 | `HU31` | User Story | Sprint 2 | Como usuario, quiero consultar y guardar mis preferencias de notificación por tipo de evento desde mi bandeja de ajustes. | 2 |
+| 31 | `HU32` | User Story | Sprint 2 | Como estudiante, quiero redactar un comentario descriptivo tras completar una actividad para brindar retroalimentación sobre la ONG. | 3 |
+| 32 | `HU33` | User Story | Sprint 2 | Como estudiante, quiero calificar con puntuación de 1 a 5 estrellas a la organización responsable tras completar un voluntariado. | 3 |
+| 33 | `HU43` | User Story | Sprint 2 | Como ONG, quiero consultar los datos de perfil de un postulante y emitir avisos informativos a participantes (`POST /api/v1/notificaciones/enviar`). | 2 |
+| 34 | `HU46` | User Story | Sprint 2 | Como ONG, quiero calificar y comentar el desempeño de un voluntario al culminar una actividad para dejar referencia de su participación. | 3 |
+| 35 | `TS02` | Technical | Sprint 2 | Como `Developer`, quiero estructurar la aplicación Flutter/iOS (`Clean Architecture` + `Cupertino Flat UI` + `get_it`) integrada a la API REST. | 3 |
+| 36 | `HU19` | User Story | Sprint 3 | Como estudiante, quiero visualizar los certificados digitales emitidos tras mi asistencia (`verificationHash` SHA-256 y firma `issuerSignature` HMAC-SHA256). | 5 |
+| 37 | `HU20` | User Story | Sprint 3 | Como usuario, quiero visualizar y escanear códigos QR (`CameraX + ML Kit / ZXing` y `mobile_scanner`) contra `/api/v1/certificados/verificar/{hash}` para validar autenticidad. | 5 |
+| 38 | `HU04` | User Story | Sprint 3 | Como estudiante, quiero ordenar las convocatorias según mi distancia GPS actual mediante cálculo Haversine (`Near me`) para reducir traslados. | 5 |
+| 39 | `HU05` | User Story | Sprint 3 | Como estudiante, quiero visualizar las convocatorias geolocalizadas sobre mapas abiertos de OpenStreetMap (`osmdroid` y vista OSM en iOS). | 5 |
+| 40 | `HU06` | User Story | Sprint 3 | Como ONG, quiero geocodificar automáticamente direcciones mediante OpenStreetMap Nominatim al registrar la ubicación de una convocatoria. | 3 |
+| 41 | `HU16` | User Story | Sprint 3 | Como estudiante, quiero consultar convocatorias y favoritos cacheados sin conexión mediante persistencia local (`Room3` en Android y `sqflite` en iOS). | 5 |
+| 42 | `HU27` | User Story | Sprint 3 | Como estudiante, quiero guardar y retirar convocatorias en mi lista local persistida de favoritos entre sesiones. | 3 |
+| 43 | `HU25` | User Story | Sprint 3 | Como estudiante, quiero filtrar rápidamente mi catálogo móvil mediante la vista `Saved / Favoritos`. | 2 |
+| 44 | `HU23` | User Story | Sprint 3 | Como estudiante, quiero cancelar una postulación activa liberando automáticamente el cupo reservado para otros estudiantes. | 3 |
+| 45 | `HU28` | User Story | Sprint 3 | Como usuario, quiero recibir notificaciones automáticas in-app vía polling (20 s) con alerta sonora nativa (`.ogg`/`.caf`). | 5 |
+| 46 | `HU40` | User Story | Sprint 3 | Como ONG, quiero consultar y editar mi perfil institucional persistido (`GET/PUT /api/v1/organizations/me`: `organizationName`, `ruc`, `phoneNumber`, `district`, `address`, `description`, `website`). | 3 |
+| 47 | `HU26` | User Story | Sprint 3 | Como ONG, quiero definir fechas y rangos horarios mediante selectores visuales calculando automáticamente las horas efectivas de la convocatoria. | 3 |
+| 48 | `HU14` | User Story | Sprint 3 | Como usuario, quiero seleccionar ubicaciones desde el catálogo normalizado de distritos del Perú (`PeruDistricts`) para evitar errores de digitación. | 2 |
+| 49 | `HU34` | User Story | Sprint 3 | Como usuario, quiero visualizar la puntuación promedio y reseñas históricas de una organización en el detalle o perfil de proyecto. | 3 |
+| 50 | `HU47` | User Story | Sprint 3 | Como ONG, quiero consultar las evaluaciones acumuladas de los participantes vinculados a una convocatoria (`GET /api/v1/evaluaciones/convocatoria/{id}/participantes`). | 3 |
+| 51 | `HU49` | User Story | Sprint 3 | Como ONG, quiero supervisar el estado operativo de vacantes disponibles, ocupadas y progreso en cada proyecto (`ManageProject`). | 3 |
+| 52 | `HU11` | User Story | Sprint 3 | Como usuario, quiero alternar dinámicamente entre tema Claro/Oscuro y lenguaje bilingüe (`en_US` por defecto / `es_419`) en ambas apps móviles. | 3 |
+| 53 | `TS03` | Technical | Sprint 3 | Como `Developer`, quiero desplegar el backend en Render (Docker `21-jre-noble`) conectado a `Aiven for MySQL 8.4.11` (SSL) con `DemoDataSeeder`. | 5 |
+| 54 | `TS04` | Technical | Sprint 3 | Como `Developer`, quiero consolidar las bases locales `Room3` (`3` tablas) y `sqflite` (`5` tablas) con caché sin fallbacks simulados. | 5 |
+| 55 | `TS05` | Technical | Sprint 3 | Como `Developer`, quiero automatizar los workflows de Firebase App Distribution y validar `18` tests Backend, `19` Android y `20` Flutter/iOS. | 3 |
+
+| Sprint | Rango en Backlog | Cantidad de Ítems | Suma de Story Points | Estado al Cierre TB2 |
+|---|---|:---:|:---:|:---:|
+| **Sprint 1 (TB1)** | `#1` a `#19` (`18` HUs + `TS01`) | 19 | **64 SP** | `100% Done` |
+| **Sprint 2 (AV2)** | `#20` a `#35` (`15` HUs + `TS02`) | 16 | **43 SP** | `100% Done` *(paridades Room3/Render consolidadas en Sprint 3)* |
+| **Sprint 3 (TB2)** | `#36` a `#55` (`17` HUs + `TS03`–`TS05`) | 20 | **74 SP** | `100% Done` |
+| **Total del Producto** | **`HU01`–`HU50` + `TS01`–`TS05`** | **55** | **181 SP** | **`100% Done` + 3 Spikes (`20 h`)** |
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
@@ -822,7 +864,7 @@ El modelo recoge los eventos de negocio de BlockVoluntariado. A continuación se
 
 ![EventStorming: tablero del proyecto](assets/md-images-chapter2/EventStorming.png)
 
-*Figura 2.5.1. Tablero de EventStorming del proyecto (archivo original del equipo).*
+*Figura 2.5.1. Borrador visual consolidado de EventStorming del proyecto en Miro (versión exploratoria inicial previa al refinamiento en 8 Bounded Contexts para TB2).*
 
 #### 2.5.1.1. Candidate Context Discovery
 
@@ -854,10 +896,10 @@ Asimismo, los Candidate Contexts permiten establecer una primera aproximación a
 A partir de la descomposición del dominio, del análisis estratégico y de la implementación real en el backend (`com.bv.platform.*`), se formalizan los **ocho Bounded Contexts** que estructuran la arquitectura de **BlockVoluntariado**:
 
 **1. Identity and Access Management — Identidad y Acceso (Supporting Domain)**
-* **Propósito:** Responsable del ciclo de autenticación, autorización y seguridad de credenciales para estudiantes universitarios, coordinadores de ONGs y administradores.
-* **Entidades y Agregados:** `User`, `Role` (`ROLE_STUDENT`, `ROLE_ORGANIZATION`, `ROLE_ADMIN`), credenciales BCrypt y tokens Bearer JWT.
+* **Propósito:** Responsable del ciclo de registro, autenticación JWT sin estado y autorización para los dos roles operativos de alcance: estudiantes universitarios y ONG o fundaciones sociales.
+* **Entidades y Agregados:** `User`, `Role` (`ROLE_STUDENT`, `ROLE_ORGANIZATION`), credenciales BCrypt y tokens Bearer JWT (`jjwt 0.12.6`).
 * **Eventos Publicados:** `UserRegisteredEvent`, `UserAuthenticatedEvent`, `UserRoleAssignedEvent`.
-* **Límites:** Gestiona la identidad y el token JWT de sesión; no administra la información de perfil personal de voluntarios ni los datos institucionales de cada ONG.
+* **Límites:** Gestiona la identidad y el token JWT de sesión sin estado mediante `WebSecurityConfiguration`; no administra la información de perfil personal de voluntarios ni los datos institucionales de cada ONG *(nota: la enumeración interna `Roles` del código conserva la constante legada `ROLE_ADMIN`, pero ninguna ruta REST ni flujo funcional vigente opera bajo dicho rol)*.
 
 **2. Volunteer Management — Gestión de Voluntarios (Supporting Domain)**
 * **Propósito:** Administra el perfil extendido del voluntario, registrando su documento DNI, universidad, código de estudiante, teléfono, intereses, disponibilidad horaria y horas acumuladas.
@@ -906,46 +948,44 @@ A partir de la descomposición del dominio, del análisis estratégico y de la i
 #### 2.5.1.2. Domain Message Flow Modelling
 La técnica de **Domain Message Flow Modelling** (siguiendo los lineamientos de [DDD Crew – Domain Message Flow Modelling](https://github.com/ddd-crew/domain-message-flow-modelling)) describe la coreografía de mensajes entre actores externos y Bounded Contexts, clasificando cada interacción en **Commands** (acciones imperativas), **Domain Events** (hechos ocurridos) y **Queries** (consultas de lectura).
 
-Se modelan los tres escenarios operacionales más relevantes de la plataforma:
+Se modelan los tres escenarios operacionales nucleares vigentes en el backend y clientes móviles:
 
 ##### Escenario 1: Creación y Publicación de Convocatoria de Voluntariado
 | N.º | Emisor | Tipo de Mensaje | Mensaje / Datos Clave | Contexto Receptor | Efecto en el Negocio |
 |---:|---|---|---|---|---|
-| 1 | Coordinador ONG | **Command** | `CrearConvocatoriaCommand` (título, fechas, cupos, ubicación) | Volunteering Management Core | Crea borrador con validación de datos obligatorios |
-| 2 | Coordinador ONG | **Command** | `PublicarConvocatoriaCommand` (convocatoriaId) | Volunteering Management Core | Valida fechas futuras y activa estado `PUBLICADA` |
-| 3 | Volunteering Core | **Event** | `ConvocatoriaPublicadaEvent` (id, causa, distrito) | Communication & Notifications | Dispara búsqueda reactiva de voluntarios interesados |
-| 4 | Notifications | **Command** | `EnviarAlertaNuevaOportunidadCommand` | Proveedor Push (FCM) | Notifica a voluntarios con perfil compatible |
+| 1 | Coordinador ONG | **Command** | `CreateConvocatoriaCommand` (título, fechas, horario, cupos, distrito, coordenadas) | Volunteering Management Core | Resuelve nombre institucional vía `OrganizationsContextFacade` y crea convocatoria en `BORRADOR` |
+| 2 | Coordinador ONG | **Command** | `PublishConvocatoriaCommand` (`convocatoriaId`) | Volunteering Management Core | Activa el estado `PUBLICADA` habilitando visibilidad pública |
+| 3 | Volunteering Core | **ACL / Call** | `NotificationsContextFacade.notifyAllStudents(...)` | Communication & Notifications | Persiste notificaciones in-app en MySQL (consultadas por los clientes mediante polling cada 20 s; sin servidor FCM externo) |
 
 <div align="center" style="break-inside: avoid;">
   <img src="assets/diagramas/domain-message-flow-escenario-1.jpg" alt="Escenario 1: Creación y Publicación de Convocatoria" width="800" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.5.2.1. Domain Message Flow - Escenario 1: Creación y Publicación de Convocatoria de Voluntariado en Miro.</em></p>
+  <p><em>Figura 2.5.2.1. Borrador inicial en Miro (AV1/TB1): Domain Message Flow - Escenario 1, posteriormente refinado en el diagrama consolidado PlantUML (TB2) sustituyendo notificaciones FCM externas por notificaciones in-app e integrando <code>OrganizationsContextFacade</code>.</em></p>
 </div>
 
-##### Escenario 2: Búsqueda, Postulación y Selección de Voluntario
+##### Escenario 2: Búsqueda, Postulación, Reserva/Liberación de Vacantes y Selección
 | N.º | Emisor | Tipo de Mensaje | Mensaje / Datos Clave | Contexto Receptor | Efecto en el Negocio |
 |---:|---|---|---|---|---|
-| 5 | Estudiante | **Query** | `GetFilteredConvocatoriasQuery` (distrito, causa, horario) | Volunteering Management Core | Retorna catálogo de oportunidades disponibles |
-| 6 | Estudiante | **Command** | `SubmitApplicationCommand` (convocatoriaId, voluntarioId) | Application Management | Registra postulación y verifica no duplicidad |
-| 7 | Application Mgmt | **Event** | `PostulacionEnviadaEvent` (postulacionId, convocatoriaId) | Communication & Notifications | Notifica a la ONG sobre un nuevo postulante |
-| 8 | Coordinador ONG | **Command** | `AcceptApplicantCommand` (postulacionId) | Application Management | Cambia estado a `ACEPTADA` y reserva vacante |
-| 9 | Application Mgmt | **Event** | `PostulacionAceptadaEvent` (postulacionId, voluntarioId) | Participation & Tracking | Inicializa la ficha de participación para la actividad |
+| 4 | Estudiante | **Query** | `GetFilteredConvocatoriasQuery` (`causa`, `distrito`, `estado`) | Volunteering Management Core | Retorna catálogo de oportunidades disponibles (complementado en cliente con búsqueda, favoritos y distancia Haversine) |
+| 5 | Estudiante | **Command** | `CreatePostulacionCommand` (`convocatoriaId`, `volunteerId`, `motivationMessage`) | Application Management | Registra postulación `PENDIENTE`, verifica no duplicidad y invoca `VolunteeringContextFacade.reserveVacancy(...)` |
+| 6 | Coordinador ONG | **Command** | `AcceptPostulacionCommand` / `RejectPostulacionCommand` | Application Management | Cambia estado a `ACEPTADA` o `RECHAZADA`; ante rechazo o cancelación (`CancelPostulacionCommand`) invoca `releaseVacancy(...)` |
+| 7 | Application Mgmt | **ACL / Call** | `NotificationsContextFacade.createNotification(...)` | Communication & Notifications | Emite notificación in-app al coordinador de la ONG o al estudiante según la transición |
 
 <div align="center" style="break-inside: avoid;">
   <img src="assets/diagramas/domain-message-flow-escenario-2.jpg" alt="Escenario 2: Búsqueda, Postulación y Selección de Voluntario" width="800" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.5.2.2. Domain Message Flow - Escenario 2: Búsqueda, Postulación y Selección de Voluntario en Miro.</em></p>
+  <p><em>Figura 2.5.2.2. Borrador inicial en Miro (AV1/TB1): Domain Message Flow - Escenario 2, posteriormente refinado en PlantUML (TB2) incorporando reserva automática de cupo al postular y liberación en rechazo/cancelación.</em></p>
 </div>
 
-##### Escenario 3: Ejecución en Campo, Control de Asistencia y Emisión de Certificado
+##### Escenario 3: Ejecución en Campo, Control de Asistencia y Certificación Verificable
 | N.º | Emisor | Tipo de Mensaje | Mensaje / Datos Clave | Contexto Receptor | Efecto en el Negocio |
 |---:|---|---|---|---|---|
-| 10 | Coordinador ONG | **Command** | `MarcarAsistenciaCommand` (actividadId, voluntarioId, horas) | Participation & Tracking | Registra asistencia con marca de tiempo en MySQL |
-| 11 | Participation Tracking | **Event** | `HorasValidadasEvent` (voluntarioId, actividadId, totalHoras) | Recognition & Certification | Habilita la emisión automática de constancia |
-| 12 | Recognition & Cert | **Event** | `CertificadoGeneradoEvent` (certificadoId, hashFirma, urlPdf) | Communication & Notifications | Genera documento firmado con QR y alerta al alumno |
-| 13 | Estudiante | **Query** | `GetCertificadoByIdQuery` (certificadoId) | Recognition & Certification | Descarga PDF oficial verificado para su portafolio |
+| 8 | Coordinador ONG | **Command** | `RegisterAttendanceCommand` (`actividadId`, `volunteerId`, `isPresent`, `certifiedHours`) | Participation Management | Registra asistencia en campo (`asistencias`) con marca de tiempo y horas acreditadas |
+| 9 | Estudiante / ONG | **Command** | `GenerateCertificateCommand` (`volunteerId`, `convocatoriaId`) | Recognition & Evaluation | Valida asistencia confirmada vía `Participation`, genera `verificationHash` (`SHA-256`) y firma `issuerSignature` (`HMAC-SHA256`) |
+| 10 | Notifications | **ACL / Call** | `NotificationsContextFacade.createNotification(...)` | Communication & Notifications | Notifica al estudiante que su certificado digital verificable ha sido emitido |
+| 11 | Estudiante / ONG | **Query** | `VerifyCertificateQuery` (`verificationHash`) | Recognition & Evaluation | Verifica integridad criptográfica desde la tarjeta o lector QR móvil (`integrityVerified = true`, sin descarga binaria PDF en servidor) |
 
 <div align="center" style="break-inside: avoid;">
   <img src="assets/diagramas/domain-message-flow-escenario-3.jpg" alt="Escenario 3: Ejecución en Campo, Asistencia y Certificación" width="800" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.5.2.3. Domain Message Flow - Escenario 3: Ejecución en Campo, Asistencia y Certificación en Miro.</em></p>
+  <p><em>Figura 2.5.2.3. Borrador inicial en Miro (AV1/TB1): Domain Message Flow - Escenario 3, posteriormente refinado en PlantUML (TB2) reemplazando descarga PDF del servidor por verificación criptográfica <code>SHA-256 + HMAC-SHA256</code> y lectura QR.</em></p>
 </div>
 
 <div align="center" style="break-inside: avoid;">
@@ -958,77 +998,85 @@ Se modelan los tres escenarios operacionales más relevantes de la plataforma:
 #### 2.5.1.3. Bounded Context Canvases
 El **Bounded Context Canvas** ([DDD Crew – Bounded Context Canvas](https://github.com/ddd-crew/bounded-context-canvas)) es un artefacto estructurado que formaliza el alcance, responsabilidades, modelo y contratos de cada contexto acotado.
 
-A continuación, se documentan los Canvases individuales desarrollados en Miro para los Bounded Contexts representativos:
+> **Nota de evolución (TB1 → TB2):** Las capturas `Figura 2.5.3.1` a `Figura 2.5.3.4` reflejan los cuatro **Canvases iniciales elaborados en Miro** durante TB1; en el cierre técnico TB2 dichos contratos fueron actualizados (incorporando cancelación/liberación de vacantes y firma `HMAC-SHA256`) y completados con los **Canvases 5 al 8** para documentar los 8 Bounded Contexts implementados en código.
 
 ##### Canvas 1: Volunteering Management Core (Core Domain)
-* **1. Name & Purpose:** `Volunteering Management Core`. Gobierna el ciclo de vida, configuración de vacantes y publicación de convocatorias de voluntariado social.
-* **2. Strategic Classification:** *Core Domain*. Es el diferenciador estratégico del negocio que conecta la necesidad comunitaria con la oferta de participación ciudadana.
-* **3. Domain Roles:** Administrador del catálogo de oportunidades, regulador de vacantes e intermediario de reglas de publicación.
+* **1. Name & Purpose:** `Volunteering Management Core`. Gobierna el ciclo de vida, configuración de vacantes, horarios y publicación de convocatorias de voluntariado social.
+* **2. Strategic Classification:** *Core Domain*. Es el diferenciador estratégico del negocio que conecta la necesidad comunitaria con la oferta de participación universitaria.
+* **3. Domain Roles:** Gestor del catálogo de oportunidades, regulador de vacantes y cálculo de duración horaria.
 * **4. Inbound Communication:**
   * *Commands:* `CreateConvocatoriaCommand`, `UpdateConvocatoriaCommand`, `PublishConvocatoriaCommand`, `CloseConvocatoriaCommand`.
-  * *Queries:* `GetFilteredConvocatoriasQuery`, `GetConvocatoriaByIdQuery`.
+  * *Queries:* `GetFilteredConvocatoriasQuery`, `GetConvocatoriaByIdQuery`, `GetConvocatoriasByOrganizationIdQuery`.
 * **5. Outbound Communication:**
-  * *Events:* `ConvocatoriaCreadaEvent`, `ConvocatoriaPublicadaEvent`, `VacantesAgotadasEvent`, `ConvocatoriaCerradaEvent`.
-* **6. Ubiquitous Language:** Convocatoria, Vacante, Causa Social, Turno, Modalidad (Presencial / Virtual / Híbrida), Cupo Límite.
+  * *Events / Facades:* `ConvocatoriaCreadaEvent`, `ConvocatoriaPublicadaEvent`, `VacantesAgotadasEvent`, `ConvocatoriaCerradaEvent` (`VolunteeringContextFacade`).
+* **6. Ubiquitous Language:** `Convocatoria`, `Horario`, `Ubicacion`, `Vacante`, `EstadoConvocatoria` (`BORRADOR`, `PUBLICADA`, `CERRADA`), Causa Social, Distrito.
 * **7. Business Decisions & Invariants:**
-  * No se permite publicar convocatorias con fecha de inicio anterior a la fecha actual.
-  * Una convocatoria cerrada o cancelada no puede recibir nuevas postulaciones.
-  * El cupo de vacantes debe ser un entero estrictamente positivo ($>0$).
-* **8. Dependencies & Relationships:** Upstream respecto a `Application Management` mediante patrón *Customer/Supplier*.
+  * Las transiciones permitidas respetan `BORRADOR` → `PUBLICADA` → `CERRADA`.
+  * Una convocatoria cerrada no puede recibir nuevas postulaciones.
+  * El cupo total (`totalVacancies`) debe ser positivo ($>0$) y no menor a `occupiedVacancies`.
+* **8. Dependencies & Relationships:** Upstream respecto a `Application Management` y `Recognition & Evaluation` (*Customer/Supplier*); downstream de `Organization Management` para resolver el nombre institucional.
 
 <div align="center" style="break-inside: avoid;">
   <img src="assets/md-images-chapter2/canvas-volunteering-management.jpg" alt="Bounded Context Canvas: Volunteering Management Core" width="850" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.5.3.1. Bounded Context Canvas - Volunteering Management Core desarrollado en Miro.</em></p>
+  <p><em>Figura 2.5.3.1. Borrador inicial en Miro (TB1): Bounded Context Canvas - Volunteering Management Core, posteriormente actualizado hacia la especificación final TB2.</em></p>
 </div>
 
 ##### Canvas 2: Application Management (Core Domain)
-* **1. Name & Purpose:** `Application Management`. Administra las postulaciones de los estudiantes, el proceso de filtrado de perfiles y la decisión de admisión por parte de las organizaciones.
-* **2. Strategic Classification:** *Core Domain*. Componente crítico de matching entre la demanda de voluntarios y la selección de la ONG.
+* **1. Name & Purpose:** `Application Management`. Administra las postulaciones de los estudiantes, la reserva/liberación automática de cupos y la decisión de admisión por parte de las organizaciones.
+* **2. Strategic Classification:** *Core Domain*. Componente crítico de emparejamiento entre la demanda de voluntarios y la selección de la ONG.
 * **3. Inbound Communication:**
-  * *Commands:* `SubmitApplicationCommand`, `AcceptApplicantCommand`, `RejectApplicantCommand`.
-  * *Queries:* `GetApplicationsByConvocatoriaQuery`, `GetMyApplicationsQuery`.
+  * *Commands:* `CreatePostulacionCommand`, `AcceptPostulacionCommand`, `RejectPostulacionCommand`, `CancelPostulacionCommand`.
+  * *Queries:* `GetPostulacionesByConvocatoriaIdQuery`, `GetPostulacionesByVolunteerIdQuery`, `GetPostulacionByIdQuery`.
 * **4. Outbound Communication:**
-  * *Events:* `PostulacionEnviadaEvent`, `PostulacionAceptadaEvent`, `PostulacionRechazadaEvent`.
-* **5. Ubiquitous Language:** Postulación, Postulante, Solicitud, Admisión, Vacante Reservada, Estado de Postulación (`PENDIENTE`, `ACEPTADA`, `RECHAZADA`).
+  * *Events / Facades:* `PostulacionEnviadaEvent`, `PostulacionAceptadaEvent`, `PostulacionRechazadaEvent`, `PostulacionCanceladaEvent`.
+* **5. Ubiquitous Language:** `Postulacion`, Postulante, Admisión, Vacante Reservada, `EstadoPostulacion` (`PENDIENTE`, `ACEPTADA`, `RECHAZADA`, `CANCELADA`).
 * **6. Business Decisions & Invariants:**
-  * Un estudiante solo puede mantener una postulación activa por convocatoria (evita duplicidad).
-  * Solo el coordinador de la ONG propietaria de la convocatoria está autorizado a aceptar o rechazar postulantes.
-* **7. Dependencies & Relationships:** Downstream de `Volunteering Management Core` (Customer/Supplier) y Upstream de `Participation & Attendance Tracking`.
+  * Un estudiante solo puede mantener una postulación activa por convocatoria (evita duplicidad y retorna conflicto `HTTP 409`).
+  * Al postularse (`CreatePostulacionCommand`) se reserva automáticamente la vacante y se libera al rechazarse o cancelarse.
+* **7. Dependencies & Relationships:** Downstream de `Volunteering Management Core` y `Volunteer Management`; Upstream de `Participation Management`.
 
 <div align="center" style="break-inside: avoid;">
   <img src="assets/md-images-chapter2/canvas-application-management.jpg" alt="Bounded Context Canvas: Application Management" width="850" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.5.3.2. Bounded Context Canvas - Application Management desarrollado en Miro.</em></p>
+  <p><em>Figura 2.5.3.2. Borrador inicial en Miro (TB1): Bounded Context Canvas - Application Management, posteriormente refinado en TB2 con <code>CancelPostulacionCommand</code> y liberación de cupos.</em></p>
 </div>
 
 ##### Canvas 3: Participation Management (Supporting Domain)
-* **1. Name & Purpose:** `Participation Management`. Controla la ejecución operativa en terreno de las actividades de voluntariado, el pase de lista y el cómputo de horas auditables.
-* **2. Strategic Classification:** *Supporting Domain*. Soporte operativo para verificar el cumplimiento real de los voluntarios.
+* **1. Name & Purpose:** `Participation Management`. Controla la ejecución operativa en campo de las actividades de voluntariado, el registro de asistencia (`isPresent`, `certifiedHours`) y el cómputo de horas auditables.
+* **2. Strategic Classification:** *Supporting Domain*. Soporte operativo para verificar la participación efectiva de los voluntarios.
 * **3. Inbound Communication:**
-  * *Commands:* `StartActivityCommand`, `CheckInAttendanceCommand`, `EndActivityCommand`, `ValidateHoursCommand`.
-  * *Queries:* `GetAttendanceListQuery`, `GetVolunteerAccumulatedHoursQuery`.
+  * *Commands:* `CreateActividadCommand`, `StartActividadCommand`, `RegisterAttendanceCommand`, `FinishActividadCommand`.
+  * *Queries:* `GetActividadByIdQuery`, `GetActividadesByConvocatoriaIdQuery`, `GetParticipantsByActividadQuery`.
 * **4. Outbound Communication:**
-  * *Events:* `ActividadIniciadaEvent`, `AsistenciaRegistradaEvent`, `HorasValidadasEvent`.
-* **5. Dependencies & Relationships:** Downstream de `Application Management` y Upstream de `Recognition & Certification`.
+  * *Events:* `ActividadIniciadaEvent`, `AsistenciaRegistradaEvent`, `HorasValidadasEvent`, `ActividadFinalizadaEvent`.
+* **5. Dependencies & Relationships:** Downstream de `Application Management` y Upstream de `Recognition & Evaluation`.
 
 <div align="center" style="break-inside: avoid;">
   <img src="assets/md-images-chapter2/canvas-participation-management.jpg" alt="Bounded Context Canvas: Participation Management" width="850" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.5.3.3. Bounded Context Canvas - Participation Management desarrollado en Miro.</em></p>
+  <p><em>Figura 2.5.3.3. Borrador inicial en Miro (TB1): Bounded Context Canvas - Participation Management, posteriormente refinado hacia la implementación TB2.</em></p>
 </div>
 
 ##### Canvas 4: Recognition and Evaluation (Supporting Domain)
-* **1. Name & Purpose:** `Recognition and Evaluation`. Emisión de constancias digitales firmadas con hash SHA-256, asignación de insignias de gamificación y calificaciones recíprocas.
-* **2. Strategic Classification:** *Supporting Domain*. Reconocimiento del impacto social y convalidación universitaria.
+* **1. Name & Purpose:** `Recognition and Evaluation`. Emisión de constancias digitales con hash `SHA-256` y firma `HMAC-SHA256` verificable vía QR, cálculo de gamificación (niveles e insignias) y evaluaciones recíprocas.
+* **2. Strategic Classification:** *Supporting Domain*. Reconocimiento verificable del impacto social y trazabilidad académica.
 * **3. Inbound Communication:**
-  * *Commands:* `GenerateCertificateCommand`, `AwardBadgeCommand`, `SubmitEvaluationCommand`.
-  * *Queries:* `VerifyCertificateHashQuery`, `GetStudentAchievementsQuery`.
+  * *Commands:* `GenerateCertificateCommand`, `SubmitEvaluacionCommand`.
+  * *Queries:* `VerifyCertificateByHashQuery`, `GetVolunteerCertificatesQuery`, `GetVolunteerAchievementsQuery`, `GetVolunteerHistoryQuery`, `GetEvaluacionesByTargetQuery`.
 * **4. Outbound Communication:**
-  * *Events:* `CertificadoGeneradoEvent`, `InsigniaOtorgadaEvent`, `EvaluacionRegistradaEvent`.
-* **5. Dependencies & Relationships:** Downstream de `Participation Management` (requiere horas validadas).
+  * *Events:* `CertificadoGeneradoEvent`, `InsigniaDesbloqueadaEvent`, `EvaluacionRegistradaEvent`.
+* **5. Dependencies & Relationships:** Downstream de `Participation Management` (exige asistencia efectiva `isPresent = true` y `certifiedHours > 0`), `Volunteering Management Core` y `Organization Management`.
 
 <div align="center" style="break-inside: avoid;">
   <img src="assets/md-images-chapter2/canvas-recognition-evaluation.jpg" alt="Bounded Context Canvas: Recognition and Evaluation" width="850" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.5.3.4. Bounded Context Canvas - Recognition and Evaluation desarrollado en Miro.</em></p>
+  <p><em>Figura 2.5.3.4. Borrador inicial en Miro (TB1): Bounded Context Canvas - Recognition and Evaluation, posteriormente refinado en TB2 con firma <code>HMAC-SHA256</code> y reseñas bidireccionales.</em></p>
 </div>
+
+##### Canvases 5 al 8: Bounded Contexts Complementarios (Cierre TB2)
+| Canvas | Bounded Context | Clasificación | Propósito y Contratos Clave (`Commands` / `Queries` / `ACL`) | Dependencias / Integración |
+|:---:|---|---|---|---|
+| **Canvas 5** | `Identity & Access Management (iam)` | Supporting Domain | Registro (`register/student`, `register/ong`), autenticación JWT (`login`), consulta de usuarios (`/me`, `/{id}`) e `IamContextFacade`. Roles vigentes: `ROLE_STUDENT`, `ROLE_ORGANIZATION`. | **OHS / Published Language (JWT)** hacia todo el sistema; invoca a `Organizations` y `Volunteers` al registrar cuentas. |
+| **Canvas 6** | `Volunteer Management (volunteers)` | Supporting Domain | Gestión de `VolunteerProfile` (`dniDocument`, `universityName`, `studentCode`, `phoneNumber`, `accumulatedHours`, `causes`, `availability`, `preferredModality`) y `VolunteersContextFacade`. | Downstream de `IAM`; provee perfiles e intereses hacia `Application` y `Volunteering`. |
+| **Canvas 7** | `Organization Management (organizations)` | Supporting Domain | Inicialización automática (`defaultForUser`) y actualización de `OrganizationProfile` (`organizationName`, `ruc`, `phoneNumber`, `district`, `address`, `description`, `website`) vía `/api/v1/organizations/me` y `OrganizationsContextFacade`. | Downstream de `IAM`; Upstream de `Volunteering Management Core` y `Recognition & Evaluation`. |
+| **Canvas 8** | `Communication & Notifications (notifications)` | Generic Domain | Persistencia de `Notification` y `NotificationPreference`, marcado de lectura (`/leer`, `/leer-todas`), envío directo (`/enviar`) y `NotificationsContextFacade`. | **Event-Driven / ACL** invocado desde `Volunteering`, `Application`, `Participation` y `Recognition`; consultado vía polling de 20 s por las apps. |
 
 <div style="page-break-before: always;"></div>
 
@@ -1044,12 +1092,13 @@ A continuación, se justifican técnicamente los patrones de integración emplea
 
 | Relación entre Contextos | Patrón DDD | Dirección | Justificación Técnica del Patrón |
 |---|---|:---:|---|
-| `Volunteering Management Core` $\rightarrow$ `Application Management` | **Customer / Supplier (C/S)** | $U \rightarrow D$ | `Volunteering` actúa como proveedor (*Upstream*) publicando la vigencia y cupos de la convocatoria; `Application` actúa como cliente (*Downstream*), dependiendo de estos datos para validar si se aceptan solicitudes. El equipo de convocatorias prioriza los requisitos del flujo de postulación. |
-| `Application Management` $\rightarrow$ `Participation Tracking` | **Customer / Supplier (C/S)** | $U \rightarrow D$ | La gestión de asistencia requiere la lista oficial de postulantes admitidos. `Application` informa el evento `PostulacionAceptada` para que `Participation` inicialice el pase de asistencia. |
-| `Participation Tracking` $\rightarrow$ `Recognition & Certification` | **Customer / Supplier (C/S)** | $U \rightarrow D$ | La emisión de certificados e insignias depende estrictamente de la confirmación auditable de horas cumplidas provista por la asistencia en campo. |
-| `Identity & Access Management` $\rightarrow$ Todos los Contextos | **Open Host Service / Published Language (OHS / PL)** | $U \rightarrow D$ | `IAM` publica un protocolo público estándar basado en API REST y tokens **JSON Web Tokens (JWT)** como lenguaje publicado (`Published Language`). Cualquier contexto downstream valida identidad e claims sin compartir lógica de negocio interna. |
-| `Contextos de Negocio` $\rightarrow$ Servicios Externos (Google Maps, Reniec) | **Anticorruption Layer (ACL)** | $D \rightarrow U$ | Para evitar que los modelos de dominio se contaminen con estructuras de APIs externas de terceros, se implementan capas anticorrupción con traductores (*Adapters / Mappers*) que aíslan las entidades del sistema. |
-| `Contextos de Negocio` $\rightarrow$ `Communication & Notifications` | **Publish / Subscribe (Event-Driven)** | $U \rightarrow D$ | Desacoplamiento asíncrono: los contextos emisores publican eventos de dominio y el contexto de notificaciones reacciona despachando mensajes push sin bloquear transacciones de negocio. |
+| `Organization Management` $\rightarrow$ `Volunteering Management Core` | **Customer / Supplier (C/S)** | $U \rightarrow D$ | `Organization Management` provee vía `OrganizationsContextFacade` el nombre institucional (`organizationName`) y metadatos de la ONG al publicar o listar convocatorias en el núcleo. |
+| `Volunteering Management Core` $\rightarrow$ `Application Management` | **Customer / Supplier (C/S)** | $U \rightarrow D$ | `Volunteering` actúa como proveedor (*Upstream*) exponiendo vigencia y cupos vía `VolunteeringContextFacade` (`reserveVacancy`/`releaseVacancy`); `Application` actúa como cliente (*Downstream*). |
+| `Application Management` $\rightarrow$ `Participation Management` | **Customer / Supplier (C/S)** | $U \rightarrow D$ | La gestión de asistencia requiere la lista oficial de postulantes admitidos. `Application` expone los participantes `ACEPTADA` para sincronizar el pase de asistencia al iniciar una actividad. |
+| `Participation Management` $\rightarrow$ `Recognition & Evaluation` | **Customer / Supplier (C/S)** | $U \rightarrow D$ | La emisión de certificados e insignias depende estrictamente de la confirmación auditable de asistencia efectiva (`isPresent = true` y `certifiedHours > 0`). |
+| `Identity & Access Management` $\rightarrow$ Todos los Contextos | **Open Host Service / Published Language (OHS / PL)** | $U \rightarrow D$ | `IAM` publica un protocolo estándar basado en API REST y tokens **JSON Web Tokens (JWT)** (`Published Language`) junto a `IamContextFacade`; los contextos downstream validan identidad sin compartir lógica interna. |
+| `Clientes Móviles / Negocio` $\rightarrow$ Servicios Externos (**OpenStreetMap & Nominatim**) | **Anticorruption Layer (ACL)** | $D \rightarrow U$ | Para evitar que los modelos de dominio se contaminen con respuestas externas de geocodificación y cartografía abierta, se implementan adaptadores específicos (`NominatimService.kt` y `OsmMapView`). |
+| `Contextos de Negocio` $\rightarrow$ `Communication & Notifications` | **ACL / Desacoplamiento Reactivo (`NotificationsContextFacade`)** | $U \rightarrow D$ | Los contextos emisores invocan `NotificationsContextFacade` y persisten notificaciones in-app en MySQL (consultadas por las apps mediante polling cada 20 s) sin acoplar reglas de negocio ni depender de servidores push externos. |
 
 <div style="page-break-before: always;"></div>
 
@@ -1059,19 +1108,18 @@ A continuación, se justifican técnicamente los patrones de integración emplea
 **Alcance Integral de la Solución:**  
 El sistema de interés en el diagrama de **C4 Model Nivel 1 (Contexto de Sistema)** es la **Plataforma BlockVoluntariado** en su totalidad, entendida como una solución integrada compuesta por la aplicación móvil nativa (Android), la aplicación móvil multiplataforma (Flutter/iOS), la Landing Page web pública, la API de servicios backend (Spring Boot 4.0.6) y la base de datos relacional administrada (Aiven for MySQL).
 
-El sistema permite la interacción coordinada entre los actores humanos clave y los sistemas externos efectivamente integrados en producción:
+El sistema permite la interacción coordinada entre los dos actores humanos finales definidos en el alcance (`1.3`, `2.3.6` y `2.4.1`) y los sistemas externos efectivamente integrados en producción:
 
 1. **Actores Humanos:**
-   * **Estudiante Universitario:** Descubre voluntariados compatibles por causa, distrito y cercanía GPS, postula a convocatorias, registra asistencia y descarga certificados verificables con hash SHA-256 y firma HMAC-SHA256.
-   * **Coordinador de ONG:** Administra el perfil institucional de su organización, publica oportunidades sociales, evalúa candidatos, toma asistencia en campo (incluyendo lectura QR) y emite calificaciones y constancias.
-   * **Administrador de Plataforma:** Supervisa la operación de los servicios y la documentación OpenAPI desplegada.
+   * **Estudiante Universitario (`ROLE_STUDENT`):** Descubre voluntariados compatibles por causa, distrito y cercanía GPS, postula a convocatorias, registra participación y verifica certificados digitales con hash `SHA-256`, firma `HMAC-SHA256` y lectura QR.
+   * **Coordinador de ONG (`ROLE_ORGANIZATION`):** Administra el perfil institucional de su organización, publica oportunidades sociales, evalúa postulantes, registra asistencia en campo (incluyendo lectura QR) y emite evaluaciones y constancias.
 2. **Sistemas Externos Integrados:**
    * **OpenStreetMap & Nominatim:** Cartografía abierta (mosaicos de mapa `osmdroid` y mapas estáticos) junto con geocodificación y geocodificación inversa de direcciones sin llaves propietarias de pago.
    * **Firebase App Distribution:** Canal oficial de distribución de compilaciones de prueba para testers en Android y Flutter mediante workflows de GitHub Actions.
 
 <div align="center">
   <img src="assets/diagramas/c4-contexto.png" alt="Diagrama de Contexto C4 - Plataforma BlockVoluntariado" width="800" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.5.5. Diagrama de Contexto de Arquitectura de Software C4 (Nivel 1) de la Plataforma BlockVoluntariado (código fuente PlantUML actualizado disponible en <code>assets/diagramas/plantuml/c4-contexto.puml</code>).</em></p>
+  <p><em>Figura 2.5.5. Diagrama de Contexto de Arquitectura de Software C4 (Nivel 1) de la Plataforma BlockVoluntariado (código fuente PlantUML en <code>assets/diagramas/plantuml/c4-contexto.puml</code>). <strong>Nota de alcance:</strong> la imagen incluye un tercer nodo legado (<code>Administrador de Plataforma</code>) proveniente de versiones previas; conforme al cierre definitivo del alcance TB2, los únicos actores operativos del sistema son Estudiantes Universitarios (<code>ROLE_STUDENT</code>) y ONG/Fundaciones (<code>ROLE_ORGANIZATION</code>).</em></p>
 </div>
 
 <div style="page-break-before: always;"></div>
@@ -1082,10 +1130,10 @@ El sistema permite la interacción coordinada entre los actores humanos clave y 
 
 En el nivel de contenedores (C4 Nivel 2), la solución integra cinco contenedores propios y dos sistemas externos:
 1. **Landing Page Web (`BlockVoluntariado-website`):** Sitio estático HTML5/CSS3/ES6 alojado en **GitHub Pages**, con iconos SVG inline, traducción bilingüe EN/ES, enlaces a términos ACM/IEEE + CIP y sección de descarga del paquete Android (`Downloads/app-debug.apk`).
-2. **Aplicación Móvil Nativa Android (`BlockVoluntariado-android`):** Desarrollada en **Kotlin 2.4.20** y **Jetpack Compose (Material 3)** con caché local **Room3 (`androidx.room3`)**, consumo REST vía **Retrofit/OkHttp**, GPS (Haversine), **OpenStreetMap (`osmdroid`) + Nominatim** y escáner/generador QR (**CameraX + Google ML Kit + ZXing**).
-3. **Aplicación Móvil Multiplataforma Flutter/iOS (`BlockVoluntariado-iOS`):** Desarrollada en **Flutter 3.50 / Dart 3.13** con estética **Cupertino Flat UI**, inyección de dependencias **GetIt**, caché SQLite (**`sqflite`**), **`geolocator`**, **`mobile_scanner`**, **`qr_flutter`** y alertas sonoras nativas `.caf`.
-4. **Backend REST API (`Blockvoluntariado-platform`):** Servicio **Spring Boot 4.0.6 (Java 21)** estructurado bajo DDD con Spring Security JWT, **49 operaciones OpenAPI 3.1**, firma HMAC-SHA256 e internacionalización (`en_US` / `es_419`).
-5. **Base de Datos Relacional:** **Aiven for MySQL 8.0** con conexión JDBC cifrada por SSL/TLS y pool **HikariCP**.
+2. **Aplicación Móvil Nativa Android (`BlockVoluntariado-android`):** Desarrollada en **Kotlin 2.4.20** y **Jetpack Compose (Material 3)** con caché local **Room3 (`androidx.room3` `3.0.3` / KSP `2.3.6`)**, consumo REST vía **Retrofit 3.0.0 / OkHttp**, GPS (Haversine), **OpenStreetMap (`osmdroid`) + Nominatim** y escáner/generador QR (**CameraX + Google ML Kit + ZXing**).
+3. **Aplicación Móvil Multiplataforma Flutter/iOS (`BlockVoluntariado-iOS`):** Desarrollada en **Flutter (Dart SDK `^3.13.5`)** con estética **Cupertino Flat UI**, inyección de dependencias **GetIt (`^8.0.2`)**, caché SQLite (**`sqflite ^2.4.1`**), **`geolocator`**, **`mobile_scanner`**, **`qr_flutter`** y alertas sonoras nativas `.caf`.
+4. **Backend REST API (`Blockvoluntariado-platform`):** Servicio **Spring Boot 4.0.6 (Java 21)** estructurado bajo DDD con Spring Security JWT (`jjwt 0.12.6`), **49 rutas de API OpenAPI 3.1 (`57` operaciones HTTP REST + redirección `@Hidden GET /`)**, firma `HMAC-SHA256` e internacionalización (`en_US` / `es_419`).
+5. **Base de Datos Relacional:** **Aiven for MySQL 8.4.11** (representada genéricamente como MySQL 8.0 en los diagramas C4 PlantUML) con conexión JDBC cifrada por SSL/TLS y pool **HikariCP**.
 
 <div align="center">
   <img src="assets/md-images-chapter2/ContainerDiagram.png" alt="Diagrama de Contenedores C4 (Nivel 2) - Plataforma BlockVoluntariado" width="850" style="max-width:100%; height:auto;" />
@@ -1097,10 +1145,10 @@ En el nivel de contenedores (C4 Nivel 2), la solución integra cinco contenedore
 #### 2.5.3.3. Software Architecture Deployment Diagrams
 
 La topología física de despliegue vigente para el **Trabajo Final (TB2)** distribuye cada componente sobre infraestructura administrada gratuita con cifrado TLS extremo a extremo:
-* **Render Cloud (`blockvoluntariado-api.onrender.com`):** Ejecuta el contenedor Docker multi-etapa (`eclipse-temurin:21-jre-alpine`, perfil `SPRING_PROFILES_ACTIVE=prod`, puerto `8080` y verificación de salud en `/v3/api-docs`).
-* **Aiven Cloud (`Aiven for MySQL 8.0`):** Base de datos administrada (`defaultdb`) conectada obligatoriamente bajo SSL (`useSSL=true&requireSSL=true`).
+* **Render Cloud (`blockvoluntariado-api.onrender.com`):** Ejecuta el contenedor Docker multi-etapa (`eclipse-temurin:21-jdk-noble` en build y `eclipse-temurin:21-jre-noble` en runtime — etiquetado genéricamente como `21-jre-alpine` en el borrador PlantUML — con `SPRING_PROFILES_ACTIVE=prod`, puerto `8080` y verificación de salud en `/v3/api-docs`).
+* **Aiven Cloud (`Aiven for MySQL 8.4.11`):** Base de datos administrada (`defaultdb`) conectada obligatoriamente bajo SSL (`useSSL=true&requireSSL=true`).
 * **GitHub Pages:** Sirve el sitio web estático y la sección de descarga del instalador APK.
-* **GitHub Actions + Firebase App Distribution:** Compila los artefactos release de Android y Flutter con `API_BASE_URL=https://blockvoluntariado-api.onrender.com/api/` y distribuye versiones de prueba al grupo `testers`.
+* **GitHub Actions + Firebase App Distribution:** Compila y distribuye builds release de prueba al grupo `testers` mediante **Firebase App Distribution** en **Android** (`app-release.apk`) y **Flutter (`BlockVoluntariado-iOS`, artefacto Android `app-release.apk` compilandose en runner Ubuntu con JDK 17)**.
 * **Dispositivos Físicos Móviles (Android e iOS/Flutter):** Consumen el API REST en Render y los servicios externos de **OpenStreetMap & Nominatim** por HTTPS.
 
 <div align="center">
@@ -1129,18 +1177,21 @@ El diseño táctico de la plataforma materializa los **ocho Bounded Contexts** d
 
 #### 2.6.1.2. Interface Layer
 
+La capa de interfaces expone endpoints REST protegidos transversalmente mediante autenticación Bearer JWT sin estado (`WebSecurityConfiguration`, `.anyRequest().authenticated()` salvo rutas públicas `/api/v1/auth/**`, `/api/v1/authentication/**`, `/v3/api-docs/**` y `/swagger-ui/**`). En `OrganizationsController` se verifica adicionalmente la coincidencia del usuario autenticado (`authUserId.equals(userId)`) al actualizar el perfil de la organización; en el resto de los controladores de negocio las operaciones requieren sesión JWT autenticada sin anotaciones `@PreAuthorize` explícitas por método, gobernando la vista de cada rol desde las pantallas móviles y validaciones de aplicación.
+
 * `ConvocatoriasController` (`/api/v1/convocatorias`):
-  * `POST /api/v1/convocatorias`: Crear convocatoria (`ROLE_ORGANIZATION`).
-  * `GET /api/v1/convocatorias`: Catálogo de convocatorias con filtros (`causa`, `distrito`, `estado`, `duracion`).
+  * `POST /api/v1/convocatorias`: Crear convocatoria (flujo `ROLE_ORGANIZATION`).
+  * `GET /api/v1/convocatorias`: Catálogo de convocatorias con filtros (`causa`, `distrito`, `estado`; acepta además el parámetro opcional `duracion`, mientras el cálculo y ordenamiento horario efectivo se resuelve con `ScheduleDurationUtils` en cliente y dominio).
   * `GET /api/v1/convocatorias/{convocatoriaId}`: Detalle de la oportunidad.
   * `PUT /api/v1/convocatorias/{convocatoriaId}`: Actualizar convocatoria abierta.
   * `PATCH /api/v1/convocatorias/{convocatoriaId}/publicar`: Publicar convocatoria (`BORRADOR` $\rightarrow$ `PUBLICADA`).
   * `PATCH /api/v1/convocatorias/{convocatoriaId}/cerrar`: Cerrar convocatoria (`CERRADA`).
   * `GET /api/v1/convocatorias/organization/{organizationId}`: Listar convocatorias propias de la ONG.
 * `PostulacionesController`:
-  * `POST /api/v1/convocatorias/{convocatoriaId}/postulaciones`: Registrar postulación con mensaje de motivación y reserva automática de vacante (`ROLE_STUDENT`).
-  * `GET /api/v1/convocatorias/{convocatoriaId}/postulantes`: Listar postulantes (`ROLE_ORGANIZATION`).
+  * `POST /api/v1/convocatorias/{convocatoriaId}/postulaciones`: Registrar postulación con mensaje de motivación y reserva automática de vacante (flujo `ROLE_STUDENT`).
+  * `GET /api/v1/convocatorias/{convocatoriaId}/postulantes`: Listar postulantes de una convocatoria (flujo `ROLE_ORGANIZATION`).
   * `GET /api/v1/volunteers/{volunteerId}/postulaciones`: Listar postulaciones de un voluntario.
+  * `GET /api/v1/postulaciones/{postulacionId}`: Consultar el detalle de una postulación específica.
   * `PATCH /api/v1/postulaciones/{postulacionId}/aceptar`: Aceptar voluntario.
   * `PATCH /api/v1/postulaciones/{postulacionId}/rechazar`: Rechazar postulación y liberar vacante.
   * `PATCH /api/v1/postulaciones/{postulacionId}/cancelar`: Cancelar postulación y liberar vacante.
@@ -1182,23 +1233,28 @@ En esta sección se detallan los diagramas de nivel de código correspondientes 
 
 ##### 2.6.1.6.2. Bounded Context Database Design Diagram
 <div align="center">
-  <img src="assets/md-images-chapter2/BC1DatabaseDesignDiagram.png" alt="Diagrama Entidad-Relación de Base de Datos MySQL 8.0 / Aiven SSL" width="850" style="max-width:100%; height:auto;" />
-  <p><em>Figura 2.6.3. Diagrama entidad-relación de las 12 tablas de base de datos MySQL 8.0 / Aiven SSL renderizado desde PlantUML (código fuente en <code>assets/diagramas/plantuml/database-schema-er.puml</code>).</em></p>
+  <img src="assets/md-images-chapter2/BC1DatabaseDesignDiagram.png" alt="Diagrama Entidad-Relación de Base de Datos MySQL 8.4.11 / Aiven SSL" width="850" style="max-width:100%; height:auto;" />
+  <p><em>Figura 2.6.3. Diagrama entidad-relación de las <strong>13 tablas</strong> relacionales en Aiven for MySQL 8.4.11 SSL renderizado desde PlantUML (código fuente en <code>assets/diagramas/plantuml/database-schema-er.puml</code>): <code>users</code>, <code>roles</code>, <code>user_roles</code>, <code>volunteer_profiles</code>, <code>organization_profiles</code>, <code>convocatorias</code>, <code>postulaciones</code>, <code>actividades</code>, <code>asistencias</code>, <code>certificados_digitales</code>, <code>evaluaciones</code>, <code>notificaciones</code> y <code>notification_preferences</code>.</em></p>
 </div>
+
+> **Conciliación exacta con las entidades JPA reales y almacenamiento local móvil (TB2):**
+> * **Backend MySQL / Hibernate (`*PersistenceEntity.java`):** El diagrama ER sintetiza las columnas de negocio de las 13 tablas, mientras que en el código Java real **12 de las 13 tablas** (todas excepto `roles`) heredan de `AuditableAbstractPersistenceEntity`, añadiendo columnas automáticas de auditoría (`created_at`, `updated_at`); asimismo, las longitudes exactas declaradas en `@Column(length = ...)` incluyen `users.username (150)`, `users.password (120)`, `volunteer_profiles.dni_document (15)`, `student_code (20)`, `phone_number (20)`, `organization_profiles.description (1000)` y `convocatorias.cause_type (80)`.
+> * **Caché Offline Android (`Room3` `androidx.room3` `3.0.3` / `AppDatabase.kt`):** Persiste **3 tablas locales** SQLite (`convocatorias`, `favorite_convocatorias`, `volunteer_profiles`).
+> * **Caché Offline Flutter/iOS (`sqflite ^2.4.1` / `app_database.dart`):** Persiste **5 tablas locales** SQLite (`convocatorias`, `favorites`, `user_favorites`, `volunteer_profile`, `applications`).
 
 ### 2.6.2. Bounded Contexts Complementarios Implementados en el Ecosistema
 
 Para cubrir los **ocho Bounded Contexts** implementados en el código Java del backend (`com.bv.platform.*`), el diseño táctico de `2.6.1` (*Volunteering Management Core* junto con *Application Management*) se complementa con los seis Bounded Contexts siguientes:
-* **Identity & Access Management (`iam`):** Agregado `User`, entidad `Role` (`ROLE_STUDENT`, `ROLE_ORGANIZATION`, `ROLE_ADMIN`), hashing BCrypt, tokens Bearer JWT (`jjwt 0.12.6`), `IamContextFacade` y controladores `AuthController`, `AuthenticationController`, `RolesController` y `UsersController`.
-* **Volunteer Management (`volunteers`):** Agregado `VolunteerProfile` (incluyendo actualización de `dniDocument`, universidad, código, teléfono, horas acumuladas y preferencias), `VolunteersContextFacade` y `VolunteersController`.
+* **Identity & Access Management (`iam`):** Agregado `User`, entidad `Role` (operando en alcance con `ROLE_STUDENT` y `ROLE_ORGANIZATION`), hashing BCrypt, tokens Bearer JWT (`jjwt 0.12.6`), `IamContextFacade` y controladores `AuthController` (`/register/student`, `/register/ong`, `/login`, `/password-recovery` que verifica existencia de cuenta sin despacho SMTP externo), `AuthenticationController` (`/sign-in`, `/sign-up`), `RolesController` y `UsersController` (`/`, `/{id}`, `/me`).
+* **Volunteer Management (`volunteers`):** Agregado `VolunteerProfile` (incluyendo `firstName`, `lastName`, `dniDocument`, `universityName`, `studentCode`, `phoneNumber`, `accumulatedHours`, `causes`, `availability` y `preferredModality`), `VolunteersContextFacade` y `VolunteersController` (`/profile`, `/{volunteerId}/profile`, `/{volunteerId}/preferences`, `/by-user/{userId}`, `/me`).
 * **Organization Management (`organizations`):**
   * **Domain Layer:** Agregado `OrganizationProfile` (`id`, `userId`, `organizationName`, `ruc`, `phoneNumber`, `district`, `address`, `description`, `website`) y puerto `OrganizationProfileRepository`.
   * **Application Layer:** `OrganizationProfileService` y `OrganizationProfileServiceImpl` (inicialización automática `defaultForUser` y actualización validada).
   * **Infrastructure Layer:** `OrganizationProfilePersistenceEntity`, `OrganizationProfilePersistenceRepository`, `OrganizationProfilePersistenceAssembler` y `OrganizationProfileRepositoryImpl`.
-  * **Interfaces & ACL:** `OrganizationsController` (`/api/v1/organizations/me`, `/api/v1/organizations/{userId}/profile` con `OrganizationProfileResource` y `UpdateOrganizationProfileResource`) y `OrganizationsContextFacade`.
-* **Participation Management (`participation`):** Agregado `ActividadVoluntariado`, entidad `AttendanceRecord`, sincronización automática de postulantes aceptados al iniciar actividad (`PATCH /iniciar`), registro individual o masivo de asistencia y finalización (`PATCH /finalizar`) mediante `ActividadesController`.
-* **Recognition & Evaluation (`recognition`):** Agregados `DigitalCertificate` (con `verificationHash` SHA-256 + `issuerSignature` HMAC-SHA256 y verificación obligatoria de asistencia completada) y `Evaluacion` (reseñas bidireccionales ONG $\leftrightarrow$ Voluntario con resolución de nombres), expuestos en `CertificadosController` y `EvaluacionesController`.
-* **Communication & Notifications (`notifications`):** Agregados `Notification` y `NotificationPreference`, despachados reactivamente vía `NotificationsContextFacade` en eventos de publicación, postulación, actividad, certificación y evaluación, expuestos en `NotificationsController` (`/leer`, `/leer-todas`, `/preferencias-notificaciones`, `/enviar`).
+  * **Interfaces & ACL:** `OrganizationsController` (`/api/v1/organizations/me`, `/api/v1/organizations/{userId}/profile` con validación de propiedad `authUserId.equals(userId)`) y `OrganizationsContextFacade`.
+* **Participation Management (`participation`):** Agregado `ActividadVoluntariado`, entidad `AttendanceRecord` (`isPresent`, `certifiedHours`, `checkInTime`, `supervisorNotes`), sincronización automática de postulantes aceptados al iniciar actividad (`PATCH /iniciar`), registro individual o masivo de asistencia y finalización (`PATCH /finalizar`) mediante `ActividadesController`.
+* **Recognition & Evaluation (`recognition`):** Agregados `DigitalCertificate` (`verificationHash` SHA-256 + `issuerSignature` HMAC-SHA256, `accreditedHours`, ruta lógica de metadato `pdfDownloadUrl` y verificación obligatoria de asistencia completada, sin endpoint de descarga binaria PDF en servidor), `Evaluacion` (reseñas bidireccionales ONG $\leftrightarrow$ Voluntario con `tipoEvaluador`) y gamificación (`GamificationQueryServiceImpl`: niveles `Iniciado`, `Activo`, `Comprometido`, `Líder Social`; insignias `bronze`, `silver`, `gold`, `platinum`), expuestos en `CertificadosController` y `EvaluacionesController`.
+* **Communication & Notifications (`notifications`):** Agregados `Notification` y `NotificationPreference`, despachados reactivamente vía `NotificationsContextFacade` en eventos de publicación, postulación, actividad, certificación y evaluación, expuestos en `NotificationsController`: `GET /api/v1/usuarios/{userId}/notificaciones`, `PATCH /api/v1/notificaciones/{notificacionId}/leer`, `PATCH /api/v1/usuarios/{userId}/notificaciones/leer-todas`, `GET/PUT /api/v1/usuarios/{userId}/preferencias-notificaciones` y `POST /api/v1/notificaciones/enviar`.
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
@@ -1210,7 +1266,7 @@ Para cubrir los **ocho Bounded Contexts** implementados en el código Java del b
 
 #### 3.1.1.1. General Style Guidelines
 
-El diseño visual de BlockVoluntariado busca facilitar la interacción de estudiantes universitarios y organizaciones sociales. Para el TB1 se analizaron 27 pantallas exportadas de Figma que ilustran procesos de autenticación, perfil, descubrimiento de convocatorias, gestión de postulaciones, control de asistencia y reconocimiento. Las pantallas constituyen **propuestas visuales**; su presencia en Figma no acredita que el flujo esté implementado o probado.
+El diseño visual de BlockVoluntariado busca facilitar la interacción de estudiantes universitarios y organizaciones sociales. Como punto de partida en TB1 se elaboraron 27 pantallas exploratorias en Figma que ilustraron los flujos iniciales de autenticación, perfil, descubrimiento, postulaciones, asistencia y reconocimiento; dichas pantallas constituyeron **borradores visuales iniciales** posteriormente refinados hacia la implementación final **Flat UI (TB2)**.
 
 **Identidad y comunicación.** El onboarding utiliza una ilustración de colaboración y el mensaje «Conecta tu talento con causas que importan», asociando el producto con participación social. Los textos de las interfaces son breves y orientados a acciones concretas como «Empezar», «Entrar», «Crear nueva convocatoria», «Postularme ahora» y «Guardar asistencia». Se busca un tono cercano para el voluntario y claro para las tareas administrativas de las ONG.
 
@@ -1221,13 +1277,13 @@ El diseño visual de BlockVoluntariado busca facilitar la interacción de estudi
     />
 </div>
 
-*Figura 3.1. Propuesta de onboarding de BlockVoluntariado. Fuente: diseño del equipo en Figma.*
+*Figura 3.1. Borrador inicial en Figma (TB1): propuesta preliminar de onboarding de BlockVoluntariado. Fuente: diseño exploratorio del equipo en Figma.*
 
-**Colores.** En las pantallas de onboarding, registro, perfil, descubrimiento y convocatorias predominan un azul oscuro en barras y acciones secundarias, naranja en botones de acción principal y etiquetas destacadas, fondos claros y tarjetas blancas. En los diseños de seguimiento, asistencia, logros y notificaciones aparecen además verde para confirmaciones, rojo para rechazos o errores y tonos neutros. Los códigos HEX definitivos deberán verificarse con los estilos o variables del archivo de Figma; no deben deducirse únicamente de las capturas PNG.
+**Colores.** Partiendo de los bocetos en Figma, el sistema visual definitivo TB2 consolidó una paleta institucional de alto contraste especificada en el **Anexo A**: azul institucional (`#014F92`), naranja de acción (`#FE6802`), acento informativo (`#0866C6`), fondo neutro claro (`#F5F7FA`), superficies en tarjetas blancas (`#FFFFFF`) y texto principal oscuro (`#111827`) con soporte de modo oscuro (`#0F172A` / `#1E293B`), además de verde (`#16A34A`) y rojo (`#DC2626`) para estados de aceptación, asistencia y cancelación/rechazo.
 
-**Tipografía.** Se observa una jerarquía entre títulos, subtítulos, etiquetas de formularios, textos de tarjetas y botones. Las capturas no permiten identificar con certeza la familia tipográfica ni todos sus pesos. El equipo incorporará esos valores desde las propiedades del archivo de Figma antes de cerrar el sistema tipográfico.
+**Tipografía.** El diseño final unifica la jerarquía tipográfica mediante familias nativas sans-serif optimizadas para legibilidad móvil (`Roboto / Sans` en Android Jetpack Compose y `SF Pro / Cupertino` en Flutter/iOS; `Plus Jakarta Sans / system-ui` en Web), diferenciando encabezados en seminegrita (`18–22 sp`), etiquetas de formulario (`13–14 sp`) y cuerpo legible (`14–16 sp`).
 
-**Componentes y espaciado.** Se emplean tarjetas con bordes y esquinas redondeadas, campos de formulario con etiqueta visible, botones destacados, chips de categorías, listas, pestañas y navegación inferior. La repetición visual de estos elementos favorece la consistencia. La escala exacta de espaciado, los radios de borde y las dimensiones de controles deberán extraerse de los diseños originales.
+**Componentes y espaciado.** Se emplean tarjetas planas sin elevación excesiva con esquinas redondeadas (`12 dp`), retícula base de `8 dp`, campos de formulario con etiqueta visible, chips filtrables, listas agrupadas y barra inferior de navegación. Esta estandarización reemplazó el prototipo preliminar por componentes reutilizables verificables en `BvUi.kt` (Android), `ui_components.dart` / `theme.dart` (Flutter/iOS) y `css/` (Landing Page).
 
 <div align="center">
     <img
@@ -1236,7 +1292,7 @@ El diseño visual de BlockVoluntariado busca facilitar la interacción de estudi
     />
 </div>
 
-*Figura 3.2. Uso de campos, etiquetas y botón de acción en el perfil. Fuente: diseño del equipo en Figma.*
+*Figura 3.2. Borrador inicial en Figma (TB1): uso preliminar de campos, etiquetas y botón de acción en el perfil. Fuente: diseño exploratorio del equipo en Figma.*
 
 **Accesibilidad y coherencia.** En la versión final se estandarizaron los estilos hacia una línea **Flat UI sin emojis**, unificando la paleta institucional (`#014F92`, `#FE6802`, `#F5F7FA`), la iconografía vectorial monocromática (`Material Icons` en Android, `CupertinoIcons` en Flutter iOS y SVG inline en Web), contraste accesible y etiquetas semánticas (`contentDescription` / `Semantics` / `aria-label`).
 
@@ -1259,24 +1315,24 @@ El contenido se estructura combinando esquemas organizacionales y visuales adapt
 
 #### 3.1.2.2. Labelling Systems
 
-Las etiquetas fueron estandarizadas en **inglés (`en_US`) como idioma predeterminado** y **español latinoamericano (`es_419`)** como idioma alternable, eliminando emojis informales y empleando iconografía vectorial monocromática (`Material Icons`, `CupertinoIcons` y SVG inline):
+Las etiquetas fueron estandarizadas en **inglés (`en_US`) como idioma predeterminado** y **español latinoamericano (`es_419`)** como idioma alternable (con algunas etiquetas secundarias de registro/actividades en español integradas progresivamente al conmutador global), eliminando emojis informales y empleando iconografía vectorial monocromática (`Material Icons`, `CupertinoIcons` y SVG inline):
 
 | Producto | Módulos / Destinos de Navegación | Etiquetas Principales (EN / ES) |
 |---|---|---|
-| **Landing Page** | Encabezado y secciones `#oportunidades`, `#como-funciona`, `#impacto`, `#ongs`, `#nosotros`, `#faq`, `#contacto`, `#about-the-product`, `#about-the-team` | *Opportunities / Oportunidades*, *How it works / Cómo funciona*, *Impact / Impacto*, *NGOs / ONGs*, *About us / Nosotros*, *Download App / Descargar App*, *Terms & Conditions*, *Privacy Policy* |
-| **App Android (`NavigationItem.kt`)** | Barra inferior y top bar con campana de notificaciones | Estudiante: *Explore / Explorar*, *Applications / Postulaciones*, *Activities / Actividades*, *Profile / Perfil*.<br>ONG: *Explore / Explorar*, *My Projects / Mis Proyectos*, *Activities / Actividades*, *Profile / Perfil*. |
-| **App Flutter/iOS (`main_page.dart`)** | Barra inferior Cupertino y cabecera `BvIosHeader` | Estudiante: *Explore / Explorar*, *Applied / Postulaciones*, *Verify / Certificados*, *Profile / Perfil*.<br>ONG: *Explore / Explorar*, *My Projects / Mis Proyectos*, *Activities / Actividades*, *Verify / Verificar*, *Profile / Perfil*. |
+| **Landing Page** | Encabezado y secciones `#inicio`, `#oportunidades`, `#como-funciona`, `#impacto`, `#ongs`, `#nosotros`, `#faq`, `#contacto`, `#about-the-product`, `#about-the-team` | *Home / Inicio*, *Opportunities / Oportunidades*, *How it works / Cómo funciona*, *Impact / Impacto*, *NGOs / ONGs*, *About us / Nosotros*, *Download App / Descargar App*, *Terms & Conditions*, *Privacy Policy* |
+| **App Android (`NavigationItem.kt`)** | Barra inferior de 4 destinos por rol (certificados e insignias integrados dentro de *Perfil*) y top bar con campana de notificaciones | Estudiante: *Explore / Explorar*, *Applications / Postulaciones*, *Activities / Actividades*, *Profile / Perfil*.<br>ONG: *Explore / Explorar*, *My Projects / Mis Proyectos*, *Activities / Actividades*, *Profile / Perfil*. |
+| **App Flutter/iOS (`main_page.dart`)** | Barra inferior Cupertino (4 destinos para Estudiante, 5 para ONG con pestaña directa *Verify*) y cabecera `BvIosHeader` | Estudiante: *Explore / Explorar*, *Applied / Postulaciones*, *Verify / Certificados*, *Profile / Perfil*.<br>ONG: *Explore / Explorar*, *My Projects / Mis Proyectos*, *Activities / Actividades*, *Verify / Verificar*, *Profile / Perfil*. |
 
 #### 3.1.2.3. SEO Tags and Meta Tags
 
-En la experiencia web (`BlockVoluntariado-website/index.html`) y en los metadatos de empaquetado móvil (ASO — *App Store Optimization*), se definen los siguientes elementos implementados y configurados:
+En la experiencia web (`BlockVoluntariado-website/index.html`) y en los metadatos de empaquetado móvil (ASO — *App Store Optimization*), se encuentran implementados y configurados en producción los siguientes elementos:
 
-* **SEO Tags y Meta Tags de Landing Page (`index.html`):**
+* **SEO Tags y Meta Tags implementados en la Landing Page (`index.html`):**
   * `<title>`: `BlockVoluntariado | Your time can change a story`
   * `<meta name="description">`: `"BlockVoluntariado connects students, volunteers and organizations with flexible, verified opportunities that create real impact."`
   * `<meta name="viewport">`: `"width=device-width, initial-scale=1.0"`
-  * `<meta name="keywords">` *(metadato objetivo SEO)*: `"university volunteering, NGO Peru, digital certificates, HMAC-SHA256 verification, student impact"`
-  * `<meta name="author">` *(metadato objetivo SEO)*: `"BlockVoluntariado Team (AlmasEnAccion - UPC)"`
+  * `<meta name="keywords">`: `"university volunteering, NGO Peru, digital certificates, HMAC-SHA256 verification, student impact"`
+  * `<meta name="author">`: `"BlockVoluntariado Team (AlmasEnAccion - UPC)"`
   * *Atributos de accesibilidad web:* `lang="en"` dinámico con `js/i18n.js`, `aria-label` en navegación y selector de tema, y etiquetas semánticas `<header>`, `<section>`, `<article>` y `<footer>`.
 * **Elementos ASO de Aplicaciones Móviles (`AndroidManifest.xml`, `strings.xml`, `pubspec.yaml`, `Info.plist`):**
   * **App Title (`app_name` / `CFBundleDisplayName`):** `BlockVoluntariado`
@@ -1288,19 +1344,19 @@ En la experiencia web (`BlockVoluntariado-website/index.html`) y en los metadato
 #### 3.1.2.4. Searching Systems
 
 Cada interfaz provee mecanismos concretos de búsqueda y filtrado adaptados al contexto de uso:
-* **Landing Page (`js/search.js`):** Barra de búsqueda interactiva (`#searchInput`) con filtrado en tiempo real por título, causa o institución y chips rápidos (`All`, `Near me`, `Under 2 h`, `My degree`, `Environment`).
+* **Landing Page (`js/search.js`):** Barra de búsqueda interactiva (`#searchInput`) con filtrado en tiempo real por título, causa o distrito y chips rápidos (`All / Todo`, `Near me / Cerca de mí`, `Under 2 h / Menos de 2 h`, `My degree / Mi carrera`, `Environment / Ambiente`, `In person / Presencial`).
 * **Apps Móviles (Android e iOS/Flutter):**
-  * Búsqueda por texto libre sobre título, descripción, distrito y organización.
-  * Filtros por **causa social**, **distrito oficial del Perú (`PeruDistricts`)** y **disponibilidad/horario**.
-  * Filtro geográfico **cercano por GPS (`Near me`)** mediante distancia euclidiana esférica **Haversine** (`DistanceCalculator` / `LocationService`), apoyado por visualización de ubicación en **OpenStreetMap** (`osmdroid` en Android y mapa estático OSM en Flutter/iOS) y geocodificación con **Nominatim**.
-  * **Verificación de certificados:** Búsqueda directa por hash SHA-256 o escaneo instantáneo de código **QR** con **CameraX + ML Kit** (Android) y **`mobile_scanner`** (Flutter/iOS).
+  * Búsqueda reactiva por texto libre sobre título, descripción, causa social y distrito.
+  * Filtros por **tipo de causa social** y oportunidades guardadas como **favoritas (`Saved`)**.
+  * Filtro geográfico **cercano por GPS (`Near me`)** mediante distancia euclidiana esférica **Haversine** (`DistanceCalculator` / `LocationService`), apoyado por visualización de ubicación en **OpenStreetMap** (`osmdroid` en Android y mapa estático OSM en Flutter/iOS), geocodificación con **Nominatim** y selector normalizado de distritos del Perú (`PeruDistricts`) en perfiles y creación/edición de proyectos.
+  * **Verificación de certificados:** Búsqueda directa por hash `SHA-256` o escaneo instantáneo de código **QR** con **CameraX + ML Kit / ZXing** (Android) y **`mobile_scanner`** (Flutter/iOS).
 
 #### 3.1.2.5. Navigation Systems
 
-La navegación se ha unificado en los tres productos para garantizar transiciones predecibles y accesibles:
-* **Landing Page:** Barra superior fija (`#header`) con anclas suaves a cada sección, menú colapsable móvil (`#menuBtn`), selector de tema claro/oscuro (`#themeBtn`), selector de idioma EN/ES, botones de descarga directa de `Downloads/app-debug.apk` y enlaces legales en pie de página hacia `html/terms.html` y `html/privacy.html`.
-* **Aplicación Android (`DiscoveryNavGraph` + `MainNavigationBar`):** Barra inferior de 4 destinos por rol (`Explorar`, `Postulaciones`/`Mis Proyectos`, `Actividades`, `Perfil`), botón de campana superior para abrir `NotificationsInboxScreen`, flecha de retorno estándar y diálogos modales de detalle, creación de proyectos, asistencia y verificación QR.
-* **Aplicación Flutter/iOS (`Mainpage` + `BvIosHeader`):** `BottomNavigationBar` adaptada por rol (4 pestañas para Estudiante y 5 para ONG con acceso directo a *Verify / Certificates*), encabezados estilo Cupertino con botón de retorno inline (`<` chevron), listas `InsetGrouped` y navegación sin emojis respetando `SafeArea`.
+La navegación se ha estructurado en los tres productos para garantizar transiciones predecibles y accesibles:
+* **Landing Page:** Barra superior fija (`#header`) con anclas suaves a cada sección, menú colapsable móvil (`#menuBtn`), selector de tema claro/oscuro (`#themeBtn`), selector de idioma EN/ES (`#langBtn`), botones de descarga directa de `Downloads/app-debug.apk` y enlaces legales en pie de página hacia `html/terms.html` y `html/privacy.html`.
+* **Aplicación Android (`DiscoveryNavGraph` + `MainNavigationBar`):** Barra inferior de 4 destinos por rol (`Explore`, `Applications`/`My Projects`, `Activities`, `Profile`), botón de campana superior para abrir `NotificationsInboxScreen`, selector `AppearanceControls` (`EN`/`ES` y tema Claro/Oscuro), flecha de retorno estándar y acceso a certificados/logros e historial desde Perfil.
+* **Aplicación Flutter/iOS (`Mainpage` + `BvIosHeader`):** Barra inferior Cupertino (`CupertinoTabBar` / navegación adaptada por rol: 4 pestañas para Estudiante y 5 para ONG con pestaña directa *Verify*), encabezados estilo Cupertino con botón de retorno inline (`<` chevron) y selector EN/ES/tema, listas `InsetGrouped` y navegación sin emojis respetando `SafeArea`.
 
 <div align="center">
     <img
@@ -1309,7 +1365,7 @@ La navegación se ha unificado en los tres productos para garantizar transicione
     />
 </div>
 
-*Figura 3.3. Pantalla de descubrimiento de voluntariados. Fuente: diseño del equipo en Figma.*
+*Figura 3.3. Borrador inicial en Figma (TB1): pantalla preliminar de descubrimiento de voluntariados. Fuente: diseño exploratorio del equipo en Figma.*
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 <div align="center">
@@ -1319,7 +1375,7 @@ La navegación se ha unificado en los tres productos para garantizar transicione
     />
 </div>
 
-*Figura 3.4. Formulario secuencial para crear una convocatoria. Fuente: diseño del equipo en Figma.*
+*Figura 3.4. Borrador inicial en Figma (TB1): formulario secuencial preliminar para crear una convocatoria. Fuente: diseño exploratorio del equipo en Figma.*
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
@@ -1352,7 +1408,7 @@ Los wireframes de la Landing Page de BlockVoluntariado presentan la distribució
 
 #### 3.1.3.2. Landing Page Mock-up
 
-Los mock-ups de alta fidelidad plasman el sistema visual definitivo de BlockVoluntariado, aplicando la paleta cromática corporativa (azul profundo, naranja enérgico y acentos neutros), tipografía legible y espaciado consistente según los lineamientos de diseño.
+Los mock-ups iniciales elaborados durante TB1 (`Figura 3.7.01` a `Figura 3.7.19`) sirvieron como borrador visual preliminar de la Landing Page antes del cierre definitivo TB2; en la versión final publicada (`BlockVoluntariado-website/index.html`) se refinaron los iconos hacia SVG Flat UI, se unificaron las metas del informe y se retiró la sección preliminar de bienestar/psicología.
 
 ##### 3.1.3.2.1. Landing Page Desktop Mock-up
 
@@ -1504,7 +1560,7 @@ Los mock-ups de alta fidelidad plasman el sistema visual definitivo de BlockVolu
         alt="Mock-up móvil de BlockVoluntariado"
         width="550"
     />
-    <p><em>Figura 3.7.19 Diseño visual móvil de la Landing Page.</em></p>
+    <p><em>Figura 3.7.18. Borrador Figma (TB1): diseño visual móvil de la Landing Page.</em></p>
 </div>
 
 <div align="center" style="break-inside: avoid;">
@@ -1513,7 +1569,7 @@ Los mock-ups de alta fidelidad plasman el sistema visual definitivo de BlockVolu
         alt="Mock-up móvil de BlockVoluntariado"
         width="550"
     />
-    <p><em>Figura 3.7.20 Diseño visual móvil de la Landing Page.</em></p>
+    <p><em>Figura 3.7.19. Borrador Figma (TB1): diseño visual móvil de la Landing Page.</em></p>
 </div>
 
 Los mock-ups de la Landing Page de BlockVoluntariado representan la propuesta visual para navegadores de escritorio y dispositivos móviles, aplicando una identidad gráfica basada en tonos azul oscuro, naranja y blanco. Ambos diseños presentan las principales secciones de la plataforma mediante una jerarquía tipográfica clara, tarjetas informativas, iconografía y botones de llamada a la acción. La versión de escritorio distribuye los contenidos en múltiples columnas, mientras que la versión móvil adapta los componentes a una disposición vertical para favorecer la lectura y navegación. Estas decisiones buscan mantener la consistencia del sistema visual, facilitar la identificación de funcionalidades y considerar principios de diseño inclusivo y arquitectura de información.
@@ -1546,15 +1602,11 @@ Los wireflows diagrams de la Mobile Application de BlockVoluntariado muestran la
 
 #### 3.1.4.3. Mobile Applications Mock-ups
 
-Los mock-ups de BlockVoluntariado representan la propuesta visual de la aplicación móvil para estudiantes universitarios y representantes de organizaciones sociales. Su diseño incorpora una identidad gráfica basada en tonos azules, naranjas y blancos, empleando tarjetas informativas, formularios, iconografía y botones diferenciados para facilitar la interacción.
-
-Las pantallas se organizan según los principales procesos de la plataforma: autenticación, personalización del perfil, búsqueda y postulación a voluntariados, administración de convocatorias, control de asistencia, seguimiento de actividades, reconocimientos y notificaciones.
-
-La propuesta aplica principios de jerarquía visual, consistencia y agrupación de información relacionada. Asimismo, incorpora etiquetas descriptivas, controles identificables y mensajes de confirmación que buscan favorecer la comprensión de las acciones realizadas.
+Los mock-ups de BlockVoluntariado (`Figura 3.10` a `Figura 3.17`) corresponden al conjunto exploratorio inicial elaborado en Figma durante TB1 para estudiantes universitarios y representantes de ONG. Su diseño sirvió de base para las aplicaciones implementadas en **TB2**, en las cuales se consolidó la estética **Flat UI sin emojis**, el inicio de sesión por credenciales JWT (retirando el botón externo de Google), la verificación criptográfica QR y las vistas de actividades en tarjetas de estado (en lugar de una vista de calendario en grilla).
 
 **Registro e inicio de sesión**
 
-Se presentan las pantallas de bienvenida, selección del tipo de usuario e inicio de sesión. Estas vistas permiten diferenciar los perfiles de estudiante voluntario y representante de ONG, estableciendo el punto de acceso a las principales funcionalidades.
+Se presentan las pantallas preliminares de bienvenida, selección del tipo de usuario e inicio de sesión (`Figura 3.10`). Estas vistas ilustran la diferenciación inicial entre estudiante voluntario y representante de ONG antes del flujo JWT definitivo (`AuthController`).
 
 <div align="center">
     <img
@@ -1563,11 +1615,11 @@ Se presentan las pantallas de bienvenida, selección del tipo de usuario e inici
     />
 </div>
 
-**Figura 4.0.01 Mock-ups de bienvenida, registro e inicio de sesión.
+*Figura 3.10. Borrador Figma (TB1): Mock-ups de bienvenida, registro e inicio de sesión.*
 
 **Gestión del perfil y disponibilidad**
 
-Los diseños presentan la información académica, habilidades, intereses y disponibilidad del estudiante. Se incorporan formularios de edición, etiquetas de causas sociales y una cuadrícula de horarios que facilita la personalización de las preferencias de voluntariado.
+Los diseños muestran la propuesta inicial de perfil académico, habilidades, intereses y disponibilidad horaria (`Figura 3.11`), refinada luego hacia `VolunteerProfile` y `OrganizationProfile` en TB2.
 
 <div align="center">
     <img
@@ -1576,11 +1628,11 @@ Los diseños presentan la información académica, habilidades, intereses y disp
     />
 </div>
 
-**Figura 4.0.02 Mock-ups de gestión del perfil, intereses y disponibilidad.
+*Figura 3.11. Borrador Figma (TB1): Mock-ups de gestión del perfil, intereses y disponibilidad.*
 
 **Exploración y gestión de convocatorias**
 
-Estas pantallas muestran la búsqueda de oportunidades, la consulta de detalles y el proceso de creación de convocatorias por parte de las organizaciones. La información se distribuye en tarjetas y formularios organizados por etapas, permitiendo identificar requisitos, fechas y características de las actividades.
+Estas pantallas muestran el borrador inicial de búsqueda de oportunidades, consulta de detalles y creación de convocatorias por parte de las organizaciones (`Figura 3.12`), posteriormente complementado con cálculo de distancia GPS Haversine, OpenStreetMap y Nominatim en TB2.
 
 <div align="center">
     <img
@@ -1589,11 +1641,11 @@ Estas pantallas muestran la búsqueda de oportunidades, la consulta de detalles 
     />
 </div>
 
-**Figura 4.0.03 Mock-ups de exploración de voluntariados y gestión de convocatorias.
+*Figura 3.12. Borrador Figma (TB1): Mock-ups de exploración de voluntariados y gestión de convocatorias.*
 
 **Postulaciones y evaluación de candidatos**
 
-Se presentan las interfaces de envío de solicitudes, seguimiento de postulaciones y revisión de candidatos. Los estados de las solicitudes se distinguen mediante etiquetas visuales, mientras que las acciones de aceptación y rechazo se acompañan de controles específicos.
+Se presentan las interfaces preliminares de envío de solicitudes, seguimiento de postulaciones y revisión de candidatos (`Figura 3.13`), adaptadas luego al flujo real `PENDIENTE` / `ACEPTADA` / `RECHAZADA` / `CANCELADA` con reserva y liberación automática de vacantes.
 
 <div align="center">
     <img
@@ -1602,11 +1654,11 @@ Se presentan las interfaces de envío de solicitudes, seguimiento de postulacion
     />
 </div>
 
-**Figura 4.0.04 Mock-ups de postulaciones y gestión de candidatos.
+*Figura 3.13. Borrador Figma (TB1): Mock-ups de postulaciones y gestión de candidatos.*
 
 **Agenda y actividades**
 
-Las pantallas de calendario y actividades permiten visualizar las fechas programadas y consultar información relacionada con la participación en voluntariados, favoreciendo la organización de las actividades.
+En este borrador inicial en Figma (`Figura 3.14`) se concibió una vista exploratoria tipo agenda/calendario; en la implementación móvil final TB2 (`MisActividadesScreen` y `OrganizationActivitiesPage`) se optó por listas de actividades operativas con estados (`CREADA` / `EN_CURSO` / `FINALIZADA`) y control de horario.
 
 <div align="center">
     <img
@@ -1615,11 +1667,11 @@ Las pantallas de calendario y actividades permiten visualizar las fechas program
     />
 </div>
 
-**Figura 4.0.05 Mock-ups de agenda y actividades.
+*Figura 3.14. Borrador Figma (TB1): Mock-ups preliminares de agenda y actividades.*
 
 **Registro y control de asistencia**
 
-Los diseños incluyen la lista de participantes, el escaneo de códigos QR y la confirmación de asistencia. Se utilizan indicadores de estado y mensajes de retroalimentación para comunicar el resultado de las operaciones.
+Los diseños incluyen la lista de participantes, el escaneo de códigos QR y la confirmación de asistencia (`Figura 3.15`). Se utilizan indicadores de estado y mensajes de retroalimentación implementados posteriormente en `AsistenciaScreen` y `QrScannerPage`.
 
 <div align="center">
     <img
@@ -1628,11 +1680,11 @@ Los diseños incluyen la lista de participantes, el escaneo de códigos QR y la 
     />
 </div>
 
-**Figura 4.0.06 Mock-ups de registro y control de asistencia.
+*Figura 3.15. Borrador Figma (TB1): Mock-ups de registro y control de asistencia.*
 
 **Logros, certificados y evaluaciones**
 
-Las interfaces presentan el historial de participación, las insignias obtenidas, los certificados y los formularios de evaluación. Esta organización permite visualizar el progreso del voluntario y los reconocimientos asociados a sus actividades.
+Las interfaces presentan el historial de participación, las insignias obtenidas, los certificados verificables y los formularios de evaluación (`Figura 3.16`), consolidados en TB2 con firma `HMAC-SHA256` y lector QR.
 
 <div align="center">
     <img
@@ -1641,11 +1693,11 @@ Las interfaces presentan el historial de participación, las insignias obtenidas
     />
 </div>
 
-**Figura 4.0.07 Mock-ups de reconocimientos y evaluaciones.
+*Figura 3.16. Borrador Figma (TB1): Mock-ups de reconocimientos y evaluaciones.*
 
 **Notificaciones y configuración**
 
-Finalmente, se presentan las pantallas de notificaciones y preferencias, que permiten consultar mensajes relacionados con las actividades y seleccionar categorías de avisos.
+Finalmente, se presentan las pantallas preliminares de notificaciones y preferencias (`Figura 3.17`), materializadas en TB2 como centro de notificaciones in-app con polling cada 20 s y alertas sonoras `.ogg`/`.caf`.
 
 <div align="center">
     <img
@@ -1654,13 +1706,13 @@ Finalmente, se presentan las pantallas de notificaciones y preferencias, que per
     />
 </div>
 
-**Figura 4.0.08 Mock-ups de notificaciones y configuración.
+*Figura 3.17. Borrador Figma (TB1): Mock-ups de notificaciones y configuración.*
 
-En conjunto, los mock-ups reflejan una propuesta de interfaz que busca mantener coherencia visual y facilitar el acceso a las funcionalidades principales de BlockVoluntariado. Las decisiones de diseño inclusivo y usabilidad deberán comprobarse mediante pruebas con representantes de los segmentos objetivo.
+En conjunto, los mock-ups reflejan el punto de partida visual previo a la ejecución y validación documentada en la sección `4.3` del Capítulo IV.
 
 #### 3.1.4.4. Mobile Applications User Flow Diagrams
 
-El Mobile Applications User Flow Diagram representa la secuencia de navegación de BlockVoluntariado, mostrando cómo los usuarios acceden a la aplicación, gestionan su perfil, buscan y postulan a oportunidades de voluntariado, registran su participación y consultan sus logros. También incluye el flujo correspondiente a las organizaciones y las principales secciones informativas y de apoyo de la aplicación.
+El Mobile Applications User Flow Diagram representa la secuencia de navegación preliminar diseñada en Figma para BlockVoluntariado, mostrando cómo estudiantes y organizaciones recorren autenticación, perfil, descubrimiento, postulación, seguimiento y logros.
 
 <div align="center">
     <img
@@ -1669,11 +1721,12 @@ El Mobile Applications User Flow Diagram representa la secuencia de navegación 
     />
 </div>
 
-**Figura 4.1 User Flow Diagrams.
+*Figura 3.18. Borrador Figma (TB1): User Flow Diagrams.*
 
 #### 3.1.4.5. Mobile Applications Prototyping
 
-El Mobile Applications Prototyping presenta de forma visual la interacción entre las principales pantallas de BlockVoluntariado. El prototipo organiza los recorridos de autenticación, perfil, descubrimiento de voluntariados, seguimiento de actividades, retroalimentación y gestión para ONG, mostrando mediante conexiones la secuencia de navegación esperada dentro de la aplicación móvil.
+El Mobile Applications Prototyping presenta las conexiones de navegación del prototipo interactivo inicial en Figma de BlockVoluntariado entre pantallas de autenticación, perfil, descubrimiento, actividades, evaluaciones y gestión para ONG.
+
 <div align="center">
     <img
         src="assets/figma-tb1/AppPhonePrototyping.png"
@@ -1681,7 +1734,7 @@ El Mobile Applications Prototyping presenta de forma visual la interacción entr
     />
 </div>
 
-**Figura 4.2 Mobile Applications Prototyping.
+*Figura 3.19. Borrador Figma (TB1): Mobile Applications Prototyping.*
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
@@ -1719,15 +1772,15 @@ A continuación, se describen las principales herramientas utilizadas, indicando
 | Software Development - Android | Kotlin + Jetpack Compose + Material 3 | Lenguaje / Framework UI | Construcción declarativa de pantallas, gestión reactiva con `StateFlow`, persistencia **Room3**, **osmdroid** y **CameraX + ML Kit + ZXing**. | https://developer.android.com/compose |
 | Software Development - Flutter/iOS | Flutter + Dart | Framework / Lenguaje | Desarrollo multiplataforma con estética **Cupertino Flat UI**, caché SQLite (**`sqflite`**), **`get_it`**, **`geolocator`** y **`mobile_scanner`**. | https://flutter.dev/ |
 | Software Development - Backend | IntelliJ IDEA | Desktop | IDE utilizado para desarrollar y mantener los servicios backend de BlockVoluntariado. | https://www.jetbrains.com/idea/ |
-| Software Development - Backend | Spring Boot + Java | Framework / Lenguaje | Implementación de servicios RESTful DDD, Spring Security JWT, firma HMAC-SHA256, i18n y Cucumber BDD. | https://spring.io/projects/spring-boot |
+| Software Development - Backend | Spring Boot + Java | Framework / Lenguaje | Implementación de servicios RESTful DDD (`49` rutas / `57` operaciones HTTP REST + `GET /`), Spring Security JWT, firma HMAC-SHA256, i18n y Cucumber BDD. | https://spring.io/projects/spring-boot |
 | Build Management | Maven / Gradle | Desktop / CLI | Empaquetado y pruebas del backend (`./mvnw.cmd test`) y compilación/pruebas móviles (`./gradlew`). | https://maven.apache.org/ / https://gradle.org/ |
-| Data Management | Aiven for MySQL 8.0 / H2 | DBaaS / Testing DB | Persistencia productiva cifrada por SSL (`defaultdb`) en Aiven y base en memoria H2 para pruebas automatizadas. | https://aiven.io/mysql |
+| Data Management | Aiven for MySQL 8.4.11 / H2 | DBaaS / Testing DB | Persistencia productiva cifrada por SSL (`defaultdb`) en Aiven y base en memoria H2 para pruebas automatizadas. | https://aiven.io/mysql |
 | Source Code Management | Git / GitHub | Desktop / SaaS | Control de versiones distribuido, Pull Requests y GitHub Actions CI/CD. | https://github.com/ |
-| Software Testing / API Documentation | Swagger / OpenAPI 3.1 + JUnit + Cucumber | Biblioteca / Especificación | Documentación viva en `/swagger-ui.html` (`/v3/api-docs`) y ejecución de suites JUnit 4/5 y BDD. | https://swagger.io/ |
+| Software Testing / API Documentation | Swagger / OpenAPI 3.1 + JUnit + Cucumber | Estándar / Suite de Pruebas | Documentación viva en `/swagger-ui.html` (`/v3/api-docs`) y ejecución de suites JUnit 4/5 y BDD. | https://swagger.io/ |
 | Software Deployment - Web | GitHub Pages | SaaS | Publicación y alojamiento de la Landing Page de BlockVoluntariado con HTTPS. | https://pages.github.com/ |
 | Software Deployment - Backend | Render Cloud (Docker) | PaaS / Cloud | Ejecución productiva en contenedor Docker del backend (`blockvoluntariado-api.onrender.com`). | https://render.com/ |
-| Software Deployment - Mobile | Firebase App Distribution | SaaS / CI/CD | Distribución automática de compilaciones release hacia grupos de testers mediante GitHub Actions. | https://firebase.google.com/docs/app-distribution |
-| Containerization | Docker | Desktop / CLI | Empaquetado reproducible multinivel del backend (`eclipse-temurin:21-jre-alpine`). | https://www.docker.com/ |
+| Software Deployment - Mobile | Firebase App Distribution | SaaS / CI/CD | Distribución automática de compilaciones release hacia grupos de testers mediante GitHub Actions (`app-release.apk`). | https://firebase.google.com/docs/app-distribution |
+| Containerization | Docker | Desktop / CLI | Empaquetado reproducible multinivel del backend (`eclipse-temurin:21-jdk-noble` build / `21-jre-noble` runtime). | https://www.docker.com/ |
 | Software Documentation | Markdown / PlantUML | Formato / DSL | Elaboración colaborativa del informe técnico y diagramas arquitectónicos como código. | https://www.markdownguide.org/ |
 
 La Landing Page se encuentra publicada en: `https://upc-pre-202620-1acc0238-4945-bv.github.io/BlockVoluntariado-website/` y la API REST pública en: `https://blockvoluntariado-api.onrender.com/swagger-ui.html`.
@@ -1739,13 +1792,13 @@ La Landing Page se encuentra publicada en: `https://upc-pre-202620-1acc0238-4945
 | Lenguaje Backend | Java SE Development Kit (OpenJDK 21 / JBR 25.0.3 verificación local) | Java 21 target (`pom.xml`) | Sebastian Tavara |
 | Framework Backend | Spring Boot (WebMVC, Data JPA, Validation, Security) | 4.0.6 (OpenAPI `springdoc` 3.0.3, `jjwt` 0.12.6, Cucumber 8.1.0) | Sebastian Tavara / Diego Cabrejos |
 | Gestor de Construcción Backend | Apache Maven Wrapper | Maven Wrapper (`./mvnw.cmd`) | Sebastian Tavara |
-| Base de Datos Productiva / Pruebas | Aiven for MySQL 8.0 (SSL obligatorio) / H2 (`MODE=MySQL`) | MySQL 8.0 SSL / H2 Test | Sebastian Tavara |
+| Base de Datos Productiva / Pruebas | Aiven for MySQL 8.4.11 (SSL obligatorio) / H2 (`MODE=MySQL`) | MySQL 8.4.11 SSL / H2 Test | Sebastian Tavara |
 | Lenguaje y Build Android | Kotlin + AGP + Gradle Wrapper + KSP | Kotlin 2.4.20 / AGP 9.3.3 / Gradle 9.5.0 / KSP 2.3.6 | Ghorghet Tuncar / Sebastian Tavara |
 | Framework UI y Persistencia Android | Jetpack Compose + Material 3 + Room3 + Hilt + Retrofit | Compose BOM 2026.09.00 / Room 3.0.3 / Hilt 2.60.1 / Retrofit 3.0.0 | Diego Cabrejos / Sebastian Tavara |
 | Mapas, GPS y QR Android | `osmdroid-android` + CameraX + Google ML Kit + ZXing | osmdroid 6.1.20 / CameraX 1.4.1 / ML Kit 17.3.0 / ZXing 3.5.3 | Ghorghet Tuncar |
 | Target & Min SDK Android | Android SDK | Compile/Target API 37 / Min SDK 24 | Sebastian Tavara / Ghorghet Tuncar |
-| Framework Multiplataforma iOS | Flutter + Dart SDK (`Cupertino`, `sqflite`, `get_it`, `geolocator`, `mobile_scanner`) | Flutter 3.50 / Dart `^3.13.5` / AGP 9.3.1 / Gradle 9.5.0 | Ghorghet Tuncar / Sebastian Tavara |
-| Despliegue Cloud y Distribución | Render Web Service (`render.yaml`) + Firebase App Distribution | Docker (`eclipse-temurin:21-jre-alpine`) + GitHub Actions | Sebastian Tavara |
+| Framework Multiplataforma iOS | Flutter + Dart SDK (`Cupertino`, `sqflite`, `get_it`, `geolocator`, `mobile_scanner`) | Dart `^3.13.5` / AGP 9.3.1 / Gradle 9.5.0 / JDK 17 (CI APK) | Ghorghet Tuncar / Sebastian Tavara |
+| Despliegue Cloud y Distribución | Render Web Service (`render.yaml`) + Firebase App Distribution | Docker (`eclipse-temurin:21-jre-noble`) + GitHub Actions | Sebastian Tavara |
 | Sistema Operativo de Desarrollo | Microsoft Windows 11 Pro 64-bit | Versión 23H2+ | Equipo de Desarrollo |
 
 #### 4.1.2. Source Code Management
@@ -1801,7 +1854,7 @@ El despliegue de las soluciones digitales de BlockVoluntariado se encuentra orqu
 
 2. **Backend REST API (Plataforma de Servicios en Producción):**
    - **Repositorio:** `Blockvoluntariado-platform` (rama `main`)
-   - **Entorno de Despliegue:** **Render Web Service (Docker)** configurado mediante [render.yaml](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform/blob/main/render.yaml) y conectado a **Aiven for MySQL 8.0** con SSL obligatorio (`application-prod.properties`).
+   - **Entorno de Despliegue:** **Render Web Service (Docker)** configurado mediante [render.yaml](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform/blob/main/render.yaml) y conectado a **Aiven for MySQL 8.4.11** con SSL obligatorio (`application-prod.properties`).
    - **URL Pública / Base:** `https://blockvoluntariado-api.onrender.com`
    - **Documentación Swagger / OpenAPI:** `https://blockvoluntariado-api.onrender.com/swagger-ui.html` (esquema JSON en `/v3/api-docs`, usado también como `healthCheckPath`).
    - **Procedimiento de Empaquetado (`Dockerfile` multinivel):**
@@ -1836,16 +1889,17 @@ El despliegue de las soluciones digitales de BlockVoluntariado se encuentra orqu
 4. **Aplicación Móvil Flutter / iOS:**
    - **Repositorio:** `BlockVoluntariado-iOS` (`main`)
    - **Endpoint Configurado:** `ApiConfig.baseUrl` (`String.fromEnvironment('API_BASE_URL', defaultValue: 'https://blockvoluntariado-api.onrender.com/api')`).
-   - **Mecanismo de Distribución:** Workflow `.github/workflows/firebase-distribution.yml` en GitHub Actions que ejecuta `flutter test`, configura mirror Maven Central, compila `flutter build apk --release --dart-define=API_BASE_URL=...` y distribuye mediante **Firebase App Distribution** al grupo `testers`, manteniendo compatibilidad nativa iOS (`ios/Runner/Info.plist` y `AppDelegate.swift` con audio `.caf`).
+   - **Mecanismo de Distribución:** Workflow `.github/workflows/firebase-distribution.yml` en GitHub Actions (runner Ubuntu con JDK 17) que ejecuta `flutter test`, configura mirror Maven Central, compila `flutter build apk --release --dart-define=API_BASE_URL=...` (`app-release.apk`) y distribuye mediante **Firebase App Distribution** al grupo `testers`, manteniendo compatibilidad nativa iOS (`ios/Runner/Info.plist` y `AppDelegate.swift` con audio `.caf`).
 
 ---
 
 ### 4.2. Landing Page & Mobile Application Implementation
 
-La sección presenta los incrementos del Sprint 1, el Sprint 2 y el Sprint 3 documentados a partir de las actividades registradas en el gestor del proyecto y en los repositorios oficiales de la organización:
+La sección presenta los incrementos del Sprint 1, el Sprint 2 y el Sprint 3 documentados a partir de las actividades registradas en el gestor del proyecto y en los cinco repositorios oficiales de la organización:
 
 - Website: [https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website/commits/main)
 - Android: [https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android/commits/main)
+- Flutter / iOS: [https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-iOS/commits/main)
 - Platform: [https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform/commits/main)
 - Report: [https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-report](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-report/commits/main)
 
@@ -1874,8 +1928,8 @@ El Sprint 1 se orientó a obtener un primer incremento observable de BlockVolunt
 | Meta 5: Gestión y documentación | Documentar el Sprint 1 en el Capítulo IV, incluyendo configuración del entorno, control de versiones, Sprint Backlog, evidencias de desarrollo, pruebas, ejecución, despliegue y colaboración.                                                                                                                                                            |
 | Meta 6: Mejoras de AV1 | Revisar y corregir los artefactos de análisis, requisitos y arquitectura elaborados durante AV1, incorporando las observaciones del docente.                                                                                                                                                                                                              |
 | Métrica de cumplimiento | Landing Page: 100 % de secciones comprometidas publicadas y verificadas. Backend: mínimo 70 % del alcance comprometido implementado y desplegado. Android: pantallas core demostrables y seguimiento de la meta interna de avance. Documentación: secciones y evidencias requeridas completadas y revisadas.                                              |
-| Sprint 1 Velocity | 21 Story Points.                                                                                                                                                                                                                                                                                                                                          |
-| Sum of Story Points | 16 Story Points.                                                                                                                                                                                                                                                                                                                                          |
+| Sprint 1 Velocity | **64 Story Points** (`19` ítems completados: `18` HUs + `TS01`, conciliados con Product Backlog `2.4.3`). |
+| Sum of Story Points | **64 Story Points** (`#1` a `#19` de `2.4.3`). |
 
 ##### 4.2.1.2. Aspect Leaders and Collaborators
 
@@ -1891,62 +1945,64 @@ La matriz LACX asigna al líder (`L`) y los colaboradores (`C`) por aspecto téc
 
 El Sprint Backlog descompone las User Stories priorizadas en tareas técnicas específicas asignadas a cada miembro del equipo, con estimación en horas hombre, responsables y seguimiento de estado durante el Sprint 1. A efectos de trazabilidad con el catálogo general de la sección `2.4.1`, los identificadores operativos del Sprint 1 (`US01`–`US09`) corresponden a las siguientes historias oficiales:
 
-| ID Sprint 1 | Historia(s) Oficial(es) (`2.4.1`) | Alcance Trazado |
+| ID Sprint 1 | Historia(s) Oficial(es) (`2.4.1` / `2.4.3`) | Alcance Trazado |
 |:---:|:---:|---|
-| `US01` | `HU01`, `HU02`, `HU03`, `HU04`, `HU24` | Descubrimiento y detalle de convocatorias por causa, duración y ubicación |
-| `US02` | `HU07`, `HU09` (y base para `HU08`, `HU10`) | Registro e inicio de sesión de voluntarios y organizaciones con JWT |
-| `US03` | `HU35`, `HU36`, `HU37`, `HU38` | Publicación y gestión del ciclo de vida de convocatorias |
-| `US04` | `HU21`, `HU39`, `HU41`, `HU42` | Postulación de estudiantes y evaluación por ONG |
-| `US05` | `HU44`, `HU45`, `HU20` | Seguimiento, registro de asistencia y cálculo de horas |
-| `US06` | `HU12`, `HU23` | Perfil de voluntario y disponibilidad horaria |
-| `US07` | `HU19`, `HU13` | Certificados digitales verificables e historial de participación |
-| `US08` | `HU28`, `HU29`, `HU30`, `HU31` | Bandeja y preferencias de notificaciones |
-| `US09` | Transversal (producto público) | Landing Page informativa y descarga de artefactos |
+| `US01` | `HU01`, `HU02`, `HU03`, `HU24` | Descubrimiento y detalle de convocatorias por causa y búsqueda |
+| `US02` | `HU07`, `HU08`, `HU09` | Registro ético e inicio de sesión de estudiantes (`ROLE_STUDENT`) y ONG (`ROLE_ORGANIZATION`) con JWT |
+| `US03` | `HU35`, `HU36`, `HU37`, `HU38` | Creación, edición, publicación/cierre y listado de convocatorias propias |
+| `US04` | `HU21`, `HU39`, `HU41`, `HU42` | Postulación de estudiantes, lista de postulantes y aceptación/rechazo por ONG |
+| `US05` | `HU45` | Registro inicial de asistencia efectiva y horas acreditadas (`actividades`/`asistencias`) |
+| `US06` | `HU12` | Consulta y edición del perfil de estudiante voluntario |
+| `US07` | Base `SHA-256` (`CertificadosController`) | Generación inicial de huella SHA-256 y verificación en servidor (ampliada con `HMAC-SHA256` + QR en `HU19` / `HU20` en Sprint 3) |
+| `US08` | Base inbox (`NotificationsController`) | Bandeja y preferencias REST iniciales de notificaciones (polling + sonido en `HU28`–`HU31` en Sprint 2/3) |
+| `US09` | `HU50`, `TS01` | Landing Page bilingüe con descarga Android y arquitectura REST DDD Spring Boot `4.0.6` (`49` rutas OpenAPI) |
 
 **Tablero del Sprint 1 (GitHub Projects):** https://github.com/orgs/upc-pre-202620-1ACC0238-4945-BV/projects/1
 
 | User Story ID y Título | Task ID | Tarea Técnica | Descripción y Entregable | Estimación (h) | Responsable | Estado |
 |---|---|---|---|:---:|---|:---:|
-| US01: Exploración de Oportunidades | TSK-01 | Diseño de pantalla de Discovery | Composable `DiscoveryScreen` con filtros por causa social y barra de búsqueda reactiva. | 6 | Ghorghet Tuncar | Done |
-| US01: Exploración de Oportunidades | TSK-02 | Endpoints de consulta de convocatorias | Endpoint `GET /api/v1/convocatorias` con paginación, filtros de categoría y disponibilidad. | 5 | Sebastian Tavara | Done |
-| US02: Registro e Inicio de Sesión | TSK-03 | Módulo de autenticación móvil | Vistas de Onboarding, Login y Register con validación de formularios y tokens JWT. | 8 | Sebastian Tavara | Done |
+| US01: Exploración de Oportunidades | TSK-01 | Diseño de pantalla de Discovery (`HomeScreen`) | Composables `HomeScreen` / `ConvocatoriaList` con filtros por causa social y buscador reactivo. | 6 | Ghorghet Tuncar | Done |
+| US01: Exploración de Oportunidades | TSK-02 | Endpoints de consulta de convocatorias | Endpoint `GET /api/v1/convocatorias` con filtros por `causa`, `distrito` y `estado`. | 5 | Sebastian Tavara | Done |
+| US02: Registro e Inicio de Sesión | TSK-03 | Módulo de autenticación móvil | Vistas de `OnboardingScreen`, `LoginScreen` y `RegisterScreen` con validación de formularios y tokens JWT. | 8 | Sebastian Tavara | Done |
 | US02: Registro e Inicio de Sesión | TSK-04 | Servicios IAM de autenticación | Endpoints `POST /api/v1/auth/register/*` y `POST /api/v1/auth/login` con Spring Security y hashing BCrypt. | 7 | Sebastian Tavara | Done |
-| US03: Publicación de Convocatorias | TSK-05 | Formulario secuencial de convocatoria | Pantalla de creación en dos etapas: datos generales y requisitos específicos. | 6 | Diego Cabrejos | Done |
-| US03: Publicación de Convocatorias | TSK-06 | Lógica de negocio de convocatorias | Endpoints `POST /api/v1/convocatorias` y transiciones de estado a través de `PATCH /publicar`. | 6 | Diego Cabrejos | Done |
-| US04: Envío y Gestión de Postulaciones | TSK-07 | Pantalla de mis postulaciones | Listado de postulaciones del voluntario con badges de estado (Pendiente, Aceptada, Rechazada). | 5 | Sebastian Tavara | Done |
-| US04: Envío y Gestión de Postulaciones | TSK-08 | Workflow de selección de candidatos | Endpoints `POST /postulaciones` y `PATCH /postulaciones/{id}/aceptar` con verificación de cupos. | 7 | Sebastian Tavara | Done |
-| US05: Control de Asistencia | TSK-09 | Checklist de participantes | Vista para coordinadores de ONG con marcado de asistencia y verificación de horario. | 6 | Diego Cabrejos | Done |
-| US05: Control de Asistencia | TSK-10 | Endpoint de registro de asistencia | Endpoint `POST /api/v1/actividades/{id}/asistencias` con cálculo de horas efectivas. | 5 | Diego Cabrejos | Done |
-| US06: Perfil del Voluntario | TSK-11 | Gestión de perfil y preferencias | Pantallas de edición de datos personales, competencias y disponibilidad semanal. | 6 | Ghorghet Tuncar | Done |
-| US07: Certificados Digitales | TSK-12 | Generación de resumen SHA-256 | Cálculo determinístico de huella SHA-256 sobre los datos del certificado y endpoint de verificación (reforzado en Sprint 3 con firma HMAC-SHA256). | 6 | Sebastian Tavara | Done |
-| US08: Notificaciones In-App | TSK-13 | Centro de notificaciones | Inbox de alertas del sistema, filtro por no leídas y actualización mediante `PATCH /leer`. | 5 | Sebastian Tavara | Done |
-| US09: Landing Page Pública | TSK-14 | Construcción y despliegue web | Sitio responsive en HTML5/CSS3/JS publicado en GitHub Pages con soporte mobile-first. | 8 | Diego Cabrejos | Done |
+| US03: Publicación de Convocatorias | TSK-05 | Formulario secuencial de convocatoria | Pantalla `CreateConvocatoriaDialog` para creación con causa, fechas y vacantes. | 6 | Diego Cabrejos | Done |
+| US03: Publicación de Convocatorias | TSK-06 | Lógica de negocio de convocatorias | Endpoints `POST /api/v1/convocatorias` y transiciones `BORRADOR` → `PUBLICADA` / `CERRADA` (`PATCH /publicar`). | 6 | Diego Cabrejos | Done |
+| US04: Envío y Gestión de Postulaciones | TSK-07 | Pantalla de mis postulaciones (`MisPostulacionesScreen`) | Listado de postulaciones del voluntario con estados (`PENDIENTE`, `ACEPTADA`, `RECHAZADA`, `CANCELADA`). | 5 | Sebastian Tavara | Done |
+| US04: Envío y Gestión de Postulaciones | TSK-08 | Workflow de selección de candidatos | Endpoints `POST /postulaciones` y `PATCH /postulaciones/{id}/aceptar` / `rechazar` con control de cupos. | 7 | Sebastian Tavara | Done |
+| US05: Control de Asistencia | TSK-09 | Checklist de participantes (`AsistenciaScreen`) | Vista para coordinadores de ONG con marcado de asistencia (`isPresent`) y `certifiedHours`. | 6 | Diego Cabrejos | Done |
+| US05: Control de Asistencia | TSK-10 | Endpoint de registro de asistencia | Endpoint `POST /api/v1/actividades/{id}/asistencias` con cómputo de horas acreditadas. | 5 | Diego Cabrejos | Done |
+| US06: Perfil del Voluntario | TSK-11 | Gestión de perfil y preferencias (`ProfileHomeScreen`) | Pantallas de edición de datos del voluntario, intereses y disponibilidad. | 6 | Ghorghet Tuncar | Done |
+| US07: Certificados Digitales | TSK-12 | Generación de resumen SHA-256 | Cálculo determinístico de huella `SHA-256` en `DigitalCertificate` y endpoint de verificación (`/verificar/{hash}`, reforzado en Sprint 3 con `HMAC-SHA256`). | 6 | Sebastian Tavara | Done |
+| US08: Notificaciones In-App | TSK-13 | Centro de notificaciones (`NotificationsInboxScreen`) | Inbox de alertas del sistema, filtro por no leídas y actualización mediante `PATCH /leer`. | 5 | Sebastian Tavara | Done |
+| US09: Landing Page Pública | TSK-14 | Construcción y despliegue web | Sitio responsive en HTML5/CSS3/JS publicado en GitHub Pages con descarga APK. | 8 | Diego Cabrejos | Done |
 
 ##### 4.2.1.4. Development Evidence for Sprint Review
 
-Las evidencias de desarrollo vinculan directamente las ramas, commits y entregables de código fuente elaborados durante el Sprint 1 a través de los repositorios del proyecto:
+Las evidencias de desarrollo vinculan directamente las ramas, commits reales verificados en Git y entregables de código fuente elaborados durante el Sprint 1 a través de los repositorios del proyecto:
 
-| Repositorio | Rama | Commit ID | Mensaje de Commit (Conventional Commits) | Fecha | Autor |
+| Repositorio | Rama | Commit ID | Mensaje de Commit (Conventional Commits / Git Real) | Fecha | Autor |
 |---|---|:---:|---|:---:|---|
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `develop` | `fca5d01` | Merge branch 'feature/notifications' into develop | 2026-10-09 | Sebastian Tavara |
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/notifications` | `aa1b2fc` | feat(notifications): implement Bounded Context Communication & Notifications with in-app inbox and unread filtering | 2026-10-09 | Sebastian Tavara |
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/gamificationFeedback` | `389d817` | feat(recognition): implement Bounded Context Recognition & Evaluation with SHA-256 digital certificate verification | 2026-10-09 | Diego Cabrejos |
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/participationTracking` | `374ae67` | feat(participation): implement Bounded Context Participation Management with activity execution and field attendance checklist | 2026-10-09 | Diego Cabrejos |
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/application` | `9a1ba0e` | feat(application): implement application flow, my applications screen with status badges, and PostulacionesController integration | 2026-10-09 | Sebastian Tavara |
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/authOnboarding` | `af9f47e` | feat(iam): implement Onboarding, Login, Register and Password Recovery with AuthController integration | 2026-10-09 | Sebastian Tavara |
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `develop` | `247de6c` | feat(core): setup network interceptor, token manager and standardize convocatoria remote DTOs | 2026-10-09 | Sebastian Tavara |
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/volunteerProfile` | `c96a737` | feat: implement volunteer profile management feature and update navigation | 2026-10-09 | Ghorghet Tuncar |
-| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/discoveryVolunteering` | `d61ac62` | fix: add domain model and category filters for volunteering discovery | 2026-10-08 | Ghorghet Tuncar |
-| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `bd27849` | ci/cd: configure Dockerfile and Azure App Service deployment pipeline | 2026-10-08 | Sebastian Tavara |
-| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `develop` | `7bab7fb` | feat: add Swagger UI OpenAPI 3.0 documentation and root redirection controller | 2026-10-08 | Sebastian Tavara |
-| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `feature/volunteering` | `4e12a81` | feat(volunteering): implement ConvocatoriasController and domain aggregate with validation rules | 2026-10-07 | Diego Cabrejos |
-| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `feature/applications` | `8b91c23` | feat(applications): implement PostulacionesController with status transition workflow | 2026-10-08 | Sebastian Tavara |
-| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `feature/recognition` | `1d45f09` | feat(recognition): implement CertificadosController with SHA-256 immutable digest verification | 2026-10-08 | Sebastian Tavara |
-| [BlockVoluntariado-website](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website) | `main` | `a12b48c` | feat: implement responsive landing page with mobile-first CSS grid | 2026-10-07 | Diego Cabrejos |
-| [BlockVoluntariado-website](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website) | `main` | `f9821d3` | docs: deploy landing page to GitHub Pages | 2026-10-07 | Diego Cabrejos |
-| [BlockVoluntariado-report](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-report) | `develop` | `3799df3` | Merge pull request #17: integrate Chapter 3 and Chapter 4 Sprint 1 artifacts | 2026-10-09 | Diego Cabrejos |
-| [BlockVoluntariado-report](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-report) | `dev/diego` | `3848a9b` | Fix: Add 4.2.1.1 Sprint Planning details and metrics | 2026-10-09 | Diego Cabrejos |
-| [BlockVoluntariado-report](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-report) | `dev/diego` | `25665ff` | Feat: Add 4.1.1 software development environment configuration | 2026-10-09 | Diego Cabrejos |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `develop` | `fca5d01` | `Merge branch 'feature/notifications' into develop` | 2026-10-09 | Sebastian Tavara |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/notifications` | `aa1b2fc` | `feat(notifications): implement Bounded Context Communication & Notifications with in-app inbox, unread filtering, and preferences configuration` | 2026-10-09 | Sebastian Tavara |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/gamificationFeedback` | `389d817` | `feat(recognition): implement Bounded Context Recognition & Evaluation with SHA-256 digital certificate verification, gamification badges, CV history, and reciprocal reviews` | 2026-10-09 | Diego Cabrejos |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/participationTracking` | `374ae67` | `feat(participation): implement Bounded Context Participation Management with activity execution, field attendance checklist, and hours accreditation` | 2026-10-09 | Diego Cabrejos |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/application` | `9a1ba0e` | `feat(application): implement application flow, my applications screen with status badges, and PostulacionesController integration` | 2026-10-09 | Sebastian Tavara |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/authOnboarding` | `af9f47e` | `feat(iam): implement Onboarding, Login, Register and Password Recovery with AuthController integration` | 2026-10-09 | Sebastian Tavara |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `develop` | `247de6c` | `feat(core): setup network interceptor, token manager and standardize convocatoria remote DTOs` | 2026-10-09 | Sebastian Tavara |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/volunteerProfile` | `c96a737` | `feat: implement volunteer profile management feature and update navigation` | 2026-10-09 | Ghorghet Tuncar |
+| [BlockVoluntariado-android](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-android) | `feature/discoveryVolunteering` | `d61ac62` | `fix: add domain` | 2026-10-08 | Ghorghet Tuncar |
+| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `main` | `7bab7fb` | `feat(web): add root redirect controller to swagger and permit public root path` | 2026-10-09 | Ghorghet Tuncar |
+| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `main` | `bd27849` | `feat(deploy): add production configuration, dockerfile, and deployment assets for azure` | 2026-10-08 | Ghorghet Tuncar |
+| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `main` | `b60f0cc` | `feat(volunteering): implement volunteering management bounded context with convocatorias catalog, lifecycle, and filters` | 2026-10-07 | Sebastian Tavara |
+| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `main` | `95ff5b9` | `feat(applications): implement application management bounded context with matchflow, vacancy check, and review endpoints` | 2026-10-07 | Ghorghet Tuncar |
+| [Blockvoluntariado-platform](https://github.com/upc-pre-202620-1ACC0238-4945-BV/Blockvoluntariado-platform) | `main` | `13f66f5` | `feat(recognition): implement recognition and evaluation bounded context with sha-256 digital certificates, gamification, and reviews` | 2026-10-07 | Sebastian Tavara |
+| [BlockVoluntariado-website](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website) | `main` | `eff22a6` | `Fix: Update the landing page` | 2026-10-05 | Diego Cabrejos |
+| [BlockVoluntariado-website](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website) | `main` | `13a9122` | `fix: fix code sections and solve bug` | 2026-10-05 | Diego Cabrejos |
+| [BlockVoluntariado-website](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website) | `main` | `a29fc22` | `Fix: all code order` | 2026-10-05 | Diego Cabrejos |
+| [BlockVoluntariado-website](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-website) | `main` | `5d08680` | `Fix: Add apk` | 2026-10-10 | Diego Cabrejos |
+| [BlockVoluntariado-report](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-report) | `develop` | `3799df3` | `Merge pull request #17 from upc-pre-202620-1ACC0238-4945-BV/dev/diego` | 2026-10-09 | Diego Cabrejos |
+| [BlockVoluntariado-report](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-report) | `dev/diego` | `3848a9b` | `Fix: Add 4.2.1.1` | 2026-10-09 | Diego Cabrejos |
+| [BlockVoluntariado-report](https://github.com/upc-pre-202620-1ACC0238-4945-BV/BlockVoluntariado-report) | `dev/diego` | `25665ff` | `Feat: Add 4.1.1` | 2026-10-09 | Diego Cabrejos |
 
 ##### 4.2.1.5. Testing Suite Evidence for Sprint Review
 
@@ -1979,38 +2035,38 @@ El diseño presentado en Figma y el sitio web publicado permiten ilustrar la exp
   <p><em>Figura 4.2. Adaptación móvil del sitio publicada por el equipo. Fuente: capturas compartidas por el equipo.</em></p>
 </div>
 
-**Aplicación Android:** La aplicación móvil cuenta con sus pantallas core implementadas en Jetpack Compose (`LoginScreen`, `DiscoveryScreen`, `ApplicationsScreen`, `ParticipationScreen`, `CertificateScreen`), comunicadas con el backend RESTful mediante la capa de servicios de Retrofit. Las capturas de ejecución se integran directamente desde las pruebas en emulador y dispositivos físicos.
+**Aplicación Android:** La aplicación móvil cuenta con sus pantallas core implementadas en Jetpack Compose (`LoginScreen`, `HomeScreen`, `MisPostulacionesScreen`, `MisActividadesScreen`, `LogrosCertificadosScreen`), comunicadas con el backend RESTful mediante la capa de servicios de Retrofit. Las capturas de ejecución se integran directamente desde las pruebas en emulador y dispositivos físicos (`4.2.3.6`).
 
 ##### 4.2.1.7. Services Documentation Evidence for Sprint Review
 
-El backend de BlockVoluntariado expone una API RESTful documentada de forma exhaustiva mediante OpenAPI 3.0 y Swagger UI, accesible localmente y en el entorno cloud en la ruta `/swagger-ui.html`. A continuación se detallan las operaciones representativas implementadas durante el Sprint 1:
+El backend de BlockVoluntariado expone una API RESTful documentada mediante OpenAPI 3.1 y Swagger UI, accesible localmente y en el entorno cloud en `/swagger-ui.html`. A continuación se detallan las operaciones representativas implementadas durante el Sprint 1 con los nombres reales de los atributos JSON de respuesta:
 
 | Método HTTP | Endpoint | Bounded Context | Propósito y Parámetros Principales | Código HTTP / Respuesta de Ejemplo | Estado |
 |:---:|---|---|---|---|:---:|
-| `POST` | `/api/v1/auth/register/student` | IAM | Registro de nuevo estudiante voluntario (`email`, `password`, `dni`, `nombres`, `apellidos`). | `201 Created` — `{"id": 1, "email": "estudiante@upc.edu.pe", "role": "ROLE_STUDENT"}` | Implementado |
-| `POST` | `/api/v1/auth/login` | IAM | Autenticación de credenciales y expedición de Bearer JWT token. | `200 OK` — `{"token": "eyJhbGciOi...", "type": "Bearer", "expiresIn": 86400}` | Implementado |
-| `GET` | `/api/v1/convocatorias` | Volunteering | Catálogo paginado de convocatorias con filtros por categoría y ubicación. | `200 OK` — `[{"id": 101, "titulo": "Reforestación Lomas", "cuposDisponibles": 15}]` | Implementado |
-| `POST` | `/api/v1/convocatorias` | Volunteering | Publicación de nueva oportunidad de voluntariado por parte de una ONG. | `201 Created` — `{"id": 102, "estado": "BORRADOR", "titulo": "Apoyo Escolar"}` | Implementado |
-| `PATCH` | `/api/v1/convocatorias/{id}/publicar` | Volunteering | Cambio de estado de convocatoria de borrador a publicada. | `200 OK` — `{"id": 102, "estado": "PUBLICADA"}` | Implementado |
-| `POST` | `/api/v1/convocatorias/{id}/postulaciones` | Applications | Envío de postulación de estudiante a una convocatoria abierta. | `201 Created` — `{"postulacionId": 501, "estado": "PENDIENTE", "fecha": "2026-10-09"}` | Implementado |
-| `GET` | `/api/v1/convocatorias/{id}/postulantes` | Applications | Consulta de aspirantes por parte del coordinador de la ONG organizadora. | `200 OK` — `[{"postulacionId": 501, "voluntario": "Sebastian Tavara"}]` | Implementado |
-| `PATCH` | `/api/v1/postulaciones/{id}/aceptar` | Applications | Aceptación oficial del postulante y reserva de cupo. | `200 OK` — `{"postulacionId": 501, "nuevoEstado": "ACEPTADA"}` | Implementado |
-| `POST` | `/api/v1/actividades` | Participation | Creación de jornada presencial de voluntariado vinculada a una convocatoria. | `201 Created` — `{"actividadId": 201, "fecha": "2026-10-15", "lugar": "Lomas de Mangomarca"}` | Implementado |
-| `POST` | `/api/v1/actividades/{id}/asistencias` | Participation | Registro de presencia de voluntario en campo y cómputo de horas. | `200 OK` — `{"asistenciaId": 801, "asistio": true, "horasAcreditadas": 5}` | Implementado |
-| `POST` | `/api/v1/volunteers/{id}/certificados` | Recognition | Emisión de certificado digital con huella SHA-256 (`issuerSignature` HMAC-SHA256 incorporada en Sprint 3). | `201 Created` — `{"certificadoId": 901, "hash": "a8f5c9e2b1...", "horas": 5}` | Implementado |
-| `GET` | `/api/v1/certificados/verificar/{hash}` | Recognition | Consulta pública e inmutable de autenticidad de constancia de voluntariado. | `200 OK` — `{"valido": true, "beneficiario": "Sebastian Tavara", "ong": "TECHO Perú"}` | Implementado |
-| `GET` | `/api/v1/usuarios/{id}/notificaciones` | Communication | Bandeja de notificaciones in-app del usuario autenticado. | `200 OK` — `[{"id": 401, "mensaje": "Tu postulación fue aceptada", "leida": false}]` | Implementado |
-| `GET` | `/api/v1/volunteers/{id}/profile` | Volunteers | Obtención del perfil integral, habilidades e intereses del voluntario. | `200 OK` — `{"id": 1, "carrera": "Ingeniería de Software", "horasAcumuladas": 25}` | Implementado |
+| `POST` | `/api/v1/auth/register/student` | IAM | Registro de nuevo estudiante voluntario (`email`, `password`). | `201 Created` — `{"id": 1, "username": "estudiante@upc.edu.pe", "roles": ["ROLE_STUDENT"]}` | Implementado |
+| `POST` | `/api/v1/auth/login` | IAM | Autenticación de credenciales y expedición de Bearer JWT token. | `200 OK` — `{"id": 1, "username": "estudiante@upc.edu.pe", "token": "eyJhbGciOi...", "roles": ["ROLE_STUDENT"], "volunteerId": 1}` | Implementado |
+| `GET` | `/api/v1/convocatorias` | Volunteering | Catálogo de convocatorias con filtros (`causa`, `distrito`, `estado`). | `200 OK` — `[{"id": 1, "title": "Reforestación Lomas", "remainingVacancies": 15, "status": "PUBLICADA"}]` | Implementado |
+| `POST` | `/api/v1/convocatorias` | Volunteering | Creación de nueva oportunidad de voluntariado por parte de una ONG. | `201 Created` — `{"id": 2, "status": "BORRADOR", "title": "Apoyo Escolar"}` | Implementado |
+| `PATCH` | `/api/v1/convocatorias/{id}/publicar` | Volunteering | Cambio de estado de convocatoria de borrador a publicada. | `200 OK` — `{"id": 2, "status": "PUBLICADA"}` | Implementado |
+| `POST` | `/api/v1/convocatorias/{id}/postulaciones` | Applications | Envío de postulación de estudiante a una convocatoria abierta con reserva de cupo. | `201 Created` — `{"id": 501, "convocatoriaId": 2, "status": "PENDIENTE", "appliedAt": "2026-10-09T14:20:00"}` | Implementado |
+| `GET` | `/api/v1/convocatorias/{id}/postulantes` | Applications | Consulta de aspirantes por parte del coordinador de la ONG organizadora. | `200 OK` — `[{"id": 501, "volunteerId": 1, "volunteerName": "Sebastian Tavara", "status": "PENDIENTE"}]` | Implementado |
+| `PATCH` | `/api/v1/postulaciones/{id}/aceptar` | Applications | Aceptación oficial del postulante. | `200 OK` — `{"id": 501, "status": "ACEPTADA"}` | Implementado |
+| `POST` | `/api/v1/actividades` | Participation | Creación de jornada de voluntariado vinculada a una convocatoria. | `201 Created` — `{"id": 201, "convocatoriaId": 2, "titulo": "Jornada Sábado", "fechaActividad": "2026-10-15"}` | Implementado |
+| `POST` | `/api/v1/actividades/{id}/asistencias` | Participation | Registro de asistencia de voluntario en campo (`isPresent`, `certifiedHours`). | `200 OK` — `{"id": 801, "volunteerId": 1, "isPresent": true, "certifiedHours": 5}` | Implementado |
+| `POST` | `/api/v1/volunteers/{id}/certificados` | Recognition | Emisión de certificado digital con huella SHA-256 (`issuerSignature` HMAC-SHA256 incorporada en Sprint 3). | `201 Created` — `{"id": 901, "verificationHash": "a8f5c9e2b1...", "accreditedHours": 5}` | Implementado |
+| `GET` | `/api/v1/certificados/verificar/{hash}` | Recognition | Consulta pública e inmutable de autenticidad de constancia de voluntariado. | `200 OK` — `{"integrityVerified": true, "volunteerName": "Sebastian Tavara", "organizationName": "TECHO Perú"}` | Implementado |
+| `GET` | `/api/v1/usuarios/{id}/notificaciones` | Communication | Bandeja de notificaciones in-app del usuario autenticado. | `200 OK` — `[{"id": 401, "title": "Postulación", "message": "Tu postulación fue aceptada", "isRead": false}]` | Implementado |
+| `GET` | `/api/v1/volunteers/{id}/profile` | Volunteers | Obtención del perfil integral, datos académicos e intereses del voluntario. | `200 OK` — `{"id": 1, "universityName": "UPC", "accumulatedHours": 25}` | Implementado |
 
 ##### 4.2.1.8. Software Deployment Evidence for Sprint Review
 
-Se documenta la infraestructura y evidencias de despliegue operacional de las soluciones de BlockVoluntariado:
+Se documenta la infraestructura y evidencias de despliegue operacional de las soluciones de BlockVoluntariado durante el Sprint 1 (corte TB1):
 
 | Producto | Entorno / Plataforma | URL / Identificador de Acceso | Evidencia Operativa y Verificación | Estado |
 |---|---|---|---|:---:|
 | **Landing Page** | GitHub Pages (CDN global con HTTPS) | `https://upc-pre-202620-1acc0238-4945-bv.github.io/BlockVoluntariado-website/` | Sitio web publicado, navegable de forma responsive desde navegadores de escritorio y móviles. | Desplegado 100 % |
-| **Backend API** | Azure App Service (Linux Docker Container) | `https://blockvoluntariado-api.azurewebsites.net/swagger-ui.html` | Contenedor Spring Boot 3.3.4 ejecutando sobre JDK 21 con 11 controladores REST y conexión MySQL activa. Más del 70 % de endpoints core implementados y documentados. | Desplegado > 70 % |
-| **Aplicación Android** | Dispositivo móvil Android físico y Emulador Pixel 7 (API 34) | Compilación APK Debug (`app-debug.apk`) | Arquitectura MVVM con Jetpack Compose compilada sin errores mediante Gradle 8.7. Módulos de Auth, Discovery, Postulaciones y Certificados integrados con la API. | Ejecución Verificada |
+| **Backend API** | Azure App Service *(corte inicial TB1; migrado a Render + Aiven MySQL SSL en Sprint 3)* | `https://blockvoluntariado-api.azurewebsites.net/swagger-ui.html` *(histórico TB1)* | Contenedor **Spring Boot 4.0.6** ejecutando sobre JDK 21 con controladores REST DDD y conexión MySQL inicial. Más del 70 % de endpoints core implementados y documentados en el corte TB1. | Desplegado > 70 % (migrado a Render en `4.2.3.8`) |
+| **Aplicación Android** | Dispositivo móvil Android físico y Emulador | Compilación APK Debug (`app-debug.apk`) | Arquitectura MVVM con Jetpack Compose (`Gradle 9.5.0`). Módulos de Auth, Discovery, Postulaciones y Certificados integrados con la API. | Ejecución Verificada |
 
 ##### 4.2.1.9. Team Collaboration Insights during Sprint
 
@@ -2047,8 +2103,8 @@ La planificación del Sprint 2 se desarrolló considerando las mejoras pendiente
 | Meta 6: Landing Page | Mantener disponible el sitio de BlockVoluntariado en GitHub Pages sin modificaciones funcionales adicionales en esta iteración. |
 | Métrica de cumplimiento | Flutter/iOS: flujos navegables de la primera versión implementados y capturados. Android: pantallas principales operativas en modo local/REST a la espera de persistencia Room3 y pruebas unitarias reales en Sprint 3. Documentación: Sprint 2 trazado contra historias `HU01–HU50`. |
 | Carga estimada del Sprint 2 | 86 horas planificadas entre el 07 y el 12/11/2026. |
-| Sprint 2 Velocity | **19 Story Points** cerrados en el corte AV2 (`HU01`, `HU07`, `HU09`, `HU24`, `HU35` en la primera versión Flutter/iOS y actualización documental); **21 Story Points** del cierre Android (`HU12`, `HU15`, `HU19`, `HU21`, `HU45`) completados posteriormente en el Sprint 3 (`4.2.3`). |
-| Sum of Story Points | **40 Story Points** comprometidos en Sprint 2 (`19` cerrados en AV2 + `21` finalizados en Sprint 3). |
+| Sprint 2 Velocity | **43 Story Points** comprometidos en Sprint 2 (`16` ítems en `2.4.3`: `15` HUs + `TS02` — cubre `19 SP` cerrados al corte AV2 en Flutter/iOS y documentación, más `24 SP` de paridad e integración móvil completados hacia el cierre TB2 en `4.2.3`). |
+| Sum of Story Points | **43 Story Points** (`#20` a `#35` de `2.4.3`). |
 
 **Alcance y estado del cierre:** Al finalizar el Sprint 2 el equipo entregó al **100 % la primera versión navegable de Flutter/iOS** (en modo DEBUG, documentada en `4.2.2.6`), mantuvo el sitio web operativo en GitHub Pages y avanzó el módulo móvil Android con pantallas principales completas; no obstante, las capas `InMemory` de catálogo/perfil en Android, la verificación pública de Swagger en producción y la automatización real de pruebas unitarias quedaron cerradas íntegramente en el **Sprint 3 (`4.2.3`)**.
 
@@ -2074,21 +2130,21 @@ El Sprint Backlog descompone el objetivo del Sprint 2 en 14 tareas técnicas (`B
 
 | User Story ID y Título | Task ID | Tarea Técnica | Descripción y Entregable | Estimación (h) | Responsable | Estado |
 |---|---|---|---|:---:|---|:---:|
-| HU01/HU09/HU21/HU24/HU15/HU45/HU19: Core Android | BV-T29 | Consolidación de flujos Android | Revisión de módulos Android en avance local (`InMemory`), completando persistencia Room3 + REST en Sprint 3 (`BV-T49`/`BV-T50`). | 8 | Sebastian Tavara (L); Diego Cabrejos (C) | Parcial (cerrada en Sprint 3) |
-| HU07/HU09/HU01: Experiencia inicial Flutter/iOS | BV-T30 | Integración de primera versión Flutter/iOS | Pantallas y arquitectura inicial en capas de la primera versión navegable (`PR #1` a `#11`). | 12 | Ghorghet Tuncar | Done |
+| HU01/HU09/HU21/HU24/HU45/HU48: Core Android | BV-T29 | Consolidación de flujos Android | Revisión de módulos Android en avance local (`InMemory`), completando persistencia Room3 + REST en Sprint 3 (`BV-T49`/`BV-T50`). | 8 | Sebastian Tavara (L); Diego Cabrejos (C) | Parcial (cerrada en Sprint 3) |
+| HU07/HU09/HU01/TS02: Experiencia inicial Flutter/iOS | BV-T30 | Integración de primera versión Flutter/iOS | Pantallas y arquitectura inicial en capas de la primera versión navegable (`PR #1` a `#11`). | 12 | Ghorghet Tuncar | Done |
 | Requisito transversal de servicios AV2 | BV-T31 | Revisión OpenAPI / Swagger | Validación de rutas de controladores en código; despliegue público verificado en Render durante Sprint 3 (`4.2.3.7`). | 8 | Sebastian Tavara | Parcial (cerrada en Sprint 3) |
 | Documentación del proyecto | BV-T32 | Actualización de README | Integración de Sprint 2, Student Outcome, versiones y evidencias de desarrollo y ejecución (`PR #20`, `#21`). | 10 | Diego Cabrejos | Done |
 | Validación del producto | BV-T33 | Video de validación | Planificación de prueba de uso; producción final trasladada a cierre TB2. | 6 | Diego Cabrejos; Sebastian Tavara; Ghorghet Tuncar | Diferida a TB2 |
 | Presentación del producto | BV-T34 | Video About-the-Product | Estructura inicial del guion; grabación trasladada a cierre TB2 (videos de navegación entregados en `4.2.3.6`). | 5 | Diego Cabrejos; Sebastian Tavara; Ghorghet Tuncar | Diferida a TB2 |
 | Presentación del equipo | BV-T35 | Video About-the-Team | Definición de roles y participación; grabación trasladada a cierre TB2. | 4 | Diego Cabrejos; Sebastian Tavara; Ghorghet Tuncar | Diferida a TB2 |
-| HU01/HU09/HU21/HU24/HU15/HU45/HU19: Trazabilidad Android | BV-T36 | Trazabilidad y pruebas reales Android | Mapeo inicial HU–pantallas; reemplazo de plantilla `ExampleUnitTest` por 6 suites JUnit 4 ejecutado en Sprint 3 (`BV-T52`). | 5 | Diego Cabrejos; Sebastian Tavara | Parcial (cerrada en Sprint 3) |
+| HU01/HU09/HU21/HU24/HU45/HU48: Trazabilidad Android | BV-T36 | Trazabilidad y pruebas reales Android | Mapeo inicial HU–pantallas; reemplazo de plantilla `ExampleUnitTest` por 6 suites JUnit 4 ejecutado en Sprint 3 (`BV-T52`). | 5 | Diego Cabrejos; Sebastian Tavara | Parcial (cerrada en Sprint 3) |
 | HU09/HU01/HU35: Primera versión Flutter/iOS | BV-T37 | Trazabilidad Flutter/iOS | Documentación de historias cubiertas, estructura de capas y alcance de la versión DEBUG (`4.2.2.6`). | 5 | Ghorghet Tuncar | Done |
 | Sitio web publicado | BV-T38 | Verificación de Landing Page | Comprobación de disponibilidad del sitio publicado en GitHub Pages. | 2 | Diego Cabrejos | Done |
 | HU07/HU09: Acceso de usuario | BV-T42 | Autenticación Flutter/iOS | Interfaces de bienvenida, registro e inicio de sesión (`PR #3`, `#4`). | 6 | Ghorghet Tuncar | Done |
 | HU01/HU24: Oportunidades | BV-T43 | Discovery Flutter/iOS | Estructura en capas y vista inicial de exploración de oportunidades (`PR #7`). | 6 | Ghorghet Tuncar | Done |
 | Navegación móvil transversal | BV-T44 | Navegación principal Flutter/iOS | Implementación de `main_page` con barra de navegación inferior (`PR #9`). | 5 | Ghorghet Tuncar | Done |
 | HU35: Creación de convocatoria | BV-T45 | Formulario de voluntariado Flutter/iOS | Pantalla de creación de convocatoria en capa de presentación (`PR #11`). | 4 | Ghorghet Tuncar | Done |
-| **Total de tareas del Sprint 2** | **14** | | **Cierre al 12/11/2026 (`19 SP` cerrados en AV2; `21 SP` completados en Sprint 3)** | **86** | | **8 Done / 3 Parcial / 3 Diferida** |
+| **Total de tareas del Sprint 2** | **14** | | **Cierre al 12/11/2026 (`43 SP` comprometidos en `2.4.3` para Sprint 2)** | **86** | | **8 Done / 3 Parcial / 3 Diferida** |
 
 **Tareas previas al intervalo del Sprint 2 (05–06/11/2026):**
 
@@ -2215,23 +2271,23 @@ Durante el Sprint 2 se documentaron los contratos REST expuestos por los control
 | Método HTTP | Endpoint | Bounded Context | Propósito y Parámetros Principales | Código HTTP Configurado | Estado al cierre AV2 / TB2 |
 |:---:|---|---|---|---|:---:|
 | `POST` | `/api/v1/auth/register/student` | IAM | **HU07:** registro de estudiante; email y contraseña. | `201 Created` | Definido en backend/cliente; verificado en Sprint 3 |
-| `POST` | `/api/v1/auth/register/ong` | IAM | Registro de representantes de organización; email y contraseña. | `201 Created` | Definido en backend/cliente; verificado en Sprint 3 |
+| `POST` | `/api/v1/auth/register/ong` | IAM | **HU08:** registro de representantes de organización (`ROLE_ORGANIZATION`); email y contraseña. | `201 Created` | Definido en backend/cliente; verificado en Sprint 3 |
 | `POST` | `/api/v1/auth/login` | IAM | **HU09:** autenticación de usuario y generación de sesión JWT. | `200 OK` | Definido en backend/cliente; verificado en Sprint 3 |
-| `POST` | `/api/v1/auth/password-recovery` | IAM | **HU10:** iniciar recuperación de contraseña. | `200 OK` | Definido en backend/cliente; verificado en Sprint 3 |
-| `GET` | `/api/v1/convocatorias` | Volunteering | **HU01/HU02/HU03/HU04:** consulta de oportunidades con parámetros `causa`, `distrito`, `estado`, `duracion`. | `200 OK` | Verificado en vivo en Render (`4.2.3.7`) |
+| `POST` | `/api/v1/auth/password-recovery` | IAM | Validación de existencia de cuenta por correo (sin envío SMTP externo). | `200 OK` | Verificado en código backend |
+| `GET` | `/api/v1/convocatorias` | Volunteering | **HU01/HU02/HU03:** consulta de oportunidades con parámetros `causa`, `distrito`, `estado` (`duracion` recibido como opcional). | `200 OK` | Verificado en vivo en Render (`4.2.3.7`) |
 | `GET` | `/api/v1/convocatorias/{convocatoriaId}` | Volunteering | **HU24:** consultar detalle de una oportunidad. | `200 OK` / `404 Not Found` | Verificado en Sprint 3 (`4.2.3.7`) |
 | `POST` | `/api/v1/convocatorias` | Volunteering | **HU35:** crear convocatoria para una organización autenticada. | `201 Created` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
-| `PATCH` | `/api/v1/convocatorias/{convocatoriaId}/publicar` | Volunteering | **HU35:** publicar convocatoria existente. | `200 OK` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
-| `POST` | `/api/v1/convocatorias/{convocatoriaId}/postulaciones` | Applications | **HU21:** registrar postulación. | `201 Created` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
+| `PATCH` | `/api/v1/convocatorias/{convocatoriaId}/publicar` | Volunteering | **HU37:** publicar convocatoria existente (`BORRADOR` → `PUBLICADA`). | `200 OK` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
+| `POST` | `/api/v1/convocatorias/{convocatoriaId}/postulaciones` | Applications | **HU21:** registrar postulación con reserva automática de vacante. | `201 Created` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
 | `GET` | `/api/v1/convocatorias/{convocatoriaId}/postulantes` | Applications | **HU39:** consultar candidatos de una convocatoria. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`–`4.2.3.7`) |
 | `PATCH` | `/api/v1/postulaciones/{postulacionId}/aceptar` | Applications | **HU41:** aceptar postulante. | `200 OK` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
-| `PATCH` | `/api/v1/postulaciones/{postulacionId}/rechazar` | Applications | **HU42:** rechazar postulante. | `200 OK` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
+| `PATCH` | `/api/v1/postulaciones/{postulacionId}/rechazar` | Applications | **HU42:** rechazar postulante liberando la vacante. | `200 OK` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.7`) |
 | `GET` | `/api/v1/volunteers/{volunteerId}/profile` | Volunteer Management | **HU12:** consultar el perfil de un estudiante. | `200 OK` / `404 Not Found` | Verificado en Sprint 3 (`4.2.3.6`) |
-| `PUT` | `/api/v1/volunteers/{volunteerId}/preferences` | Volunteer Management | **HU12/HU23:** actualizar intereses y disponibilidad. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
-| `POST` | `/api/v1/actividades/{actividadId}/asistencias` | Participation | **HU45:** registrar asistencia a una actividad. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
-| `GET` | `/api/v1/volunteers/{volunteerId}/certificados` | Recognition | **HU19:** consultar certificados digitales. | `200 OK` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.6`) |
-| `GET` | `/api/v1/usuarios/{userId}/notificaciones` | Communication | **HU30:** consultar notificaciones. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
-| `PUT` | `/api/v1/usuarios/{userId}/preferencias-notificaciones` | Communication | **HU31:** actualizar preferencias. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
+| `PUT` | `/api/v1/volunteers/{volunteerId}/preferences` | Volunteer Management | **HU15:** actualizar causas de interés, disponibilidad y modalidad preferida. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
+| `POST` | `/api/v1/actividades/{actividadId}/asistencias` | Participation | **HU45:** registrar asistencia (`isPresent`, `certifiedHours`) en una actividad. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
+| `GET` | `/api/v1/volunteers/{volunteerId}/certificados` | Recognition | **HU19:** consultar certificados digitales (`SHA-256` + `HMAC-SHA256`). | `200 OK` | Verificado en Sprint 3 (`4.2.3.5`–`4.2.3.6`) |
+| `GET` | `/api/v1/usuarios/{userId}/notificaciones` | Communication | **HU28/HU30:** consultar bandeja de notificaciones in-app. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
+| `PUT` | `/api/v1/usuarios/{userId}/preferencias-notificaciones` | Communication | **HU31:** actualizar preferencias de notificación. | `200 OK` | Verificado en Sprint 3 (`4.2.3.6`) |
 
 ##### 4.2.2.8. Software Deployment Evidence for Sprint Review
 
@@ -2296,10 +2352,10 @@ El Sprint 3 consolidó el cierre técnico integral para el **Trabajo Final (TB2)
 | Sprint Goal | **Entregar una plataforma integrada, desplegada y verificable para el Trabajo Final**: operar el backend en **Render + Aiven MySQL SSL**, eliminar `InMemory` en Android mediante **`androidx.room3` + Retrofit**, integrar **GPS (Haversine) + OpenStreetMap/Nominatim + CameraX/ML Kit/ZXing QR**, completar **Flutter/iOS Cupertino Flat UI + `sqflite`**, habilitar perfiles de ONG, reserva/liberación de vacantes, notificaciones con polling y alertas sonoras (`.ogg`/`.caf`), distribuir builds vía **Firebase App Distribution**, adaptar la Landing Page sin emojis y actualizar el informe y el Performance Report. |
 | Meta 1: Backend (`Blockvoluntariado-platform`) | Desplegar en **Render (Docker)** con **Aiven for MySQL (SSL)**; incorporar firma `issuerSignature` (**HMAC-SHA256**) e `integrityVerified`, i18n `en_US`/`es_419`, `DemoDataSeeder`, perfil persistido de ONG (`OrganizationsController`), actualización de DNI, cálculo automático de horas desde horario, reserva/liberación de vacantes en postulaciones, cancelación, notificaciones automáticas de dominio, evaluaciones bidireccionales y suite ejecutable con **JUnit 5 + Cucumber BDD** (**18 pruebas**). |
 | Meta 2: Android (`BlockVoluntariado-android`) | Reemplazar `InMemoryRepository` por **Room3 (`AndroidSQLiteDriver`)** + REST real hacia `https://blockvoluntariado-api.onrender.com/api/`; integrar GPS, **OpenStreetMap (`osmdroid`)**, Nominatim, escáner/generador QR (CameraX + ML Kit + ZXing), gestión de proyectos ONG, perfil ONG/estudiante, distritos del Perú, centro de notificaciones con polling de 20 s y sonido `notification_sound.ogg`, Flat UI sin emojis, `en_US` por defecto, Términos ACM/IEEE+CIP, workflow de Firebase App Distribution y **6 suites reales JUnit 4 (19 pruebas)**. |
-| Meta 3: Flutter iOS (`BlockVoluntariado-iOS`) | Evolucionar a Cupertino Flat UI sin emojis (`BvIosHeader`, `CupertinoIcons`, `InsetGrouped`, `SafeArea`), persistencia **`sqflite`**, `ApiConfig` apuntando a Render, `geolocator`, `mobile_scanner` QR, gestión ONG, distritos del Perú, centro de notificaciones con sonido nativo `notification-sound.caf`, actualización a **Flutter 3.50 / Gradle 9.5.0 / AGP 9.3.1 / Kotlin 2.4.20**, workflow de Firebase App Distribution y **20 pruebas unitarias y de widget**. |
+| Meta 3: Flutter iOS (`BlockVoluntariado-iOS`) | Evolucionar a Cupertino Flat UI sin emojis (`BvIosHeader`, `CupertinoIcons`, `InsetGrouped`, `SafeArea`), persistencia **`sqflite` (`5` tablas)**, `ApiConfig` apuntando a Render, `geolocator`, `mobile_scanner` QR, gestión ONG, distritos del Perú, centro de notificaciones con sonido nativo `notification-sound.caf`, actualización a **Gradle 9.5.0 / AGP 9.3.1 / Kotlin 2.4.20 / Dart `^3.13.5`**, workflow de Firebase App Distribution (`app-release.apk`) y **20 pruebas unitarias y de widget**. |
 | Meta 4: Landing Page (`BlockVoluntariado-website`) | Reemplazar todos los emojis por iconos SVG inline, completar traducciones EN/ES, mantener el enlace de descarga `Downloads/app-debug.apk`, habilitar `#about-the-product` y `#about-the-team` (`js/videos.js`) y publicar `terms.html` (ACM/IEEE y CIP) y `privacy.html` (Ley 29733). |
-| Meta 5: Informe y Gestión (`BlockVoluntariado-report`) | Subsanar las 15 observaciones de AV2, documentar el despliegue real en Render + Aiven + Firebase, actualizar Arquitectura de Información (`3.1.2`), Análisis Competitivo (`2.1.1`), diagramas PlantUML, bibliografía Q1/Q2 (Anexo G), resultados ejecutados de pruebas y emitir el **Team Performance Report (Anexo B)**. |
-| Sprint 3 Velocity / Story Points completados | 34 Story Points cerrados en `Done` (`HU01`, `HU02`, `HU04`, `HU07`, `HU09`, `HU12`, `HU13`, `HU19`, `HU21`, `HU27`, `HU35`). |
+| Meta 5: Informe y Gestión (`BlockVoluntariado-report`) | Subsanar las 15 observaciones de AV2, documentar el despliegue real en Render + Aiven + Firebase, actualizar Arquitectura de Información (`3.1.2`), Análisis Competitivo (`2.1.1`), diagramas PlantUML, bibliografía Q1/Q2 (**Anexo G de la rúbrica**), resultados ejecutados de pruebas y emitir el **Team Performance Report (Anexo B de la rúbrica)**. |
+| Sprint 3 Velocity / Story Points completados | **74 Story Points** nuevos cerrados en `Done` (`20` ítems del Sprint 3 en `2.4.3`: `#36` a `#55`, junto con el cierre de integración REST/Room3 de historias previas = **181 Story Points acumulados `100 % Done`**). |
 
 ##### 4.2.3.2. Aspect Leaders and Collaborators
 
@@ -2313,16 +2369,16 @@ El Sprint 3 consolidó el cierre técnico integral para el **Trabajo Final (TB2)
 
 | User Story ID y Título | Task ID | Tarea Técnica | Descripción y Entregable | Estimación (h) | Responsable | Estado |
 |---|---|---|---|:---:|---|:---:|
-| HU19: Certificado digital verificable | BV-T46 | Firma HMAC-SHA256, horas e i18n backend | Firma `issuerSignature` HMAC-SHA256, cálculo de horas desde horario, asistencia completada obligatoria y mensajes `en_US`/`es_419`. | 6 | Sebastian Tavara; Ghorghet Tuncar | Done |
-| HU07/HU09/HU35: Perfiles ONG, vacantes y despliegue Render | BV-T47 | `OrganizationsController`, reserva de vacantes, notificaciones y Render + Aiven | Perfil persistido ONG, DNI estudiante, reserva/liberación de vacantes, cancelación, notificaciones automáticas, `render.yaml` y `application-prod.properties`. | 8 | Sebastian Tavara; Ghorghet Tuncar | Done |
-| Pruebas Backend JUnit 5 + BDD | BV-T48 | Suite unitaria, integración y Cucumber | Configuración H2 test, pruebas de dominio, integración y 2 `.feature` Cucumber (**18 tests**). | 8 | Diego Cabrejos; Sebastian Tavara | Done |
-| HU01/HU12/HU27: Almacenamiento local y persistencia Android | BV-T49 | Base de datos Room3, REST real y notificaciones | `AppDatabase` (`androidx.room3`), eliminacion de fallbacks demo, guardia `409`, notificaciones con polling 20 s y `notification_sound.ogg`. | 8 | Sebastian Tavara | Done |
-| HU04/HU19/HU26: GPS, Mapas, QR y Perfiles Android | BV-T50 | `LocationHelper`, OSM, ML Kit QR y perfil ONG/estudiante | Distancia Haversine, `OsmMapView` + Nominatim, CameraX + ML Kit + ZXing, distritos del Perú, perfil ONG y reseñas. | 10 | Ghorghet Tuncar | Done |
-| HU07/HU09: Flat UI, i18n y Ética Android | BV-T51 | Rediseño sin emojis, `en_US` y Términos | Eliminación total de emojis, idioma `en_US` por defecto y modal ACM/IEEE + CIP en registro (`MOTOX-bot` / `MOTOX-357`). | 6 | Diego Cabrejos | Done |
-| Pruebas Unitarias y Firebase Android | BV-T52 | 6 suites JUnit 4 y CI Firebase App Distribution | `DistanceCalculatorTest`, `QrPayloadParserTest`, `ConvocatoriaMapperTest`, `ConvocatoriaPersistenceQaTest`, `DigitalCertificateDtoTest`, `VolunteerMapperTest` (**19 tests**) y workflow Firebase. | 6 | Sebastian Tavara | Done |
-| HU01/HU04/HU07/HU19/HU35: Flutter iOS | BV-T53 | Arquitectura `sqflite`, Cupertino Flat UI, sonido `.caf` y Firebase CI | `ApiConfig` (Render), `AppDatabase`, `geolocator`, `mobile_scanner`, `qr_flutter`, perfil ONG, notificaciones `.caf`, Gradle 9.5.0 / Flutter 3.50 y **20 tests**. | 14 | Ghorghet / Sebastian / Diego | Done |
-| HU09/Product: Landing Page TB2 | BV-T54 | Iconos SVG, i18n, slots de video y legales | Reemplazo de emojis por SVG, traducción EN/ES, integración de `#about-the-product`, `#about-the-team` y páginas legales (gestión de APK en `BlockVoluntariado-website`). | 8 | Diego / Ghorghet / Sebastian | Done |
-| Cierre documental TB2 | BV-T55 | Subsanación AV2, IA, PlantUML, Anexo G y Performance | Actualización integral de despliegue, nuevas funcionalidades, Análisis Competitivo, IA (`3.1.2`), fuentes Q1/Q2, Anexo F y **Performance Report (Anexo B)**. | 8 | Sebastian / Diego / Ghorghet | Done |
+| HU19/HU20: Certificado verificable y QR | BV-T46 | Firma HMAC-SHA256, horas e i18n backend | Firma `issuerSignature` HMAC-SHA256, cálculo de horas desde horario, asistencia completada obligatoria y mensajes `en_US`/`es_419`. | 6 | Sebastian Tavara; Ghorghet Tuncar | Done |
+| HU23/HU28/HU40/TS03: Perfiles ONG, vacantes y Render | BV-T47 | `OrganizationsController`, reserva de vacantes, notificaciones y Render + Aiven | Perfil persistido ONG, DNI estudiante, reserva/liberación de vacantes, cancelación, notificaciones automáticas, `render.yaml` y `application-prod.properties`. | 8 | Sebastian Tavara; Ghorghet Tuncar | Done |
+| TS05: Pruebas Backend JUnit 5 + BDD | BV-T48 | Suite unitaria, integración y Cucumber | Configuración H2 test, pruebas de dominio, integración y 2 `.feature` Cucumber (**18 tests**). | 8 | Diego Cabrejos; Sebastian Tavara | Done |
+| HU16/HU27/HU28/TS04: Persistencia offline Android | BV-T49 | Base de datos Room3, REST real y notificaciones | `AppDatabase` (`androidx.room3`), eliminación de fallbacks demo, guardia `409`, notificaciones con polling 20 s y `notification_sound.ogg`. | 8 | Sebastian Tavara | Done |
+| HU04/HU05/HU06/HU14/HU20/HU26/HU34: GPS, OSM, QR y Perfiles Android | BV-T50 | `LocationHelper`, OSM, ML Kit QR y perfil ONG/estudiante | Distancia Haversine, `OsmMapView` + Nominatim, CameraX + ML Kit + ZXing, distritos del Perú, perfil ONG y reseñas. | 10 | Ghorghet Tuncar | Done |
+| HU07/HU09/HU11: Flat UI, i18n y Ética Android | BV-T51 | Rediseño sin emojis, `en_US` y Términos | Eliminación total de emojis, idioma `en_US` por defecto, alternancia `es_419`/Oscuro y modal ACM/IEEE + CIP en registro (`MOTOX-bot` / `MOTOX-357`). | 6 | Diego Cabrejos | Done |
+| TS05: Pruebas Unitarias y Firebase Android | BV-T52 | 6 suites JUnit 4 y CI Firebase App Distribution | `DistanceCalculatorTest`, `QrPayloadParserTest`, `ConvocatoriaMapperTest`, `ConvocatoriaPersistenceQaTest`, `DigitalCertificateDtoTest`, `VolunteerMapperTest` (**19 tests**) y workflow Firebase. | 6 | Sebastian Tavara | Done |
+| HU47/HU49/TS02/TS04/TS05: Flutter iOS TB2 | BV-T53 | Arquitectura `sqflite`, Cupertino Flat UI, sonido `.caf` y Firebase CI | `ApiConfig` (Render), `AppDatabase` (`5` tablas), `geolocator`, `mobile_scanner`, `qr_flutter`, perfil ONG, notificaciones `.caf`, Gradle 9.5.0 / Dart `^3.13.5` y **20 tests**. | 14 | Ghorghet / Sebastian / Diego | Done |
+| HU50: Landing Page TB2 | BV-T54 | Iconos SVG, i18n, slots de video y legales | Reemplazo de emojis por SVG, traducción EN/ES, integración de `#about-the-product`, `#about-the-team` y páginas legales (`BlockVoluntariado-website`). | 8 | Diego / Ghorghet / Sebastian | Done |
+| Cierre documental TB2 | BV-T55 | Subsanación AV2, IA, PlantUML, Anexo G y Performance | Actualización integral de despliegue, nuevas funcionalidades, Análisis Competitivo, IA (`3.1.2`), fuentes Q1/Q2, Anexo F y **Performance Report (Anexo B de la rúbrica)**. | 8 | Sebastian / Diego / Ghorghet | Done |
 
 ##### 4.2.3.4. Development Evidence for Sprint 3 Review
 
@@ -2369,7 +2425,7 @@ A continuación se consolida la matriz de cumplimiento funcional y técnico veri
 
 | Requisito de Rúbrica | Implementación Real en Android (`BlockVoluntariado-android`) | Implementación Real en Flutter/iOS (`BlockVoluntariado-iOS`) | Estado de Integración |
 |---|---|---|---|
-| **Almacenamiento Local** | `androidx.room3` + `AndroidSQLiteDriver` (`AppDatabase`, `ConvocatoriaEntity`, `VolunteerProfileEntity`, `FavoriteEntity`). | `sqflite` (`AppDatabase` con tablas `convocatorias`, `favorites`, `volunteer_profile`, `applications`) + `SharedPreferences`. | **Integrado con caché offline y respaldo REST** |
+| **Almacenamiento Local** | `androidx.room3` + `AndroidSQLiteDriver` (`AppDatabase`, `ConvocatoriaEntity`, `FavoriteConvocatoriaEntity`, `VolunteerProfileEntity`). | `sqflite` (`AppDatabase` con 5 tablas: `convocatorias`, `favorites`, `user_favorites`, `volunteer_profile`, `applications`) + `SharedPreferences`. | **Integrado con caché offline y respaldo REST** |
 | **Recurso Interno del Dispositivo** | GPS (`LocationManager` + Haversine), Cámara (`CameraX`) y audio local de notificaciones (`notification_sound.ogg`). | GPS (`geolocator`), Cámara (`mobile_scanner`) y audio nativo iOS (`notification-sound.caf` en `AppDelegate.swift`). | **Integrado en Android y codificado para iOS/Android** |
 | **Servicio RESTful Propio** | Retrofit + `OkHttp` con `BuildConfig.API_BASE_URL` = `https://blockvoluntariado-api.onrender.com/api/` (sin fallbacks demo). | `http` + `GetIt` con `ApiConfig.baseUrl` = `https://blockvoluntariado-api.onrender.com/api` (persistencia real contra Render). | **Integrado y apuntando a Render en producción** |
 | **Servicio Externo de Terceros** | **OpenStreetMap** (`osmdroid-android`) + geocodificación gratuita **Nominatim** (`NominatimService`). | Mapa estático **OpenStreetMap** + geocodificación **Nominatim** (`NominatimGeocoder`). | **Integrado sin llaves propietarias de pago** |
@@ -2380,25 +2436,27 @@ A continuación se consolida la matriz de cumplimiento funcional y técnico veri
 
 <br>
 
-**Android (dispositivo físico):**
+**Android (dispositivo físico — modo alternable en español `es_419`):**
+
+> **Nota de idioma en las capturas móviles:** Aunque las aplicaciones Android y Flutter/iOS inicializan de forma predeterminada en inglés (`en_US`) en código (`BvLanguage.kt` y `AppSettings`), las siguientes capturas documentan la ejecución real en **modo alternable en español (`es_419`)** activado mediante el botón superior `EN`, acreditando el funcionamiento bilingüe en tiempo real sobre dispositivo físico.
 
 <br>
-Exploración con mapa OpenStreetMap. Catálogo de voluntariados con el mapa abierto y los marcadores de cada convocatoria en Lima.<br><br><img src="assets/navigation-android/Mapa.jpg" height=500><br><br>
-Filtro por cercanía y distrito. Resultados filtrados con GPS ("Near me") y por distrito, con la distancia calculada hasta cada actividad.<br><br><img src="assets/navigation-android/FiltroXCercania.jpeg" height=500><br><br>
-Detalle de convocatoria y postulación. Información de la actividad (organización, horario, ubicación, vacantes) con el botón de postular o cancelar.<br><img src="assets/navigation-android/DetalleConvocatoria1.jpeg" height=500> <img src="assets/navigation-android/DetalleConvocatoria2.jpeg" height=500> <img src="assets/navigation-android/DetalleConvocatoria3.jpeg" height=500><br><br>
-Escáner QR en vivo. Lectura de un código con la cámara (CameraX + ML Kit) para registrar o verificar la asistencia.<br><br><img src="assets/navigation-android/EscanerQr.jpeg" height=500><br><br>
+Exploración con mapa OpenStreetMap (modo `es_419`). Catálogo de voluntariados con el mapa abierto y los marcadores de cada convocatoria en Lima.<br><br><img src="assets/navigation-android/Mapa.jpg" height=500><br><br>
+Filtro por cercanía y distrito (modo `es_419`). Resultados filtrados con GPS ("Near me" / cercanía) y por distrito, con la distancia calculada hasta cada actividad.<br><br><img src="assets/navigation-android/FiltroXCercania.jpeg" height=500><br><br>
+Detalle de convocatoria y postulación (modo `es_419`). Información de la actividad (organización, horario, ubicación, vacantes) con el botón de postular o cancelar.<br><img src="assets/navigation-android/DetalleConvocatoria1.jpeg" height=500> <img src="assets/navigation-android/DetalleConvocatoria2.jpeg" height=500> <img src="assets/navigation-android/DetalleConvocatoria3.jpeg" height=500><br><br>
+Escáner QR en vivo (modo `es_419`). Lectura de un código con la cámara (`CameraX` + `ML Kit`) para registrar o verificar la asistencia.<br><br><img src="assets/navigation-android/EscanerQr.jpeg" height=500><br><br>
 
-Certificado digital verificable. Pantalla de certificado con el hash SHA-256 y el resultado de la verificación de firma HMAC-SHA256.<br><img src="assets/navigation-android/CertificadoDigital.jpeg" height=500><br><br>
+Certificado digital verificable (modo `es_419`). Pantalla de certificado con el hash `SHA-256` y el resultado de la verificación de firma `HMAC-SHA256`.<br><img src="assets/navigation-android/CertificadoDigital.jpeg" height=500><br><br>
 
-Notificaciones y perfil. Centro de notificaciones (campana) y perfil del usuario, ya sea estudiante u ONG.<br><br><img src="assets/navigation-android/Notifiaciones.jpeg" height=500> <img src="assets/navigation-android/Perfil.jpeg" height=500><br><br>
+Notificaciones y perfil (modo `es_419`). Centro de notificaciones (campana) y perfil del usuario, ya sea estudiante u ONG.<br><br><img src="assets/navigation-android/Notifiaciones.jpeg" height=500> <img src="assets/navigation-android/Perfil.jpeg" height=500><br><br>
 
-**Flutter / iOS:**<br>
+**Flutter / iOS (diseño Cupertino en modo alternable en español `es_419`):**<br>
 
-Pantalla Explorar. Muestra la lista de voluntariados disponibles. Usa un diseño plano de iPhone, sin emojis y con textos en inglés.<br><br><img src="assets/navigation-ios/Explorar.jpeg" height=500><br><br>
+Pantalla Explorar (modo `es_419`). Muestra la lista de voluntariados disponibles empleando estética plana tipo iOS sin emojis en el modo alternable en español activado desde el selector superior `EN`.<br><br><img src="assets/navigation-ios/Explorar.jpeg" height=500><br><br>
 
-Proyectos o perfil. Muestra los proyectos de la ONG o el perfil del voluntario, organizados en listas simples al estilo iOS.<br><br><img src="assets/navigation-ios/Perfil1.jpeg" height=500> <img src="assets/navigation-ios/Perfil2.jpeg" height=500> <img src="assets/navigation-ios/GestionProyectos.jpeg" height=500><br><br>
+Proyectos o perfil (modo `es_419`). Muestra los proyectos de la ONG o el perfil del voluntario en modo alternable en español, organizados en listas simples al estilo Cupertino (`InsetGrouped`).<br><br><img src="assets/navigation-ios/Perfil1.jpeg" height=500> <img src="assets/navigation-ios/Perfil2.jpeg" height=500> <img src="assets/navigation-ios/GestionProyectos.jpeg" height=500><br><br>
 
-Certificado y notificaciones. Muestra el certificado con su código QR verificado y la bandeja de avisos del usuario.<br><br><img src="assets/navigation-ios/Notificaciones.jpeg" height=500>
+Certificado y notificaciones (modo `es_419`). Muestra el certificado con su código QR verificado (`SHA-256` + `HMAC-SHA256`) y la bandeja de avisos del usuario en español.<br><br><img src="assets/navigation-ios/Notificaciones.jpeg" height=500>
  <img src="assets/navigation-ios/CertificadoQr.jpeg" height=500><br><br>
 
  
@@ -2425,7 +2483,7 @@ A continuación se presentan los videos que muestran los principales flujos de n
 
 ##### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
-El backend **BlockVoluntariado Platform** se encuentra desplegado y operativo públicamente en **Render**, con especificación OpenAPI 3.1.0 verificada en línea (`49` rutas de endpoints en `/v3/api-docs`):
+El backend **BlockVoluntariado Platform** se encuentra desplegado y operativo públicamente en **Render**, con especificación OpenAPI 3.1.0 verificada en línea (**`49` rutas de API / `57` operaciones HTTP REST + redirección `@Hidden GET /`** en `/v3/api-docs`):
 * **Swagger UI Público:** [https://blockvoluntariado-api.onrender.com/swagger-ui.html](https://blockvoluntariado-api.onrender.com/swagger-ui.html)
 * **Especificación OpenAPI JSON:** [https://blockvoluntariado-api.onrender.com/v3/api-docs](https://blockvoluntariado-api.onrender.com/v3/api-docs) (verificada el `02/12/2026` con estado `HTTP 200 OK`, `43,594` bytes).
 
@@ -2480,7 +2538,7 @@ El backend **BlockVoluntariado Platform** se encuentra desplegado y operativo p�
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
   <img src="assets/sprint3/swagger-try-it-out-get-convocatorias-params.png" alt="Parámetros de consulta en Try it out de GET /api/v1/convocatorias en Swagger UI" width="760" style="max-width: 100%; height: auto;" />
-  <p><em>Figura 4.15. Ejecución interactiva (Try it out) de <code>GET /api/v1/convocatorias</code> en Swagger UI con los parámetros opcionales de filtro por causa, distrito, estado y duración.</em></p>
+  <p><em>Figura 4.15. Ejecución interactiva (Try it out) de <code>GET /api/v1/convocatorias</code> en Swagger UI con los parámetros opcionales (<code>causa</code>, <code>distrito</code>, <code>estado</code> aplicados en la consulta y <code>duracion</code> declarado como parámetro opcional).</em></p>
 </div>
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
@@ -2494,9 +2552,9 @@ Se documenta el estado de despliegue productivo al `02/12/2026`:
 
 | Producto | Entorno / Plataforma | URL / Identificador de Despliegue | Evidencia Operativa y Estado |
 |---|---|---|---|
-| **Backend REST API** | **Render Cloud (Docker)** + **Aiven for MySQL 8.0 (SSL)** | `https://blockvoluntariado-api.onrender.com/swagger-ui.html` | Servicio desplegado y verificado en estado `Live` (commit `12a0715` en `main`, `HTTP 200` en `/v3/api-docs` y `/api/v1/convocatorias`), con perfil `prod` conectado por SSL obligatorio a `defaultdb` en Aiven MySQL `8.4.11`. |
-| **Aplicación Android** | **Firebase App Distribution** (`.github/workflows/firebase-distribution.yml`) | Compilación `1.0 (1)` conectada a `https://blockvoluntariado-api.onrender.com/api/` | Flujo de trabajo CI `#2` (`6m 10s`) ejecutado con éxito sobre `main`; versión `1.0 (1)` publicada en Firebase App Distribution (`3` invitados, `2` aceptadas, `2` descargas). |
-| **Aplicación Flutter / iOS** | **Firebase App Distribution** (`.github/workflows/firebase-distribution.yml`) | Compilación configurada con `API_BASE_URL=https://blockvoluntariado-api.onrender.com/api` | Flujo de trabajo CI `#6` (`6m 30s`) completado con éxito sobre `main` en GitHub Actions (pruebas `flutter test`, compilación release y envío a Firebase App Distribution). |
+| **Backend REST API** | **Render Cloud (Docker)** + **Aiven for MySQL 8.4.11 (SSL)** | `https://blockvoluntariado-api.onrender.com/swagger-ui.html` | Servicio desplegado y verificado en estado `Live` (commit `12a0715` en `main`, `HTTP 200` en `/v3/api-docs` y `/api/v1/convocatorias`), con perfil `prod` conectado por SSL obligatorio a `defaultdb` en Aiven MySQL `8.4.11`. |
+| **Aplicación Android** | **Firebase App Distribution** (`.github/workflows/firebase-distribution.yml`) | Compilación `1.0 (1)` conectada a `https://blockvoluntariado-api.onrender.com/api/` | Flujo de trabajo CI `#2` (`6m 10s`) ejecutado con éxito sobre `main`; versión `1.0 (1)` (`app-release.apk`) publicada en Firebase App Distribution (`3` invitados, `2` aceptadas, `2` descargas). |
+| **Aplicación Flutter / iOS** | **Firebase App Distribution** (`.github/workflows/firebase-distribution.yml`) | Compilación configurada con `API_BASE_URL=https://blockvoluntariado-api.onrender.com/api` | Flujo de trabajo CI `#6` (`6m 30s`) completado con éxito sobre `main` en GitHub Actions (runner JDK 17, `flutter test`, compilación `app-release.apk` y envío a Firebase App Distribution). |
 | **Landing Page** | **GitHub Pages** (`BlockVoluntariado-website`) | `https://upc-pre-202620-1acc0238-4945-bv.github.io/BlockVoluntariado-website/` | Sitio web estático accesible públicamente por HTTPS con iconos SVG sin emojis, traducción EN/ES, enlaces a términos ACM/IEEE + CIP y sección de descarga APK administrada en el repositorio web. |
 
 <div align="center" style="break-inside: avoid; page-break-inside: avoid;">
@@ -2612,7 +2670,7 @@ BlockVoluntariado implementa una arquitectura desacoplada y orientada al dominio
 1. **Backend REST API (`Blockvoluntariado-platform`):**
    - **Arquitectura DDD por Capas:** Paquetes delimitados por Bounded Context (`iam`, `volunteers`, `organizations`, `volunteering`, `applications`, `participation`, `recognition`, `notifications`) divididos en `domain`, `application`, `infrastructure` e `interfaces.rest`.
    - **Seguridad e Integridad:** Spring Boot `4.0.6` sobre Java 21, filtros JWT de Spring Security, perfil de producción en **Render + Aiven for MySQL (SSL)**, firma de certificados **SHA-256 + `issuerSignature` HMAC-SHA256** (`integrityVerified`), reserva/liberación de vacantes, notificaciones automáticas, i18n `en_US`/`es_419` y suite automatizada con **H2, JUnit 5 y Cucumber BDD (18 pruebas superadas)**.
-   - **Documentación Viva de APIs:** Springdoc OpenAPI 3.1 en `https://blockvoluntariado-api.onrender.com/swagger-ui.html` (49 operaciones registradas).
+   - **Documentación Viva de APIs:** Springdoc OpenAPI 3.1 en `https://blockvoluntariado-api.onrender.com/swagger-ui.html` (**`49` rutas / `57` operaciones HTTP REST + `@Hidden GET /`**).
 
 2. **Aplicación Móvil Nativa Android (`BlockVoluntariado-android`):**
    - **Clean Architecture & MVVM:** Conectividad REST con Retrofit/OkHttp hacia `https://blockvoluntariado-api.onrender.com/api/` (sin fallbacks simulados) y persistencia local oficial mediante **`androidx.room3` + `AndroidSQLiteDriver`**.
@@ -2630,7 +2688,7 @@ BlockVoluntariado implementa una arquitectura desacoplada y orientada al dominio
 
 ### 4.5. Team Performance Report
 
-En cumplimiento del cierre de gestión del Trabajo Final (TB2), se documenta el reporte de desempeño bajo la coordinación de **Tavara Correa, Sebastian Oswaldo** en el rol de **Team Leader** (formalizado además en el documento independiente `upc-pre-202620-1acc0238-4945-blockvoluntariado-performance-tb2.docx` y `.pdf` conforme al **Anexo B** de la rúbrica, con calificación de **20/20** para todos los integrantes):
+En cumplimiento del cierre de gestión del Trabajo Final (TB2), se documenta el reporte de desempeño bajo la coordinación de **Tavara Correa, Sebastian Oswaldo** en el rol de **Team Leader** (formalizado además en el documento independiente `upc-pre-202620-1acc0238-4945-blockvoluntariado-performance-tb2.docx` y `.pdf` conforme al **Anexo B de la rúbrica** *(Team Performance)*, con calificación de **20/20** para todos los integrantes):
 
 | Integrante | Rol Asignado (TB2) | Responsabilidades y Entregables Acreditados | Cumplimiento | Calificación (0–20) |
 |---|---|---|---|:---:|
@@ -2657,7 +2715,7 @@ El desarrollo iterativo de **BlockVoluntariado** hasta el cierre del **Trabajo F
 
 # Video App Validation
 
-En esta sección se documentará la evaluación de la aplicación con usuarios reales de ambos segmentos objetivo (estudiantes universitarios y coordinadores de ONG), distribuida mediante **Firebase App Distribution** y evaluada siguiendo el formato heurístico de usabilidad, arquitectura de información y diseño inclusivo (**Anexo E**).
+En esta sección se documentará la evaluación de la aplicación con usuarios reales de ambos segmentos objetivo (estudiantes universitarios y coordinadores de ONG), distribuida mediante **Firebase App Distribution** y evaluada siguiendo el formato heurístico de usabilidad, arquitectura de información y diseño inclusivo (**Anexo E de la rúbrica**).
 
 * **Nomenclatura requerida:**
 * **Enlace en OneDrive del curso:**
@@ -2698,7 +2756,7 @@ Video de retrospectiva del equipo **BlockVoluntariado** donde los integrantes pr
 
 # Bibliografía
 
-En cumplimiento del **Anexo G**, las fuentes bibliográficas en formato APA 7 se organizan en las tres categorías exigidas e incorporan cuatro artículos científicos publicados en revistas indexadas **Q1 o Q2** con una antigüedad no mayor a dos años (2025–2026):
+En cumplimiento del **Anexo G de la rúbrica** *(Fuentes Bibliográficas)*, las fuentes bibliográficas en formato APA 7 se organizan en las tres categorías exigidas e incorporan cuatro artículos científicos publicados en revistas indexadas **Q1 o Q2** con una antigüedad no mayor a dos años (2025–2026):
 
 ### 1. Dominio de negocio
 - Comisión Económica para América Latina y el Caribe (CEPAL). (2021). *El rol del voluntariado y la participación juvenil en la recuperación y el desarrollo en América Latina*. Naciones Unidas.
@@ -2727,6 +2785,8 @@ En cumplimiento del **Anexo G**, las fuentes bibliográficas en formato APA 7 se
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
 # Anexos
+
+> **Nota de nomenclatura:** Los anexos incluidos a continuación (`Anexo A`, `Anexo B` y `Anexo C` del presente documento) reúnen artefactos técnicos propios del informe, diferenciándose de los anexos normativos externos citados en la estructura de evaluación del curso (**Anexo B de la rúbrica**: *Team Performance Report*; **Anexo E de la rúbrica**: *Evaluaciones Heurísticas*; **Anexo G de la rúbrica**: *Bibliografía Q1/Q2*).
 
 ## Anexo A: Hojas de Estilo y Sistema Visual (Flat UI Multiplataforma)
 
