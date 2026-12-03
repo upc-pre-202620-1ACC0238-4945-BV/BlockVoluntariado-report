@@ -2479,20 +2479,6 @@ A continuación se presentan los videos que muestran los principales flujos de n
 
 <div align="center">
 
-##### Segmento: Jóvenes universitarios
-
-| N | Datos |Descripción |Imagen referencial
-|--|--|--|--|
-|1  | Nombre: Keidy <br>Apellido: Maquera <br>Edad: 23 <br>Distrito: Callao | Keidy, estudiante universitaria del segmento de voluntarios, probó la Landing Page y la aplicación Android de BlockVoluntariado en una sesión de validación por Google Meet. Le pareció que la Landing Page es moderna, limpia y directa, con buena paleta de colores y secciones ordenadas. Notó que en la barra superior el nombre de la marca se superponía con "Oportunidades". De la aplicación opinó que es limpia, intuitiva y fácil de entender, con navegación inferior cómoda. Sugirió aclarar el texto de las vacantes ("0 de 30"), porque no sabía si significaba cupos llenos o disponibles. | <img src="assets/entrevistasValidacion/EntrevistaKeidy.jpeg"><br>
-|2  | Nombre: Francys  <br>Apellido: Huaman <br>Edad: 21 <br>Distrito: Chorrillos | Francys, estudiante universitario del segmento de voluntarios, probó la Landing Page y la aplicación Android de BlockVoluntariado en una sesión de validación. Opinó que la Landing Page tiene un diseño moderno y limpio, con una combinación de colores que le gustó y textos y botones de buen tamaño. Consideró que las secciones están bien organizadas y que ninguna fue difícil de ubicar. En la aplicación comprendió bien la distribución de botones, filtros y pantallas, y encontró con facilidad sus postulaciones y su perfil. Valoró que los iconos y formularios fueran claros y fáciles de usar. | <img src="assets/entrevistasValidacion/EntrevistaFrancys.jpeg"><br>
-
-##### Segmento: ONG y fundaciones sociales
-
-| N | Datos |Descripción |Imagen referencial
-|--|--|--|--|
-|1  | Nombre: [nombre] <br>Apellido: [apellido] <br>Edad: [edad] <br>Distrito: [distrito] | [Nombre], [cargo u organización], del segmento de ONG y fundaciones sociales, probó la Landing Page y la aplicación de BlockVoluntariado en una sesión de validación. [Qué opinó de la Landing Page]. [Qué opinó de la aplicación y de las tareas que probó]. [Qué problema encontró o qué sugirió mejorar]. | <img src="assets/entrevistasValidacion/Entrevista[Nombre].jpeg"><br>Link del video: [link] · inicia [mm:ss], dura [mm:ss]
-|2  | Nombre: [nombre] <br>Apellido: [apellido] <br>Edad: [edad] <br>Distrito: [distrito] | [Nombre], [cargo u organización], del segmento de ONG y fundaciones sociales, probó la Landing Page y la aplicación de BlockVoluntariado en una sesión de validación. [Qué opinó de la Landing Page]. [Qué opinó de la aplicación y de las tareas que probó]. [Qué problema encontró o qué sugirió mejorar]. | <img src="assets/entrevistasValidacion/Entrevista[Nombre].jpeg"><br>Link del video: [link] · inicia [mm:ss], dura [mm:ss]
-|3  | Nombre: [nombre] <br>Apellido: [apellido] <br>Edad: [edad] <br>Distrito: [distrito] | [Nombre], [cargo u organización], del segmento de ONG y fundaciones sociales, probó la Landing Page y la aplicación de BlockVoluntariado en una sesión de validación. [Qué opinó de la Landing Page]. [Qué opinó de la aplicación y de las tareas que probó]. [Qué problema encontró o qué sugirió mejorar]. | <img src="assets/entrevistasValidacion/Entrevista[Nombre].jpeg"><br>Link del video: [link] · inicia [mm:ss], dura [mm:ss]
 
 </div>
 
@@ -2660,12 +2646,20 @@ El protocolo de prueba se estructura en torno a tareas guiadas de usuario, evalu
 
 Se define la matriz de registro de pruebas con usuarios para ambos segmentos objetivo, conservando la traza de tareas evaluadas sobre el incremento funcional de TB2:
 
-| Identificador | Fecha | Participante | Segmento Objetivo | Tarea Evaluada | Canal / Modalidad | Métrica Clave y Resultado | Enlace de Grabación | Estado de Registro |
-|---|---|---|---|---|---|---|---|---|
-| ENT-VAL-01 | 02/12/2026 | Keidy Maquera | Segmento 1: Voluntarios | Búsqueda con GPS, filtro y postulación | Remoto, Google Meet | [lo que midiste] | [link del video] | Realizada | | | |
-| ENT-VAL-02 | | | Segmento 1: Voluntarios | Escaneo QR y verificación de certificado HMAC-SHA256 | | | | |
-| ENT-VAL-03 | | | Segmento 2: Organizaciones | Publicación con geocodificación Nominatim y postulantes | | | | |
-| ENT-VAL-04 | | | Segmento 2: Organizaciones | Registro de asistencia e idioma `en_US` / `es_419` | | | | |
+##### Segmento: Jóvenes universitarios
+
+| N | Datos |Descripción |Imagen referencial
+|--|--|--|--|
+|1  | Nombre: Keidy <br>Apellido: Maquera <br>Edad: 23 <br>Distrito: Callao | Keidy, estudiante universitaria del segmento de voluntarios, probó la Landing Page y la aplicación Android de BlockVoluntariado en una sesión de validación por Google Meet. Le pareció que la Landing Page es moderna, limpia y directa, con buena paleta de colores y secciones ordenadas. Notó que en la barra superior el nombre de la marca se superponía con "Oportunidades". De la aplicación opinó que es limpia, intuitiva y fácil de entender, con navegación inferior cómoda. Sugirió aclarar el texto de las vacantes ("0 de 30"), porque no sabía si significaba cupos llenos o disponibles. | <img src="assets/entrevistasValidacion/EntrevistaKeidy.jpeg"><br>
+|2  | Nombre: Francys  <br>Apellido: Huaman <br>Edad: 21 <br>Distrito: Chorrillos | Francys, estudiante universitario del segmento de voluntarios, probó la Landing Page y la aplicación Android de BlockVoluntariado en una sesión de validación. Opinó que la Landing Page tiene un diseño moderno y limpio, con una combinación de colores que le gustó y textos y botones de buen tamaño. Consideró que las secciones están bien organizadas y que ninguna fue difícil de ubicar. En la aplicación comprendió bien la distribución de botones, filtros y pantallas, y encontró con facilidad sus postulaciones y su perfil. Valoró que los iconos y formularios fueran claros y fáciles de usar. | <img src="assets/entrevistasValidacion/EntrevistaFrancys.jpeg"><br>
+
+##### Segmento: ONG y fundaciones sociales
+
+| N | Datos |Descripción |Imagen referencial
+|--|--|--|--|
+|1  | Nombre: [nombre] <br>Apellido: [apellido] <br>Edad: [edad] <br>Distrito: [distrito] | [Nombre], [cargo u organización], del segmento de ONG y fundaciones sociales, probó la Landing Page y la aplicación de BlockVoluntariado en una sesión de validación. [Qué opinó de la Landing Page]. [Qué opinó de la aplicación y de las tareas que probó]. [Qué problema encontró o qué sugirió mejorar]. | <img src="assets/entrevistasValidacion/Entrevista[Nombre].jpeg"><br>Link del video: [link] · inicia [mm:ss], dura [mm:ss]
+|2  | Nombre: [nombre] <br>Apellido: [apellido] <br>Edad: [edad] <br>Distrito: [distrito] | [Nombre], [cargo u organización], del segmento de ONG y fundaciones sociales, probó la Landing Page y la aplicación de BlockVoluntariado en una sesión de validación. [Qué opinó de la Landing Page]. [Qué opinó de la aplicación y de las tareas que probó]. [Qué problema encontró o qué sugirió mejorar]. | <img src="assets/entrevistasValidacion/Entrevista[Nombre].jpeg"><br>Link del video: [link] · inicia [mm:ss], dura [mm:ss]
+|3  | Nombre: [nombre] <br>Apellido: [apellido] <br>Edad: [edad] <br>Distrito: [distrito] | [Nombre], [cargo u organización], del segmento de ONG y fundaciones sociales, probó la Landing Page y la aplicación de BlockVoluntariado en una sesión de validación. [Qué opinó de la Landing Page]. [Qué opinó de la aplicación y de las tareas que probó]. [Qué problema encontró o qué sugirió mejorar]. | <img src="assets/entrevistasValidacion/Entrevista[Nombre].jpeg"><br>Link del video: [link] · inicia [mm:ss], dura [mm:ss] 
 
 #### 4.3.3. Evaluaciones Heurísticas
 
