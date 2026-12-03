@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Context>
+
+LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+skinparam ranksep 70
+skinparam nodesep 50
+title Diagrama de Contexto (C4 Nivel 1) - Plataforma BlockVoluntariado
+
+Person(student, "Estudiante Universitario", "Descubre convocatorias por causa, distrito y cercanía GPS; postula, marca asistencia y verifica certificados digitales.")
+Person(ngo, "Coordinador de ONG", "Gestiona perfil institucional, publica convocatorias, evalúa postulantes, controla asistencia, emite certificados y califica.")
+Person(admin, "Administrador de Plataforma", "Supervisa la operación de servicios y datos maestros de la plataforma.")
+
+System(bv_system, "Plataforma BlockVoluntariado", "Ecosistema integrado (Landing Page, App Android nativa, App Flutter/iOS y API REST DDD Spring Boot) para gestión y certificación de voluntariados universitarios.")
+
+System_Ext(osm, "OpenStreetMap & Nominatim", "Servicio abierto de cartografía (tiles OSM) y geocodificación/geocodificación inversa de direcciones en Perú.")
+System_Ext(firebase, "Firebase App Distribution", "Plataforma de distribución de versiones de prueba Android/Flutter hacia testers mediante CI/CD.")
+
+Rel(student, bv_system, "Explora, postula, registra asistencia y descarga certificados", "HTTPS / Mobile UI")
+Rel(ngo, bv_system, "Publica convocatorias, acepta postulantes, pasa asistencia y certifica", "HTTPS / Mobile UI")
+Rel(admin, bv_system, "Supervisa operación y documentación OpenAPI", "HTTPS")
+
+Rel(bv_system, osm, "Geocodifica direcciones y renderiza mapas interactivos/estáticos", "REST / HTTPS")
+Rel(bv_system, firebase, "Distribuye compilaciones APK/móviles para validación", "GitHub Actions / CLI")
+
+SHOW_LEGEND()
+@enduml
