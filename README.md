@@ -482,7 +482,13 @@ Los hallazgos obtenidos permiten concluir que existe la necesidad de una platafo
 
 ### 2.3.1. User Personas
 
-<img src="assets/md-images-chapter1/userPersonaS1.jpeg">
+## Segmento 1 - Jovenes universitarios
+
+<img src="assets/md-images-chapter1/Justino García — Estudiante universitario.png">
+
+## Segmento 2 - ONG
+
+<img src="assets/md-images-chapter1/Eduardo Sullón — Coordinador de ONG y Fundación Social.png">
 
 <div class="print-page-break" style="break-before: page; page-break-before: always; height: 0;"></div>
 
